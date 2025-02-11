@@ -1,8 +1,7 @@
 package com.elthisboy.nightlights.init;
 
 import com.elthisboy.nightlights.NightLights;
-import com.elthisboy.nightlights.blocks.custom.ModernLight0;
-import com.elthisboy.nightlights.blocks.custom.ModernLight1;
+import com.elthisboy.nightlights.blocks.custom.*;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.item.BlockItem;
@@ -19,6 +18,26 @@ public class BlockInit {
 
     public static final Block MODERN_LIGHT_1 = registerWithItem("modern_light_1",
             new ModernLight1(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_2 = registerWithItem("modern_light_2",
+            new ModernLight2(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+
+
+
+
+
+
+
+
+    public static final Block MODERN_LIGHT_0_DARK = registerWithItem("modern_light_0_dark",
+            new ModernLight0(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_1_DARK = registerWithItem("modern_light_1_dark",
+            new ModernLight1(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_2_DARK = registerWithItem("modern_light_2_dark",
+            new ModernLight2(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
 
 

@@ -39,6 +39,12 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
 
     translationBuilder.add(BlockInit.MODERN_LIGHT_0,"Modern Light 0");
     translationBuilder.add(BlockInit.MODERN_LIGHT_1,"Modern Light 1");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_2,"Modern Light 2");
+
+    translationBuilder.add(BlockInit.MODERN_LIGHT_0_DARK,"Modern Light Dark 0");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_1_DARK,"Modern Light Dark 1");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_2_DARK,"Modern Light Dark 2");
+
 
     }
 }

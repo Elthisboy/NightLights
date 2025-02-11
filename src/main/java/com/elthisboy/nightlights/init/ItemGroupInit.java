@@ -15,7 +15,7 @@ public class ItemGroupInit {
     public static final Text NIGHT_LIGHTS_TEXT = Text.translatable("itemGroup."+ NightLights.MOD_ID+ ".titleGroup");
     public static final ItemGroup NIGHT_LIGHTS_GROUP = register("brewing_tea_talaes_group", FabricItemGroup.builder()
             .displayName(NIGHT_LIGHTS_TEXT)
-            .icon(Items.ACACIA_LOG::getDefaultStack)
+            .icon(Items.LIGHT::getDefaultStack)
             .entries((displayContext, entries) -> Registries.ITEM.getIds()
                     .stream()
                     .filter(key -> key.getNamespace().equals(NightLights.MOD_ID))

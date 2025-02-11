@@ -1,5 +1,9 @@
 {
   "block.nightlights.modern_light_0": "Modern Light 0",
+  "block.nightlights.modern_light_0_dark": "Modern Light Dark 0",
   "block.nightlights.modern_light_1": "Modern Light 1",
+  "block.nightlights.modern_light_1_dark": "Modern Light Dark 1",
+  "block.nightlights.modern_light_2": "Modern Light 2",
+  "block.nightlights.modern_light_2_dark": "Modern Light Dark 2",
   "itemGroup.nightlights.titleGroup": "Night Lights Mod"
 }
