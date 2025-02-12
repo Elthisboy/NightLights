@@ -1,7 +1,9 @@
 package com.elthisboy.nightlights.init;
 
 import com.elthisboy.nightlights.NightLights;
+import com.elthisboy.nightlights.data.provider.NightLightsBlockTagProvider;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.item.BlockItem;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
@@ -13,7 +15,7 @@ import java.util.Optional;
 public class ItemGroupInit {
 
     public static final Text NIGHT_LIGHTS_TEXT = Text.translatable("itemGroup."+ NightLights.MOD_ID+ ".titleGroup");
-    public static final ItemGroup NIGHT_LIGHTS_GROUP = register("brewing_tea_talaes_group", FabricItemGroup.builder()
+    public static final ItemGroup NIGHT_LIGHTS_GROUP = register("night_lights_group", FabricItemGroup.builder()
             .displayName(NIGHT_LIGHTS_TEXT)
             .icon(Items.LIGHT::getDefaultStack)
             .entries((displayContext, entries) -> Registries.ITEM.getIds()
@@ -21,27 +23,29 @@ public class ItemGroupInit {
                     .filter(key -> key.getNamespace().equals(NightLights.MOD_ID))
                     .map(Registries.ITEM::getOrEmpty)
                     .map(Optional::orElseThrow)
-                    //.sorted((item1, item2) -> {
-                    //    boolean item1IsTea = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.TEA_ITEMS);
-                    //    boolean item2IsTea = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.TEA_ITEMS);
-                    //    boolean item1IsBag = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.BAG_ITEMS);
-                    //    boolean item2IsBag = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.BAG_ITEMS);
+                    .sorted((item1, item2) -> {
+                        boolean item1IsModernLight = item1 instanceof BlockItem && ((BlockItem) item1).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT);
+                        boolean item2IsModernLight = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT);
+                        boolean item1IsModernLightDark = item1 instanceof BlockItem && ((BlockItem) item1).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
+                        boolean item2IsModernLightDark = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
+
                     //    boolean item1IsFood = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
                     //    boolean item2IsFood = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
                     //    boolean item1IsIngredients = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.INGREDIENTS_ITEMS);
                     //    boolean item2IsIngredients = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.INGREDIENTS_ITEMS);
+
                     //    // Priorizar por tags
-                    //    if (item1IsTea && !item2IsTea) return -1;
-                    //    if (!item1IsTea && item2IsTea) return 1;
-                    //    if (item1IsBag && !item2IsBag) return -1;
-                    //    if (!item1IsBag && item2IsBag) return 1;
+                    if (item1IsModernLight && !item2IsModernLight) return -1;
+                    if (!item1IsModernLight && item2IsModernLight) return 1;
+                    if (item1IsModernLightDark && !item2IsModernLightDark) return -1;
+                    if (!item1IsModernLightDark && item2IsModernLightDark) return 1;
                     //    if (item1IsFood && !item2IsFood) return -1;
                     //    if (!item1IsFood && item2IsFood) return 1;
                     //    if (item1IsIngredients && !item2IsIngredients) return -1;
                     //    if (!item1IsIngredients && item2IsIngredients) return 1;
                     //    // Ordenar alfabéticamente como fallback
-                    //    return Registries.ITEM.getId(item1).getPath().compareTo(Registries.ITEM.getId(item2).getPath());
-                    //})
+                    return Registries.ITEM.getId(item1).getPath().compareTo(Registries.ITEM.getId(item2).getPath());
+                    })
                     .forEach(entries::add))
             .build());
 

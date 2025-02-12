@@ -40,10 +40,23 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     translationBuilder.add(BlockInit.MODERN_LIGHT_0,"Modern Light 0");
     translationBuilder.add(BlockInit.MODERN_LIGHT_1,"Modern Light 1");
     translationBuilder.add(BlockInit.MODERN_LIGHT_2,"Modern Light 2");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_3,"Modern Light 3");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_4,"Modern Light 4");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_5,"Modern Light 5");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_6,"Modern Light 6");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_7,"Modern Light 7");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_8,"Modern Light 8");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_9,"Modern Light 9");
 
     translationBuilder.add(BlockInit.MODERN_LIGHT_0_DARK,"Modern Light Dark 0");
     translationBuilder.add(BlockInit.MODERN_LIGHT_1_DARK,"Modern Light Dark 1");
     translationBuilder.add(BlockInit.MODERN_LIGHT_2_DARK,"Modern Light Dark 2");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_3_DARK,"Modern Light Dark 3");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_4_DARK,"Modern Light Dark 4");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_5_DARK,"Modern Light Dark 5");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_6_DARK,"Modern Light Dark 6");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_8_DARK,"Modern Light Dark 8");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_9_DARK,"Modern Light Dark 9");
 
 
     }

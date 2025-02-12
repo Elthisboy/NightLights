@@ -22,6 +22,33 @@ public class BlockInit {
     public static final Block MODERN_LIGHT_2 = registerWithItem("modern_light_2",
             new ModernLight2(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
+    public static final Block MODERN_LIGHT_3 = registerWithItem("modern_light_3",
+            new ModernLight3(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_4 = registerWithItem("modern_light_4",
+            new ModernLight4(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_5 = registerWithItem("modern_light_5",
+            new ModernLight5(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_6 = registerWithItem("modern_light_6",
+            new ModernLight6(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_7 = registerWithItem("modern_light_7",
+            new ModernLight7(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_8 = registerWithItem("modern_light_8",
+            new ModernLight8(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_9 = registerWithItem("modern_light_9",
+            new ModernLight9(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+
+
+
+
+
+
 
 
 
@@ -38,6 +65,24 @@ public class BlockInit {
 
     public static final Block MODERN_LIGHT_2_DARK = registerWithItem("modern_light_2_dark",
             new ModernLight2(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_3_DARK = registerWithItem("modern_light_3_dark",
+            new ModernLight3(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_4_DARK = registerWithItem("modern_light_4_dark",
+            new ModernLight4(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_5_DARK = registerWithItem("modern_light_5_dark",
+            new ModernLight5(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_6_DARK = registerWithItem("modern_light_6_dark",
+            new ModernLight6(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_8_DARK = registerWithItem("modern_light_8_dark",
+            new ModernLight8(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MODERN_LIGHT_9_DARK = registerWithItem("modern_light_9_dark",
+            new ModernLight9(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
 
 
