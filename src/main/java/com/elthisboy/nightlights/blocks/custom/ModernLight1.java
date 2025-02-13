@@ -47,11 +47,12 @@ public class ModernLight1 extends Block implements Waterloggable, ToggleableBloc
                 .with(ACTIVATED, false)); // Estado inicial apagado
     }
 
-    public void toggleState(World world, BlockPos pos, BlockState state) {
-        BlockState newState = state.cycle(ACTIVATED);  // Cambia el estado de "ACTIVATED"
-        world.setBlockState(pos, newState, 3);  // Actualiza el bloque en el mundo
+    @Override
+    public void toggleState(World world, BlockPos pos, BlockState state, boolean activate) {
+        if (state.get(ACTIVATED) != activate) { // Solo cambia si el estado es diferente
+            world.setBlockState(pos, state.with(ACTIVATED, activate), 3);
+        }
     }
-
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
         builder.add(FACING, ACTIVATED, WATERLOGGED);

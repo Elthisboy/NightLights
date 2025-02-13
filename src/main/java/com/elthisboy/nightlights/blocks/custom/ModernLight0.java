@@ -87,11 +87,12 @@ public class ModernLight0 extends Block implements Waterloggable, ToggleableBloc
         return ActionResult.SUCCESS;
     }
 
-    public void toggleState(World world, BlockPos pos, BlockState state) {
-        BlockState newState = state.cycle(ACTIVATED);  // Cambia el estado de "ACTIVATED"
-        world.setBlockState(pos, newState, 3);  // Actualiza el bloque en el mundo
+    @Override
+    public void toggleState(World world, BlockPos pos, BlockState state, boolean activate) {
+        if (state.get(ACTIVATED) != activate) { // Solo cambia si el estado es diferente
+            world.setBlockState(pos, state.with(ACTIVATED, activate), 3);
+        }
     }
-
     @Override
     public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState, WorldAccess world, BlockPos pos, BlockPos neighborPos) {
         if (state.get(WATERLOGGED)) {

@@ -18,16 +18,14 @@ public class Control extends Item {
     public Control(Settings settings) {
         super(settings);
     }
-    //@Override
-    //public UseAction getUseAction(ItemStack stack) {
-    //    return UseAction.BLOCK; // Cambia la animación a "beber"
-    //}
 
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         if (!world.isClient) {
             BlockPos playerPos = user.getBlockPos();
-            int radius = 3; // Radio de 2 en cada dirección para un área de 5x5x5
+            int radius = 3; // Radio de 3 en cada dirección para un área de 7x7x7 (cubo)
+
+            boolean shouldActivate = !user.isSneaking(); // Si el jugador está agachado, apagará; si no, encenderá
 
             for (BlockPos pos : BlockPos.iterate(
                     playerPos.add(-radius, -radius, -radius),  // Extiende en todas las direcciones
@@ -35,17 +33,16 @@ public class Control extends Item {
 
                 BlockState state = world.getBlockState(pos);
                 if (state.getBlock() instanceof ToggleableBlock) {
-                    ((ToggleableBlock) state.getBlock()).toggleState(world, pos, state);
+                    ((ToggleableBlock) state.getBlock()).toggleState(world, pos, state, shouldActivate);
                 }
             }
 
-            user.sendMessage(Text.translatable("item.nightlights.control.use_message"), true);
+            // Mensaje dinámico dependiendo de si se activaron o desactivaron los bloques
+            String messageKey = shouldActivate ? "item.nightlights.control.activated" : "item.nightlights.control.deactivated";
+            user.sendMessage(Text.translatable(messageKey), true);
         }
 
         return TypedActionResult.success(user.getStackInHand(hand));
     }
-
-
-
 
 }

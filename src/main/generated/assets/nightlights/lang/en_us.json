@@ -23,6 +23,7 @@
   "block.nightlights.wooden_lamp_green": "Wooden Lamp Green",
   "block.nightlights.wooden_lamp_red": "Wooden Lamp Red",
   "item.nightlights.control": "Control",
-  "item.nightlights.control.use_message": "You have toggled the lights!",
+  "item.nightlights.control.activated": "You have turned on the blocks!",
+  "item.nightlights.control.deactivated": "You have turned off the blocks!",
   "itemGroup.nightlights.titleGroup": "Night Lights Mod"
 }

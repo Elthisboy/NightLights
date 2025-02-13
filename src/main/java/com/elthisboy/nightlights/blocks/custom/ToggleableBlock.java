@@ -5,5 +5,5 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public interface ToggleableBlock {
-    void toggleState(World world, BlockPos pos, BlockState state);
+    void toggleState(World world, BlockPos pos, BlockState state, boolean activate);
 }

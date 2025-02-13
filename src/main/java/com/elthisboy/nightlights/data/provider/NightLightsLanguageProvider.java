@@ -31,8 +31,8 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     addText(translationBuilder, ItemGroupInit.NIGHT_LIGHTS_TEXT, "Night Lights Mod");
     // Mensaje del Control cuando se usa
 
-    translationBuilder.add("item.nightlights.control.use_message", "You have toggled the lights!");
-
+        translationBuilder.add("item.nightlights.control.activated", "You have turned on the blocks!");
+        translationBuilder.add("item.nightlights.control.deactivated", "You have turned off the blocks!");
     //.................................................ITEMS................................................
     translationBuilder.add(ItemInit.CONTROL,"Control");
 
