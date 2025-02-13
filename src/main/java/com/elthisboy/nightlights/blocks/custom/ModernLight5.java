@@ -22,7 +22,7 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class ModernLight5 extends Block implements Waterloggable{
+public class ModernLight5 extends Block implements Waterloggable, ToggleableBlock{
     public static final DirectionProperty FACING = Properties.FACING;
     public static final BooleanProperty ACTIVATED = BooleanProperty.of("activated");
     public static final MapCodec<ModernLight5> CODEC = createCodec(ModernLight5::new);
@@ -31,14 +31,14 @@ public class ModernLight5 extends Block implements Waterloggable{
 
     private static final VoxelShape SHAPE_UP = Block.createCuboidShape(0.0, 0.0, 5.0, 16.0, 3.0, 11.0);     //el suelo
 
-    private static final VoxelShape SHAPE_DOWN = Block.createCuboidShape(5.0, 13.0, 0.0, 11.0, 16.0, 16.0); //el techo
+    private static final VoxelShape SHAPE_DOWN = Block.createCuboidShape(0.0, 13.0, 5.0, 16.0, 16.0, 11.0); //el techo
 
     private static final VoxelShape SHAPE_SOUTH = Block.createCuboidShape(0.0, 5.0, 0.0, 16.0, 11.0, 3.0);   //pared mirando al norte
 
-    private static final VoxelShape SHAPE_WEST = Block.createCuboidShape(13.0, 1.0, 1.0, 16.0, 15.0, 15.0); //pared mirando al este
-    private static final VoxelShape SHAPE_EAST = Block.createCuboidShape(0.0, 5.0, 1.0, 3.0, 11.0, 15.0);   //pared mirando al oeste
+    private static final VoxelShape SHAPE_WEST = Block.createCuboidShape(13.0, 5.0, 0.0, 16.0, 11.0, 16.0); //pared mirando al este
+    private static final VoxelShape SHAPE_EAST = Block.createCuboidShape(0.0, 5.0, 0.0, 3.0, 11.0, 16.0);   //pared mirando al oeste
 
-    private static final VoxelShape SHAPE_NORTH = Block.createCuboidShape(1.0, 1.0, 13.0, 15.0, 15.0, 16.0); //pared mirando al sur
+    private static final VoxelShape SHAPE_NORTH = Block.createCuboidShape(0.0, 5.0, 13.0, 16.0, 11.0, 16.0); //pared mirando al sur
 
 
     public ModernLight5(Settings settings) {
@@ -48,6 +48,10 @@ public class ModernLight5 extends Block implements Waterloggable{
                 .with(ACTIVATED, false)); // Estado inicial apagado
     }
 
+    public void toggleState(World world, BlockPos pos, BlockState state) {
+        BlockState newState = state.cycle(ACTIVATED);  // Cambia el estado de "ACTIVATED"
+        world.setBlockState(pos, newState, 3);  // Actualiza el bloque en el mundo
+    }
 
     @Override
     protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {

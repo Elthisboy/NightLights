@@ -43,6 +43,9 @@ public class BlockInit {
     public static final Block MODERN_LIGHT_9 = registerWithItem("modern_light_9",
             new ModernLight9(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
+    public static final Block MODERN_LIGHT_10 = registerWithItem("modern_light_10",
+            new ModernLight10(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
 
 
 
@@ -84,6 +87,21 @@ public class BlockInit {
     public static final Block MODERN_LIGHT_9_DARK = registerWithItem("modern_light_9_dark",
             new ModernLight9(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
+
+
+
+
+
+
+    public static final Block WOODEN_LAMP_GREEN = registerWithItem("wooden_lamp_green",
+            new WoodenLamp(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+
+    public static final Block WOODEN_LAMP_RED = registerWithItem("wooden_lamp_red",
+            new WoodenLamp(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block WOODEN_LAMP_BLUE = registerWithItem("wooden_lamp_blue",
+            new WoodenLamp(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
 
 

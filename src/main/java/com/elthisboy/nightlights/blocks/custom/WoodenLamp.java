@@ -1,0 +1,81 @@
+package com.elthisboy.nightlights.blocks.custom;
+
+import com.mojang.serialization.MapCodec;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
+import net.minecraft.block.ShapeContext;
+import net.minecraft.block.Waterloggable;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.fluid.FluidState;
+import net.minecraft.fluid.Fluids;
+import net.minecraft.item.ItemPlacementContext;
+import net.minecraft.state.StateManager;
+import net.minecraft.state.property.BooleanProperty;
+import net.minecraft.state.property.DirectionProperty;
+import net.minecraft.state.property.Properties;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.hit.BlockHitResult;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.Direction;
+import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.world.BlockView;
+import net.minecraft.world.World;
+import org.jetbrains.annotations.Nullable;
+
+public class WoodenLamp extends Block implements Waterloggable{
+    public static final DirectionProperty FACING = Properties.FACING;
+    public static final BooleanProperty ACTIVATED = BooleanProperty.of("activated");
+    public static final MapCodec<WoodenLamp> CODEC = createCodec(WoodenLamp::new);
+    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+
+    private static final VoxelShape SHAPE_UP = Block.createCuboidShape(4.0, 0.0, 4.0, 12.0, 16.0, 12.0);
+
+    public WoodenLamp(Settings settings) {
+        super(settings.luminance(state -> state.get(ACTIVATED) ? 15 : 0)); // Cambia la luz según el estado
+        setDefaultState(getStateManager().getDefaultState()
+                .with(FACING, Direction.UP)
+                .with(ACTIVATED, false)); // Estado inicial apagado
+    }
+
+
+    @Override
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+        builder.add(FACING, ACTIVATED, WATERLOGGED);
+    }
+
+    @Nullable
+    @Override
+    public BlockState getPlacementState(ItemPlacementContext ctx) {
+        return this.getDefaultState()
+                .with(FACING, ctx.getHorizontalPlayerFacing().getOpposite()) // Mantiene la dirección según la cara donde se coloca
+                .with(WATERLOGGED, ctx.getWorld().getFluidState(ctx.getBlockPos()).isOf(Fluids.WATER)); // Maneja el agua
+    }
+
+    @Override
+    public FluidState getFluidState(BlockState state) {
+        return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+    }
+
+    @Override
+    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+        return SHAPE_UP;
+    }
+
+    @Override
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        if (!world.isClient()) {
+            BlockState newState = state.cycle(ACTIVATED);  // Cambia el estado de "ACTIVATED"
+            world.setBlockState(pos, newState, 3);  // Actualiza el bloque en el mundo
+        }
+        return ActionResult.SUCCESS;
+    }
+
+
+
+    @Override
+    public MapCodec<? extends Block> getCodec() {
+        return CODEC;
+    }
+
+}
+

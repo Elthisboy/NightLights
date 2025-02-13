@@ -3,6 +3,7 @@ package com.elthisboy.nightlights.data.provider;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.init.ItemGroupInit;
+import com.elthisboy.nightlights.init.ItemInit;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.registry.RegistryWrapper;
@@ -27,9 +28,13 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(RegistryWrapper.WrapperLookup registryLookup, TranslationBuilder translationBuilder) {
-        addText(translationBuilder, ItemGroupInit.NIGHT_LIGHTS_TEXT, "Night Lights Mod");
+    addText(translationBuilder, ItemGroupInit.NIGHT_LIGHTS_TEXT, "Night Lights Mod");
+    // Mensaje del Control cuando se usa
 
-   //.................................................ITEMS................................................
+    translationBuilder.add("item.nightlights.control.use_message", "You have toggled the lights!");
+
+    //.................................................ITEMS................................................
+    translationBuilder.add(ItemInit.CONTROL,"Control");
 
 
 
@@ -47,6 +52,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     translationBuilder.add(BlockInit.MODERN_LIGHT_7,"Modern Light 7");
     translationBuilder.add(BlockInit.MODERN_LIGHT_8,"Modern Light 8");
     translationBuilder.add(BlockInit.MODERN_LIGHT_9,"Modern Light 9");
+    translationBuilder.add(BlockInit.MODERN_LIGHT_10,"Modern Light 10");
 
     translationBuilder.add(BlockInit.MODERN_LIGHT_0_DARK,"Modern Light Dark 0");
     translationBuilder.add(BlockInit.MODERN_LIGHT_1_DARK,"Modern Light Dark 1");
@@ -57,6 +63,11 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     translationBuilder.add(BlockInit.MODERN_LIGHT_6_DARK,"Modern Light Dark 6");
     translationBuilder.add(BlockInit.MODERN_LIGHT_8_DARK,"Modern Light Dark 8");
     translationBuilder.add(BlockInit.MODERN_LIGHT_9_DARK,"Modern Light Dark 9");
+
+    translationBuilder.add(BlockInit.WOODEN_LAMP_GREEN,"Wooden Lamp Green");
+    translationBuilder.add(BlockInit.WOODEN_LAMP_RED,"Wooden Lamp Red");
+    translationBuilder.add(BlockInit.WOODEN_LAMP_BLUE,"Wooden Lamp Blue");
+
 
 
     }

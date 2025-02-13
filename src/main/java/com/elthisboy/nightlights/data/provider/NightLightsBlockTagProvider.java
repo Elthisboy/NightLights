@@ -17,10 +17,11 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
     }
     public static final TagKey<Block> MODERN_LIGHT_DARK = TagKey.of(RegistryKeys.BLOCK, NightLights.id("modern_light_dark"));
     public static final TagKey<Block> MODERN_LIGHT = TagKey.of(RegistryKeys.BLOCK, NightLights.id("modern_light"));
+    public static final TagKey<Block> WOODEN_LAMP = TagKey.of(RegistryKeys.BLOCK, NightLights.id("wooden_lamp"));
 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
-        getOrCreateTagBuilder(NightLightsBlockTagProvider.MODERN_LIGHT_DARK)
+        getOrCreateTagBuilder(NightLightsBlockTagProvider.MODERN_LIGHT)
                 .add(BlockInit.MODERN_LIGHT_0)
                 .add(BlockInit.MODERN_LIGHT_1)
                 .add(BlockInit.MODERN_LIGHT_2)
@@ -29,9 +30,11 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
                 .add(BlockInit.MODERN_LIGHT_5)
                 .add(BlockInit.MODERN_LIGHT_6)
                 .add(BlockInit.MODERN_LIGHT_7)
-                .add(BlockInit.MODERN_LIGHT_8);
+                .add(BlockInit.MODERN_LIGHT_8)
+                .add(BlockInit.MODERN_LIGHT_9)
+                .add(BlockInit.MODERN_LIGHT_10);
 
-        getOrCreateTagBuilder(NightLightsBlockTagProvider.MODERN_LIGHT)
+        getOrCreateTagBuilder(NightLightsBlockTagProvider.MODERN_LIGHT_DARK)
                 .add(BlockInit.MODERN_LIGHT_5_DARK)
                 .add(BlockInit.MODERN_LIGHT_5_DARK)
                 .add(BlockInit.MODERN_LIGHT_5_DARK)
@@ -40,6 +43,12 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
                 .add(BlockInit.MODERN_LIGHT_5_DARK)
                 .add(BlockInit.MODERN_LIGHT_6_DARK)
                 .add(BlockInit.MODERN_LIGHT_8_DARK)
-        ;
+                .add(BlockInit.MODERN_LIGHT_9_DARK);
+        getOrCreateTagBuilder(NightLightsBlockTagProvider.WOODEN_LAMP)
+                .add(BlockInit.WOODEN_LAMP_GREEN)
+                .add(BlockInit.WOODEN_LAMP_RED)
+                .add(BlockInit.WOODEN_LAMP_BLUE);
+
+
     }
 }

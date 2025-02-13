@@ -1,13 +1,14 @@
 package com.elthisboy.nightlights.init;
 
 import com.elthisboy.nightlights.NightLights;
+import com.elthisboy.nightlights.items.custom.Control;
 import net.minecraft.item.Item;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 
 public class ItemInit {
 
-
+    public static final Item CONTROL = register("control", new Control(new Item.Settings().maxCount(1)));
 
 
 

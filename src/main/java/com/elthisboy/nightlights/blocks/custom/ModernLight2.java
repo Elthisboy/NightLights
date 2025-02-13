@@ -22,7 +22,7 @@ import net.minecraft.world.BlockView;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
 
-public class ModernLight2 extends Block implements Waterloggable{
+public class ModernLight2 extends Block implements Waterloggable, ToggleableBlock{
     public static final DirectionProperty FACING = net.minecraft.state.property.Properties.FACING;
     public static final BooleanProperty ACTIVATED = BooleanProperty.of("activated");
     public static final MapCodec<ModernLight2> CODEC = createCodec(ModernLight2::new);
@@ -49,6 +49,10 @@ public class ModernLight2 extends Block implements Waterloggable{
         builder.add(FACING, ACTIVATED, WATERLOGGED);
     }
 
+    public void toggleState(World world, BlockPos pos, BlockState state) {
+        BlockState newState = state.cycle(ACTIVATED);  // Cambia el estado de "ACTIVATED"
+        world.setBlockState(pos, newState, 3);  // Actualiza el bloque en el mundo
+    }
     @Nullable
     @Override
     public BlockState getPlacementState(ItemPlacementContext ctx) {
