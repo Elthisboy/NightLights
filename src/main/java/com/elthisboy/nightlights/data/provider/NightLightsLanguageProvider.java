@@ -41,6 +41,9 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
    //.................................................FOODS................................................
 
    //.................................................BLOCKS................................................
+        //
+    translationBuilder.add(BlockInit.WALL_SWITCH,"Wall Switch");
+
 
     translationBuilder.add(BlockInit.MODERN_LIGHT_0,"Modern Light 0");
     translationBuilder.add(BlockInit.MODERN_LIGHT_1,"Modern Light 1");
@@ -68,7 +71,9 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     translationBuilder.add(BlockInit.WOODEN_LAMP_RED,"Wooden Lamp Red");
     translationBuilder.add(BlockInit.WOODEN_LAMP_BLUE,"Wooden Lamp Blue");
 
-
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_1,"Medieval Light 1");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_2,"Medieval Light 2");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_3,"Medieval Light 3");
 
     }
 }

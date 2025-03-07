@@ -18,6 +18,7 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
     public static final TagKey<Block> MODERN_LIGHT_DARK = TagKey.of(RegistryKeys.BLOCK, NightLights.id("modern_light_dark"));
     public static final TagKey<Block> MODERN_LIGHT = TagKey.of(RegistryKeys.BLOCK, NightLights.id("modern_light"));
     public static final TagKey<Block> WOODEN_LAMP = TagKey.of(RegistryKeys.BLOCK, NightLights.id("wooden_lamp"));
+    public static final TagKey<Block> MEDIEVAL_LIGHT = TagKey.of(RegistryKeys.BLOCK, NightLights.id("medieval_light"));
 
     @Override
     protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
@@ -49,6 +50,10 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
                 .add(BlockInit.WOODEN_LAMP_RED)
                 .add(BlockInit.WOODEN_LAMP_BLUE);
 
+        getOrCreateTagBuilder(NightLightsBlockTagProvider.MEDIEVAL_LIGHT)
+                .add(BlockInit.MEDIEVAL_LIGHT_1)
+                .add(BlockInit.MEDIEVAL_LIGHT_2)
+                .add(BlockInit.MEDIEVAL_LIGHT_3);
 
     }
 }

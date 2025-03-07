@@ -11,6 +11,8 @@ import net.minecraft.registry.Registry;
 
 public class BlockInit {
 
+    public static final Block WALL_SWITCH = registerWithItem("wall_switch",
+            new WallSwitch(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
 
     public static final Block MODERN_LIGHT_0 = registerWithItem("modern_light_0",
@@ -50,16 +52,6 @@ public class BlockInit {
 
 
 
-
-
-
-
-
-
-
-
-
-
     public static final Block MODERN_LIGHT_0_DARK = registerWithItem("modern_light_0_dark",
             new ModernLight0(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
@@ -90,9 +82,6 @@ public class BlockInit {
 
 
 
-
-
-
     public static final Block WOODEN_LAMP_GREEN = registerWithItem("wooden_lamp_green",
             new WoodenLamp(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
@@ -103,6 +92,14 @@ public class BlockInit {
     public static final Block WOODEN_LAMP_BLUE = registerWithItem("wooden_lamp_blue",
             new WoodenLamp(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
+    public static final Block MEDIEVAL_LIGHT_1 = registerWithItem("medieval_light_1",
+            new MedievalLight1(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_2 = registerWithItem("medieval_light_2",
+            new MedievalLight2(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_3 = registerWithItem("medieval_light_3",
+            new MedievalLight3(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
 
     public static <T extends Block> T register(String name, T block){

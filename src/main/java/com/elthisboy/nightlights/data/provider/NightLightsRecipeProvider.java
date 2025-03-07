@@ -1,8 +1,10 @@
 package com.elthisboy.nightlights.data.provider;
 
 import com.elthisboy.nightlights.init.BlockInit;
+import com.elthisboy.nightlights.init.ItemInit;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.block.Blocks;
 import net.minecraft.data.server.recipe.RecipeExporter;
 import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.item.Item;
@@ -260,6 +262,33 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE_DUST), conditionsFromItem(Items.GLOWSTONE_DUST))
                 .offerTo(recipeExporter);
 
+        //CONTROL
+        ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, ItemInit.CONTROL)
+                .input('L', Items.LEVER)
+                .input('S', Items.STONE)
+                .input('R', Blocks.REDSTONE_BLOCK)
+                .pattern(" SL")
+                .pattern("SRS")
+                .pattern("SSS")
+                .criterion(FabricRecipeProvider.hasItem(Items.LEVER), conditionsFromItem(Items.LEVER))
+                .criterion(FabricRecipeProvider.hasItem(Items.STONE), conditionsFromItem(Items.STONE))
+                .criterion(FabricRecipeProvider.hasItem(Blocks.REDSTONE_BLOCK), conditionsFromItem(Blocks.REDSTONE_BLOCK))
+                .offerTo(recipeExporter);
+
+
+
+        //WALL_SWITCH
+        ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, BlockInit.WALL_SWITCH)
+                .input('L', Items.LEVER)
+                .input('Q', Items.QUARTZ)
+                .input('R', Items.REDSTONE)
+                .pattern(" R ")
+                .pattern(" L ")
+                .pattern("QQQ")
+                .criterion(FabricRecipeProvider.hasItem(Items.LEVER), conditionsFromItem(Items.LEVER))
+                .criterion(FabricRecipeProvider.hasItem(Items.STONE), conditionsFromItem(Items.STONE))
+                .criterion(FabricRecipeProvider.hasItem(Blocks.REDSTONE_BLOCK), conditionsFromItem(Blocks.REDSTONE_BLOCK))
+                .offerTo(recipeExporter);
 
 
 
@@ -274,6 +303,9 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
 
 
+
+
+        System.out.println("🎨 TODO GENERADO!!");
 
     }
 }

@@ -1,4 +1,7 @@
 {
+  "block.nightlights.medieval_light_1": "Medieval Light 1",
+  "block.nightlights.medieval_light_2": "Medieval Light 2",
+  "block.nightlights.medieval_light_3": "Medieval Light 3",
   "block.nightlights.modern_light_0": "Modern Light 0",
   "block.nightlights.modern_light_0_dark": "Modern Light Dark 0",
   "block.nightlights.modern_light_1": "Modern Light 1",
@@ -19,6 +22,7 @@
   "block.nightlights.modern_light_8_dark": "Modern Light Dark 8",
   "block.nightlights.modern_light_9": "Modern Light 9",
   "block.nightlights.modern_light_9_dark": "Modern Light Dark 9",
+  "block.nightlights.wall_switch": "Wall Switch",
   "block.nightlights.wooden_lamp_blue": "Wooden Lamp Blue",
   "block.nightlights.wooden_lamp_green": "Wooden Lamp Green",
   "block.nightlights.wooden_lamp_red": "Wooden Lamp Red",
