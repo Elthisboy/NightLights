@@ -101,6 +101,14 @@ public class BlockInit {
     public static final Block MEDIEVAL_LIGHT_3 = registerWithItem("medieval_light_3",
             new MedievalLight3(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
+    public static final Block MEDIEVAL_LIGHT_4 = registerWithItem("medieval_light_4",
+            new MedievalLight4(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_5 = registerWithItem("medieval_light_5",
+            new MedievalLight5(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_7 = registerWithItem("medieval_light_7",
+            new MedievalLight7(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
     public static <T extends Block> T register(String name, T block){
         return Registry.register(Registries.BLOCK, NightLights.id(name), block);

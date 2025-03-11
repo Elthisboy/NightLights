@@ -53,7 +53,10 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
         getOrCreateTagBuilder(NightLightsBlockTagProvider.MEDIEVAL_LIGHT)
                 .add(BlockInit.MEDIEVAL_LIGHT_1)
                 .add(BlockInit.MEDIEVAL_LIGHT_2)
-                .add(BlockInit.MEDIEVAL_LIGHT_3);
+                .add(BlockInit.MEDIEVAL_LIGHT_3)
+                .add(BlockInit.MEDIEVAL_LIGHT_4)
+                .add(BlockInit.MEDIEVAL_LIGHT_5)
+                .add(BlockInit.MEDIEVAL_LIGHT_7);
 
     }
 }

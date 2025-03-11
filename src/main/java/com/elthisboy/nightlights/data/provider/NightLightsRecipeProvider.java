@@ -290,8 +290,79 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .criterion(FabricRecipeProvider.hasItem(Blocks.REDSTONE_BLOCK), conditionsFromItem(Blocks.REDSTONE_BLOCK))
                 .offerTo(recipeExporter);
 
+        //medieval_1
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_1)
+                .input('I', Items.IRON_INGOT)
+                .input('T', Items.TORCH)
+                .input('N', Items.IRON_NUGGET)
+                .pattern(" N ")
+                .pattern("ITI")
+                .pattern(" I ")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
+                .offerTo(recipeExporter);
 
 
+        //medieval_2
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_2)
+                .input('I', Items.IRON_INGOT)
+                .input('T', Items.TORCH)
+                .input('P', ItemTags.PLANKS)
+                .pattern("PPP")
+                .pattern("ITI")
+                .pattern("PPP")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
+                .offerTo(recipeExporter);
+
+
+        //medieval_3
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_3)
+                .input('T', Items.TORCH)
+                .input('P', ItemTags.PLANKS)
+                .pattern("PPP")
+                .pattern("PTP")
+                .pattern("PPP")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
+                .offerTo(recipeExporter);
+
+        //medieval_4
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_4)
+                .input('T', Items.TORCH)
+                .input('W', Items.WHITE_WOOL)
+                .input('P', ItemTags.PLANKS)
+                .pattern("W")
+                .pattern("T")
+                .pattern("P")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
+                .offerTo(recipeExporter);
+
+        //medieval_5
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_5)
+                .input('C', Items.CANDLE)
+                .input('N', Items.GOLD_NUGGET)
+                .input('G', Items.GOLD_INGOT)
+                .pattern("CGC")
+                .pattern("NGN")
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
+
+        //medieval_7
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_7)
+                .input('C', Items.CANDLE)
+                .input('N', Items.GOLD_NUGGET)
+                .input('G', Items.GOLD_INGOT)
+                .pattern("NC")
+                .pattern(" G")
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
 
 
 
