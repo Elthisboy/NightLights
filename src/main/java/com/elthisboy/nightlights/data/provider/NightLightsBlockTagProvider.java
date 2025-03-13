@@ -36,11 +36,11 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
                 .add(BlockInit.MODERN_LIGHT_10);
 
         getOrCreateTagBuilder(NightLightsBlockTagProvider.MODERN_LIGHT_DARK)
-                .add(BlockInit.MODERN_LIGHT_5_DARK)
-                .add(BlockInit.MODERN_LIGHT_5_DARK)
-                .add(BlockInit.MODERN_LIGHT_5_DARK)
-                .add(BlockInit.MODERN_LIGHT_5_DARK)
-                .add(BlockInit.MODERN_LIGHT_5_DARK)
+                .add(BlockInit.MODERN_LIGHT_0_DARK)
+                .add(BlockInit.MODERN_LIGHT_1_DARK)
+                .add(BlockInit.MODERN_LIGHT_2_DARK)
+                .add(BlockInit.MODERN_LIGHT_3_DARK)
+                .add(BlockInit.MODERN_LIGHT_4_DARK)
                 .add(BlockInit.MODERN_LIGHT_5_DARK)
                 .add(BlockInit.MODERN_LIGHT_6_DARK)
                 .add(BlockInit.MODERN_LIGHT_8_DARK)
@@ -56,7 +56,14 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
                 .add(BlockInit.MEDIEVAL_LIGHT_3)
                 .add(BlockInit.MEDIEVAL_LIGHT_4)
                 .add(BlockInit.MEDIEVAL_LIGHT_5)
-                .add(BlockInit.MEDIEVAL_LIGHT_7);
+                .add(BlockInit.MEDIEVAL_LIGHT_6)
+                .add(BlockInit.MEDIEVAL_LIGHT_7)
+                .add(BlockInit.MEDIEVAL_LIGHT_8)
+                .add(BlockInit.MEDIEVAL_LIGHT_9)
+                .add(BlockInit.MEDIEVAL_LIGHT_10)
+                .add(BlockInit.MEDIEVAL_LIGHT_11)
+                .add(BlockInit.MEDIEVAL_LIGHT_12);
+
 
     }
 }

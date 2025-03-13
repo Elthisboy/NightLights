@@ -76,7 +76,13 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_3,"Medieval Light 3");
     translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_4,"Medieval Light 4");
     translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_5,"Medieval Light 5");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_6,"Medieval Light 6");
     translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_7,"Medieval Light 7");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_8,"Medieval Light 8");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_9,"Medieval Light 9");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_10,"Medieval Light 10");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_11,"Medieval Light 11");
+    translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_12,"Medieval Light 12");
 
     }
 }

@@ -28,6 +28,8 @@ public class ItemGroupInit {
                         boolean item2IsModernLight = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT);
                         boolean item1IsModernLightDark = item1 instanceof BlockItem && ((BlockItem) item1).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
                         boolean item2IsModernLightDark = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
+                        boolean item1IsModernLightMedieval = item1 instanceof BlockItem && ((BlockItem) item1).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MEDIEVAL_LIGHT);
+                        boolean item2IsModernLightMedieval = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MEDIEVAL_LIGHT);
 
                     //    boolean item1IsFood = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
                     //    boolean item2IsFood = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
@@ -39,6 +41,8 @@ public class ItemGroupInit {
                     if (!item1IsModernLight && item2IsModernLight) return 1;
                     if (item1IsModernLightDark && !item2IsModernLightDark) return -1;
                     if (!item1IsModernLightDark && item2IsModernLightDark) return 1;
+                    if (item1IsModernLightMedieval && !item2IsModernLightMedieval) return -1;
+                    if (!item1IsModernLightMedieval && item2IsModernLightMedieval) return 1;
                     //    if (item1IsFood && !item2IsFood) return -1;
                     //    if (!item1IsFood && item2IsFood) return 1;
                     //    if (item1IsIngredients && !item2IsIngredients) return -1;

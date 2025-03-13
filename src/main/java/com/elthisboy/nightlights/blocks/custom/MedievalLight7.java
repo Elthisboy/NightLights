@@ -95,7 +95,7 @@ public class MedievalLight7 extends Block implements Waterloggable{
         return ActionResult.PASS; // No hace nada si el jugador no tiene Flint and Steel
     }
 
-    // Método para generar partículas de llama
+    // Metodo para generar partículas de llama
     private void spawnFlameParticles(World world, BlockPos pos) {
         for (int i = 0; i < 1; i++) { // Genera múltiples partículas para efecto más realista
             double x = pos.getX() + 0.5; // Centro del bloque

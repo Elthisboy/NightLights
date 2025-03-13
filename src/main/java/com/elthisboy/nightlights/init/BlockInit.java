@@ -107,8 +107,31 @@ public class BlockInit {
     public static final Block MEDIEVAL_LIGHT_5 = registerWithItem("medieval_light_5",
             new MedievalLight5(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
 
+    public static final Block MEDIEVAL_LIGHT_6 = registerWithItem("medieval_light_6",
+            new MedievalLight5(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+
     public static final Block MEDIEVAL_LIGHT_7 = registerWithItem("medieval_light_7",
             new MedievalLight7(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_8 = registerWithItem("medieval_light_8",
+            new MedievalLight7(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_9 = registerWithItem("medieval_light_9",
+            new MedievalLight9(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_10 = registerWithItem("medieval_light_10",
+            new MedievalLight9(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_11 = registerWithItem("medieval_light_11",
+            new MedievalLight11(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block MEDIEVAL_LIGHT_12 = registerWithItem("medieval_light_12",
+            new MedievalLight11(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+
+
+
 
     public static <T extends Block> T register(String name, T block){
         return Registry.register(Registries.BLOCK, NightLights.id(name), block);
