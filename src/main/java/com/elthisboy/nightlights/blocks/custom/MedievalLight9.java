@@ -110,55 +110,53 @@ public class MedievalLight9 extends Block implements Waterloggable, ToggleableBl
         }
         return ActionResult.PASS; // No hace nada si el jugador no tiene Flint and Steel
     }
-    // Método para generar partículas de llama según la orientación del bloque
     private void spawnFlameParticles(World world, BlockPos pos, BlockState state) {
         Direction facing = state.get(FACING);
 
-        //floor
-        double x = pos.getX() + 0.88;
-        double y = pos.getY() + 2;
+        double x = pos.getX() + 0.5;
+        double y = pos.getY() + 0.75;
         double z = pos.getZ() + 0.5;
-
-        double x2 = pos.getX() + 0.13;
-        double y2 = pos.getY() + 2;
-        double z2 = pos.getZ() + 0.5;
-
-        double x3 = pos.getX() + 0.5;
-        double y3 = pos.getY() + 2;
-        double z3 = pos.getZ() + 0.88;
-
-        double x4 = pos.getX() + 0.5;
-        double y4 = pos.getY() + 2;
-        double z4 = pos.getZ() + 0.13;
-
-
-
-
-        double offsetPrimary = 0.3; // Desplazamiento en una dirección
-        double offsetSecondary = 0.15; // Segundo desplazamiento para efecto más realista
 
         switch (facing) {
             case NORTH:
-                // Partículas alineadas en dirección X (para NORTE y SUR)
-                world.addParticle(ParticleTypes.FLAME, x , y, z, 0, 0.005, 0);
-                world.addParticle(ParticleTypes.FLAME, x2 , y2, z2, 0, 0.005, 0);
-                world.addParticle(ParticleTypes.FLAME, x3, y3, z3, 0, 0.005, 0);
-                world.addParticle(ParticleTypes.FLAME, x4, y4, z4 , 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x , y + 0.2, z - 0.115 , 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.4, y + 0.2, z + 0.2, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x - 0.4, y + 0.2, z + 0.2, 0, 0.005, 0);
                 break;
             case SOUTH:
-                // Partículas alineadas en dirección X (para NORTE y SUR)
-                world.addParticle(ParticleTypes.FLAME, x , y, z, 0, 0.005, 0);
-                world.addParticle(ParticleTypes.FLAME, x2 , y2, z2, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x , y + 0.2, z + 0.115 , 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.4, y + 0.2, z - 0.2, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x - 0.4, y + 0.2, z - 0.2, 0, 0.005, 0);
                 break;
+
             case EAST:
-            case WEST:
-                // Partículas alineadas en dirección Z (para ESTE y OESTE)
-                world.addParticle(ParticleTypes.FLAME, x3, y3, z3, 0, 0.005, 0);
-                world.addParticle(ParticleTypes.FLAME, x4, y4, z4 , 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.115 , y + 0.2, z, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x - 0.2, y + 0.2, z + 0.4, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x - 0.2, y + 0.2, z - 0.4, 0, 0.005, 0);
+                break;
+
+            case WEST: //falta este no más! DEBO COPIAR EL DE ARRIBA!!!!!!!!!!
+                world.addParticle(ParticleTypes.FLAME, x - 0.115 , y + 0.2, z, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.2, y + 0.2, z + 0.4, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.2, y + 0.2, z - 0.4, 0, 0.005, 0);
+                break;
+
+            case UP:
+                world.addParticle(ParticleTypes.FLAME, x + 0.4, y + 0.5 , z, 0, 0.006, 0);
+                world.addParticle(ParticleTypes.FLAME, x - 0.4, y + 0.5, z, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x, y + 0.5 , z + 0.4, 0, 0.002, 0);
+                world.addParticle(ParticleTypes.FLAME, x, y + 0.5 , z - 0.4, 0, 0.003, 0);
+
+                break;
+            case DOWN:
+                world.addParticle(ParticleTypes.FLAME, x + 0.4, y + 0.1 , z, 0, 0.004, 0);
+                world.addParticle(ParticleTypes.FLAME, x - 0.4, y + 0.1, z, 0, 0.002, 0);
+                world.addParticle(ParticleTypes.FLAME, x, y + 0.1 , z + 0.4, 0, 0.006, 0);
+                world.addParticle(ParticleTypes.FLAME, x, y + 0.1 , z - 0.4, 0, 0.003, 0);
+
                 break;
         }
     }
-
     // Para hacer que las partículas aparezcan constantemente si está activado:
     @Override
     public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {

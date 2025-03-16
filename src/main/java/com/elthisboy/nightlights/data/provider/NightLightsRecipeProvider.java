@@ -352,6 +352,19 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
                 .offerTo(recipeExporter);
 
+
+        //medieval_6
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_6)
+                .input('C', Items.CANDLE)
+                .input('N', Items.IRON_NUGGET)
+                .input('G', Items.IRON_INGOT)
+                .pattern("CGC")
+                .pattern("NGN")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
+
         //medieval_7
         ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_7)
                 .input('C', Items.CANDLE)
@@ -363,6 +376,75 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
                 .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
                 .offerTo(recipeExporter);
+
+        //medieval_8
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_8)
+                .input('C', Items.CANDLE)
+                .input('N', Items.IRON_NUGGET)
+                .input('G', Items.IRON_INGOT)
+                .pattern("NC")
+                .pattern(" G")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
+
+
+        //medieval_9
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_9)
+                .input('C', Items.CANDLE)
+                .input('N', Items.IRON_NUGGET)
+                .input('G', Items.IRON_INGOT)
+                .pattern("CGC")
+                .pattern("NCN")
+                .pattern("NGN")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
+
+        //medieval_10
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_10)
+                .input('C', Items.CANDLE)
+                .input('N', Items.GOLD_NUGGET)
+                .input('G', Items.GOLD_INGOT)
+                .pattern("CGC")
+                .pattern("NCN")
+                .pattern("NGN")
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
+
+
+
+        //medieval_11
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_11)
+                .input('C', Items.CANDLE)
+                .input('N', Items.GOLD_NUGGET)
+                .input('G', Items.GOLD_INGOT)
+                .pattern("CN ")
+                .pattern("GCC")
+                .pattern("GGN")
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
+
+
+        //medieval_12
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_12)
+                .input('C', Items.CANDLE)
+                .input('N', Items.IRON_NUGGET)
+                .input('G', Items.IRON_INGOT)
+                .pattern("CN ")
+                .pattern("GCC")
+                .pattern("GGN")
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
+                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
+                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
+                .offerTo(recipeExporter);
+
 
 
 

@@ -97,39 +97,39 @@ public class MedievalLight11 extends Block implements Waterloggable {
     private void spawnFlameParticles(World world, BlockPos pos, BlockState state) {
         Direction facing = state.get(FACING);
 
-        double x = pos.getX() + 0.88;
-        double y = pos.getY() + 0.95;
-        double z = pos.getZ() + 0.5;
-
-        double x2 = pos.getX() + 0.13;
-        double y2 = pos.getY() + 0.95;
-        double z2 = pos.getZ() + 0.5;
-
-
-
-        double x3 = pos.getX() + 0.5;
-        double y3 = pos.getY() + 0.95;
-        double z3 = pos.getZ() + 0.88;
-
-        double x4 = pos.getX() + 0.5;
-        double y4 = pos.getY() + 0.95;
-        double z4 = pos.getZ() + 0.13;
-
-        double offsetPrimary = 0.3; // Desplazamiento en una dirección
-        double offsetSecondary = 0.15; // Segundo desplazamiento para efecto más realista
+        double x = pos.getX();
+        double y = pos.getY();
+        double z = pos.getZ();
 
         switch (facing) {
             case NORTH:
+                world.addParticle(ParticleTypes.FLAME, x + 0.125, y + 1, z + 0.5, 0, 0.006, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.85, y + 1.2, z + 0.5, 0, 0.005, 0);
+
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 0.8, z + 0.85, 0, 0.002, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 0.65, z + 0.125, 0, 0.0003, 0);
+                break;
+
             case SOUTH:
                 // Partículas alineadas en dirección X (para NORTE y SUR)
-                world.addParticle(ParticleTypes.FLAME, x , y, z, 0, 0.005, 0);
-                world.addParticle(ParticleTypes.FLAME, x2 , y2, z2, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.125, y + 1.2, z + 0.5, 0, 0.006, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.85, y + 1, z + 0.5, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 0.65, z + 0.85, 0, 0.002, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 0.8, z + 0.125, 0, 0.0003, 0);
                 break;
+
             case EAST:
+                world.addParticle(ParticleTypes.FLAME, x + 0.125, y + 0.8, z + 0.5, 0, 0.006, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.85, y + 0.65, z + 0.5, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 1.2, z + 0.85, 0, 0.002, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 1, z + 0.125, 0, 0.0003, 0);
+                break;
             case WEST:
                 // Partículas alineadas en dirección Z (para ESTE y OESTE)
-                world.addParticle(ParticleTypes.FLAME, x3, y3, z3, 0, 0.005, 0);
-                world.addParticle(ParticleTypes.FLAME, x4, y4, z4 , 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.125, y + 0.65, z + 0.5, 0, 0.006, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.85, y + 0.8, z + 0.5, 0, 0.005, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 1, z + 0.85, 0, 0.002, 0);
+                world.addParticle(ParticleTypes.FLAME, x + 0.5, y + 1.2, z + 0.125, 0, 0.0003, 0);
                 break;
         }
     }
