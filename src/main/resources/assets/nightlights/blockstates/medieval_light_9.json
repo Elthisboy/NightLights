@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=up,activated=false": { "model": "nightlights:block/medieval_light_9_floor" },
+    "facing=up,activated=true": { "model": "nightlights:block/medieval_light_9_floor" },
+
+    "facing=down,activated=false": { "model": "nightlights:block/medieval_light_9_roof" },
+    "facing=down,activated=true": { "model": "nightlights:block/medieval_light_9_roof" },
+
+    "facing=north,activated=false": { "model": "nightlights:block/medieval_light_9_wall", "y": 180 },
+    "facing=north,activated=true": { "model": "nightlights:block/medieval_light_9_wall", "y": 180 },
+
+
+    "facing=south,activated=false": { "model": "nightlights:block/medieval_light_9_wall"  },
+    "facing=south,activated=true": { "model": "nightlights:block/medieval_light_9_wall"},
+
+    "facing=west,activated=false": { "model": "nightlights:block/medieval_light_9_wall", "y": 90 },
+    "facing=west,activated=true": { "model": "nightlights:block/medieval_light_9_wall",  "y": 90 },
+
+    "facing=east,activated=false": { "model": "nightlights:block/medieval_light_9_wall",  "y": 270   },
+    "facing=east,activated=true": { "model": "nightlights:block/medieval_light_9_wall", "y": 270}
+  }
+}

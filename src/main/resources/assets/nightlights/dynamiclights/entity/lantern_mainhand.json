@@ -1,0 +1,9 @@
+{
+  "match": {
+    "type": "minecraft:player",
+    "mainhand": {
+      "items": "nightlights:lantern"
+    }
+  },
+  "luminance": 15
+}

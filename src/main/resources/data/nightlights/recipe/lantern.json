@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "item": "minecraft:iron_nugget" },
+    "G": { "item": "minecraft:glowstone_dust" },
+    "T": { "item": "minecraft:torch" }
+  },
+  "pattern": [
+    "III",
+    "IGI",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nightlights:lantern"
+  }
+}

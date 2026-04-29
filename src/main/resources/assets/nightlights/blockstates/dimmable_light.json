@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=up,light_level=0":    { "model": "nightlights:block/dimmable_light_off" },
+    "facing=up,light_level=1":    { "model": "nightlights:block/dimmable_light_low" },
+    "facing=up,light_level=2":    { "model": "nightlights:block/dimmable_light_mid" },
+    "facing=up,light_level=3":    { "model": "nightlights:block/dimmable_light_on" },
+    "facing=down,light_level=0":  { "model": "nightlights:block/dimmable_light_off",  "x": 180 },
+    "facing=down,light_level=1":  { "model": "nightlights:block/dimmable_light_low",  "x": 180 },
+    "facing=down,light_level=2":  { "model": "nightlights:block/dimmable_light_mid",  "x": 180 },
+    "facing=down,light_level=3":  { "model": "nightlights:block/dimmable_light_on",   "x": 180 },
+    "facing=north,light_level=0": { "model": "nightlights:block/dimmable_light_off",  "x": 90 },
+    "facing=north,light_level=1": { "model": "nightlights:block/dimmable_light_low",  "x": 90 },
+    "facing=north,light_level=2": { "model": "nightlights:block/dimmable_light_mid",  "x": 90 },
+    "facing=north,light_level=3": { "model": "nightlights:block/dimmable_light_on",   "x": 90 },
+    "facing=south,light_level=0": { "model": "nightlights:block/dimmable_light_off",  "x": 270 },
+    "facing=south,light_level=1": { "model": "nightlights:block/dimmable_light_low",  "x": 270 },
+    "facing=south,light_level=2": { "model": "nightlights:block/dimmable_light_mid",  "x": 270 },
+    "facing=south,light_level=3": { "model": "nightlights:block/dimmable_light_on",   "x": 270 },
+    "facing=west,light_level=0":  { "model": "nightlights:block/dimmable_light_off",  "x": 90, "y": 270 },
+    "facing=west,light_level=1":  { "model": "nightlights:block/dimmable_light_low",  "x": 90, "y": 270 },
+    "facing=west,light_level=2":  { "model": "nightlights:block/dimmable_light_mid",  "x": 90, "y": 270 },
+    "facing=west,light_level=3":  { "model": "nightlights:block/dimmable_light_on",   "x": 90, "y": 270 },
+    "facing=east,light_level=0":  { "model": "nightlights:block/dimmable_light_off",  "x": 90, "y": 90 },
+    "facing=east,light_level=1":  { "model": "nightlights:block/dimmable_light_low",  "x": 90, "y": 90 },
+    "facing=east,light_level=2":  { "model": "nightlights:block/dimmable_light_mid",  "x": 90, "y": 90 },
+    "facing=east,light_level=3":  { "model": "nightlights:block/dimmable_light_on",   "x": 90, "y": 90 }
+  }
+}

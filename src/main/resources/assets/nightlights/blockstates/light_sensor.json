@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "activated=false,dark_mode=false": { "model": "nightlights:block/light_sensor_off" },
+    "activated=false,dark_mode=true":  { "model": "nightlights:block/light_sensor_off" },
+    "activated=true,dark_mode=false":  { "model": "nightlights:block/light_sensor_on" },
+    "activated=true,dark_mode=true":   { "model": "nightlights:block/light_sensor_on" }
+  }
+}

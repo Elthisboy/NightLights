@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "G": { "item": "minecraft:glowstone" },
+    "R": { "item": "minecraft:redstone" },
+    "D": { "item": "minecraft:daylight_detector" }
+  },
+  "pattern": [
+    "IRI",
+    "IGI",
+    "IDI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nightlights:emergency_light"
+  }
+}
