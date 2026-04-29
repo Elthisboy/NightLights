@@ -1,4 +1,18 @@
 {
+  "block.nightlights.channel.none": "Channel: All (no channel)",
+  "block.nightlights.channel.set": "Channel: %s",
+  "block.nightlights.dimmable_light": "Dimmable Light",
+  "block.nightlights.dimmable_light.level_0": "Brightness: Off",
+  "block.nightlights.dimmable_light.level_1": "Brightness: Low",
+  "block.nightlights.dimmable_light.level_2": "Brightness: Medium",
+  "block.nightlights.dimmable_light.level_3": "Brightness: Max",
+  "block.nightlights.dimmable_light.off": "Light turned off",
+  "block.nightlights.emergency_light": "Emergency Light",
+  "block.nightlights.emergency_light.mode_auto": "Mode: Automatic (detects mobs)",
+  "block.nightlights.emergency_light.mode_manual": "Mode: Manual",
+  "block.nightlights.light_sensor": "Light Sensor",
+  "block.nightlights.light_sensor.mode_dark": "Mode: Dark (any darkness)",
+  "block.nightlights.light_sensor.mode_night": "Mode: Night (sky light)",
   "block.nightlights.medieval_light_1": "Medieval Light 1",
   "block.nightlights.medieval_light_10": "Medieval Light 10",
   "block.nightlights.medieval_light_11": "Medieval Light 11",
@@ -38,5 +52,6 @@
   "item.nightlights.control": "Control",
   "item.nightlights.control.activated": "You have turned on the blocks!",
   "item.nightlights.control.deactivated": "You have turned off the blocks!",
+  "item.nightlights.lantern": "Portable Lantern",
   "itemGroup.nightlights.titleGroup": "Night Lights Mod"
 }

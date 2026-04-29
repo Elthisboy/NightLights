@@ -1,24 +1,33 @@
 {
   "variants": {
+    "activated=false,facing=north,powered=false": { "model": "nightlights:block/wall_switch_off" },
+    "activated=false,facing=north,powered=true":  { "model": "nightlights:block/wall_switch_off" },
+    "activated=true,facing=north,powered=false":  { "model": "nightlights:block/wall_switch_on" },
+    "activated=true,facing=north,powered=true":   { "model": "nightlights:block/wall_switch_on" },
 
-    "facing=north,activated=false": { "model": "nightlights:block/wall_switch_off" },
-    "facing=north,activated=true": { "model": "nightlights:block/wall_switch_on" },
+    "activated=false,facing=south,powered=false": { "model": "nightlights:block/wall_switch_off", "x": 180 },
+    "activated=false,facing=south,powered=true":  { "model": "nightlights:block/wall_switch_off", "x": 180 },
+    "activated=true,facing=south,powered=false":  { "model": "nightlights:block/wall_switch_on",  "x": 180 },
+    "activated=true,facing=south,powered=true":   { "model": "nightlights:block/wall_switch_on",  "x": 180 },
 
-    "facing=south,activated=false": { "model": "nightlights:block/wall_switch_off", "x": 180 },
-    "facing=south,activated=true": { "model": "nightlights:block/wall_switch_on", "x": 180 },
+    "activated=false,facing=east,powered=false":  { "model": "nightlights:block/wall_switch_off", "y": 90 },
+    "activated=false,facing=east,powered=true":   { "model": "nightlights:block/wall_switch_off", "y": 90 },
+    "activated=true,facing=east,powered=false":   { "model": "nightlights:block/wall_switch_on",  "y": 90 },
+    "activated=true,facing=east,powered=true":    { "model": "nightlights:block/wall_switch_on",  "y": 90 },
 
-    "facing=down,activated=false": { "model": "nightlights:block/wall_switch_off", "x": 90 },
-    "facing=down,activated=true": { "model": "nightlights:block/wall_switch_on", "x": 90 },
+    "activated=false,facing=west,powered=false":  { "model": "nightlights:block/wall_switch_off", "y": 270 },
+    "activated=false,facing=west,powered=true":   { "model": "nightlights:block/wall_switch_off", "y": 270 },
+    "activated=true,facing=west,powered=false":   { "model": "nightlights:block/wall_switch_on",  "y": 270 },
+    "activated=true,facing=west,powered=true":    { "model": "nightlights:block/wall_switch_on",  "y": 270 },
 
-    "facing=up,activated=false": { "model": "nightlights:block/wall_switch_off", "x": 270},
-    "facing=up,activated=true": { "model": "nightlights:block/wall_switch_on", "x": 270},
+    "activated=false,facing=up,powered=false":    { "model": "nightlights:block/wall_switch_off", "x": 270 },
+    "activated=false,facing=up,powered=true":     { "model": "nightlights:block/wall_switch_off", "x": 270 },
+    "activated=true,facing=up,powered=false":     { "model": "nightlights:block/wall_switch_on",  "x": 270 },
+    "activated=true,facing=up,powered=true":      { "model": "nightlights:block/wall_switch_on",  "x": 270 },
 
-
-
-    "facing=west,activated=false": { "model": "nightlights:block/wall_switch_off", "y": 270 },
-    "facing=west,activated=true": { "model": "nightlights:block/wall_switch_on", "y": 270 },
-
-    "facing=east,activated=false": { "model": "nightlights:block/wall_switch_off", "y": 90 },
-    "facing=east,activated=true": { "model": "nightlights:block/wall_switch_on", "y": 90 }
+    "activated=false,facing=down,powered=false":  { "model": "nightlights:block/wall_switch_off", "x": 90 },
+    "activated=false,facing=down,powered=true":   { "model": "nightlights:block/wall_switch_off", "x": 90 },
+    "activated=true,facing=down,powered=false":   { "model": "nightlights:block/wall_switch_on",  "x": 90 },
+    "activated=true,facing=down,powered=true":    { "model": "nightlights:block/wall_switch_on",  "x": 90 }
   }
 }

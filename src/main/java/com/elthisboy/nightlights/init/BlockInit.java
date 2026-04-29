@@ -145,6 +145,23 @@ public class BlockInit {
     public static <T extends Block> T registerWithItem(String name, T block){
         return registerWithItem(name, block, new Item.Settings());
     }
+    // ── Nuevos bloques ──────────────────────────────────────────────────────────
+
+    public static final Block LIGHT_SENSOR = registerWithItem("light_sensor",
+            new com.elthisboy.nightlights.blocks.custom.LightSensor(
+                AbstractBlock.Settings.create().strength(0.5F).nonOpaque().ticksRandomly()));
+
+    // LightSource: invisible, no item, only placed by PortableLantern
+    public static final Block LIGHT_SOURCE = register("light_source",
+            new com.elthisboy.nightlights.blocks.custom.LightSource(
+                AbstractBlock.Settings.create().replaceable().noCollision().strength(0).luminance(s -> s.get(com.elthisboy.nightlights.blocks.custom.LightSource.LEVEL))));
+
+    public static final Block DIMMABLE_LIGHT = registerWithItem("dimmable_light",
+            new DimmableLight(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque()));
+
+    public static final Block EMERGENCY_LIGHT = registerWithItem("emergency_light",
+            new EmergencyLight(AbstractBlock.Settings.create().strength(0.75F, 0.75F).nonOpaque().ticksRandomly()));
+
     public static void load() {}
 
 }

@@ -33,7 +33,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
 
         translationBuilder.add("item.nightlights.control.activated", "You have turned on the blocks!");
         translationBuilder.add("item.nightlights.control.deactivated", "You have turned off the blocks!");
-    //.................................................ITEMS................................................
+        //.................................................ITEMS................................................
     translationBuilder.add(ItemInit.CONTROL,"Control");
 
 
@@ -83,6 +83,30 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_10,"Medieval Light 10");
     translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_11,"Medieval Light 11");
     translationBuilder.add(BlockInit.MEDIEVAL_LIGHT_12,"Medieval Light 12");
+
+    translationBuilder.add(BlockInit.DIMMABLE_LIGHT, "Dimmable Light");
+    translationBuilder.add(BlockInit.EMERGENCY_LIGHT, "Emergency Light");
+
+    translationBuilder.add("block.nightlights.dimmable_light.off",     "Light turned off");
+    translationBuilder.add("block.nightlights.dimmable_light.level_0", "Brightness: Off");
+    translationBuilder.add("block.nightlights.dimmable_light.level_1", "Brightness: Low");
+    translationBuilder.add("block.nightlights.dimmable_light.level_2", "Brightness: Medium");
+    translationBuilder.add("block.nightlights.dimmable_light.level_3", "Brightness: Max");
+
+    translationBuilder.add("block.nightlights.emergency_light.mode_auto",   "Mode: Automatic (detects mobs)");
+    translationBuilder.add("block.nightlights.emergency_light.mode_manual", "Mode: Manual");
+
+    // Channel messages
+    translationBuilder.add("block.nightlights.channel.none",    "Channel: All (no channel)");
+    translationBuilder.add("block.nightlights.channel.set",     "Channel: %s");
+
+    // Light sensor
+    translationBuilder.add(BlockInit.LIGHT_SENSOR,                               "Light Sensor");
+    translationBuilder.add("block.nightlights.light_sensor.mode_night", "Mode: Night (sky light)");
+    translationBuilder.add("block.nightlights.light_sensor.mode_dark",  "Mode: Dark (any darkness)");
+
+    // Lanterns
+    translationBuilder.add(ItemInit.LANTERN, "Portable Lantern");
 
     }
 }

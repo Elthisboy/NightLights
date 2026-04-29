@@ -458,7 +458,41 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
 
 
-        System.out.println("🎨 TODO GENERADO!!");
+        // DIMMABLE LIGHT
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.DIMMABLE_LIGHT, 2)
+                .input('Q', Items.QUARTZ_BLOCK)
+                .input('G', Items.GLOWSTONE_DUST)
+                .input('R', Items.REDSTONE)
+                .pattern("QQQ")
+                .pattern("GRG")
+                .criterion(FabricRecipeProvider.hasItem(Items.REDSTONE), conditionsFromItem(Items.REDSTONE))
+                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ_BLOCK), conditionsFromItem(Items.QUARTZ_BLOCK))
+                .offerTo(recipeExporter);
 
+        // EMERGENCY LIGHT
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.EMERGENCY_LIGHT)
+                .input('I', Items.IRON_INGOT)
+                .input('G', Items.GLOWSTONE)
+                .input('R', Items.REDSTONE)
+                .input('D', Blocks.DAYLIGHT_DETECTOR)
+                .pattern("IRI")
+                .pattern("IGI")
+                .pattern("IDI")
+                .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE), conditionsFromItem(Items.GLOWSTONE))
+                .criterion(FabricRecipeProvider.hasItem(Items.REDSTONE), conditionsFromItem(Items.REDSTONE))
+                .offerTo(recipeExporter);
+
+        // LIGHT_SENSOR — crafted with daylight sensor + quartz + redstone
+        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.LIGHT_SENSOR)
+                .input('D', Blocks.DAYLIGHT_DETECTOR)
+                .input('Q', Items.QUARTZ)
+                .input('R', Items.REDSTONE)
+                .pattern("QQQ")
+                .pattern("RDR")
+                .criterion(FabricRecipeProvider.hasItem(Blocks.DAYLIGHT_DETECTOR), conditionsFromItem(Blocks.DAYLIGHT_DETECTOR))
+                .criterion(FabricRecipeProvider.hasItem(Items.REDSTONE), conditionsFromItem(Items.REDSTONE))
+                .offerTo(recipeExporter);
+
+        System.out.println("Done!");
     }
 }

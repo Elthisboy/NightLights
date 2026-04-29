@@ -55,6 +55,9 @@ public class NightLightsBlockTableProvider extends FabricBlockLootTableProvider 
         addDrop(BlockInit.MEDIEVAL_LIGHT_9);
         addDrop(BlockInit.MEDIEVAL_LIGHT_10);
         addDrop(BlockInit.MEDIEVAL_LIGHT_11);
+        addDrop(BlockInit.LIGHT_SENSOR);
+        addDrop(BlockInit.DIMMABLE_LIGHT);
+        addDrop(BlockInit.EMERGENCY_LIGHT);
 
 
     }

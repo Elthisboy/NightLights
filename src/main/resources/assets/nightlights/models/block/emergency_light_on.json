@@ -1,0 +1,7 @@
+{
+  "parent": "nightlights:block/modern_light_1_on",
+  "textures": {
+    "0": "nightlights:block/modern_light_1_on",
+    "particle": "nightlights:block/modern_light_1_on"
+  }
+}

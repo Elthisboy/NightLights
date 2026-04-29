@@ -21,6 +21,7 @@ public class ItemGroupInit {
             .entries((displayContext, entries) -> Registries.ITEM.getIds()
                     .stream()
                     .filter(key -> key.getNamespace().equals(NightLights.MOD_ID))
+                    .filter(key -> !key.getPath().equals("lantern") && !key.getPath().equals("light_source"))
                     .map(Registries.ITEM::getOrEmpty)
                     .map(Optional::orElseThrow)
                     .sorted((item1, item2) -> {
