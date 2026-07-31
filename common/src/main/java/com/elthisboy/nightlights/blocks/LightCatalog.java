@@ -83,7 +83,7 @@ public enum LightCatalog {
      * las cuatro caras horizontales. Mientras el arte sea asi, el JSON a mano es
      * mas claro que codificar la excepcion en Java.
      */
-    public enum ModelStyle { FACE_MOUNTED, FACE_MOUNTED_DARK, HANDWRITTEN }
+    public enum ModelStyle { FACE_MOUNTED, FACE_MOUNTED_DARK, HORIZONTAL, HANDWRITTEN }
 
     private final String id;
     private final Family family;
@@ -121,28 +121,44 @@ public enum LightCatalog {
 
     /** Como se arma el blockstate. Ver {@link ModelStyle}. */
     public ModelStyle modelStyle() {
-        return switch (family) {
-            case MODERN      -> ModelStyle.FACE_MOUNTED;
-            case MODERN_DARK -> ModelStyle.FACE_MOUNTED_DARK;
-            // medieval_light_2 y 3 son las unicas medievales que siguen la regla
-            case MEDIEVAL    -> (this == MEDIEVAL_LIGHT_2 || this == MEDIEVAL_LIGHT_3)
-                                ? ModelStyle.FACE_MOUNTED : ModelStyle.HANDWRITTEN;
-            default          -> ModelStyle.HANDWRITTEN;
+        return switch (this) {
+            // Velas de piso: cuatro caras horizontales rotadas en Y
+            case MEDIEVAL_LIGHT_5, MEDIEVAL_LIGHT_6, MEDIEVAL_LIGHT_7,
+                 MEDIEVAL_LIGHT_8, MEDIEVAL_LIGHT_11, MEDIEVAL_LIGHT_12 -> ModelStyle.HORIZONTAL;
+            // 1, 9 y 10 usan un modelo distinto por cara (floor/roof/wall);
+            // 4 solo tiene modelo encendido y su JSON ya cubre las seis caras
+            case MEDIEVAL_LIGHT_1, MEDIEVAL_LIGHT_4,
+                 MEDIEVAL_LIGHT_9, MEDIEVAL_LIGHT_10 -> ModelStyle.HANDWRITTEN;
+            default -> switch (family) {
+                case MODERN      -> ModelStyle.FACE_MOUNTED;
+                case MODERN_DARK -> ModelStyle.FACE_MOUNTED_DARK;
+                case MEDIEVAL    -> ModelStyle.FACE_MOUNTED; // 2 y 3
+                default          -> ModelStyle.HANDWRITTEN;
+            };
         };
     }
 
     /**
      * Nombre del modelo apagado / encendido.
      *
-     * Las variantes oscuras rompen la convencion: se registran como
-     * {@code modern_light_0_dark} pero sus modelos son
-     * {@code modern_light_0_off_dark}, con el sufijo al final.
+     * Dos excepciones a la convencion {@code <id>_off} / {@code <id>_on}:
+     *
+     * - Las variantes oscuras se registran como {@code modern_light_0_dark}
+     *   pero sus modelos son {@code modern_light_0_off_dark}, con el sufijo
+     *   al final.
+     * - Las velas de piso no tienen modelo apagado, asi que usan el mismo para
+     *   los dos estados y se ven encendidas siempre. Eso se arregla dibujando
+     *   el modelo apagado, no tocando codigo.
      */
     public String model(boolean lit) {
-        String state = lit ? "_on" : "_off";
-        return modelStyle() == ModelStyle.FACE_MOUNTED_DARK
-                ? id.replace("_dark", "") + state + "_dark"
-                : id + state;
+        return switch (this) {
+            case MEDIEVAL_LIGHT_5, MEDIEVAL_LIGHT_6,
+                 MEDIEVAL_LIGHT_7, MEDIEVAL_LIGHT_8   -> id + "_on";
+            case MEDIEVAL_LIGHT_11, MEDIEVAL_LIGHT_12 -> id;
+            default -> modelStyle() == ModelStyle.FACE_MOUNTED_DARK
+                    ? id.replace("_dark", "") + (lit ? "_on" : "_off") + "_dark"
+                    : id + (lit ? "_on" : "_off");
+        };
     }
 
     /**
