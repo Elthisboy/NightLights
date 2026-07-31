@@ -71,6 +71,20 @@ public enum LightCatalog {
     /** Para tags y para ordenar la pestana del creativo. */
     public enum Family { MODERN, MODERN_DARK, MEDIEVAL, MEDIEVAL_FIRE }
 
+    /**
+     * Si el blockstate de la luz se puede generar o hay que escribirlo a mano.
+     *
+     * Las 22 luces FACE_MOUNTED comparten exactamente la misma tabla de
+     * rotaciones (UP sin rotar, DOWN x180, NORTH x90, SOUTH x270, WEST x90+y270,
+     * EAST x90+y90) y el mismo par de modelos off/on, asi que salen por datagen.
+     *
+     * Las HANDWRITTEN no siguen esa regla: unas usan modelos distintos por cara
+     * (floor/roof/wall), otras solo tienen modelo encendido y otras solo cubren
+     * las cuatro caras horizontales. Mientras el arte sea asi, el JSON a mano es
+     * mas claro que codificar la excepcion en Java.
+     */
+    public enum ModelStyle { FACE_MOUNTED, FACE_MOUNTED_DARK, HANDWRITTEN }
+
     private final String id;
     private final Family family;
     private final int lightLevel;
@@ -104,6 +118,32 @@ public enum LightCatalog {
     public String id()        { return id; }
     public Family family()    { return family; }
     public boolean isCandle() { return flames != null; }
+
+    /** Como se arma el blockstate. Ver {@link ModelStyle}. */
+    public ModelStyle modelStyle() {
+        return switch (family) {
+            case MODERN      -> ModelStyle.FACE_MOUNTED;
+            case MODERN_DARK -> ModelStyle.FACE_MOUNTED_DARK;
+            // medieval_light_2 y 3 son las unicas medievales que siguen la regla
+            case MEDIEVAL    -> (this == MEDIEVAL_LIGHT_2 || this == MEDIEVAL_LIGHT_3)
+                                ? ModelStyle.FACE_MOUNTED : ModelStyle.HANDWRITTEN;
+            default          -> ModelStyle.HANDWRITTEN;
+        };
+    }
+
+    /**
+     * Nombre del modelo apagado / encendido.
+     *
+     * Las variantes oscuras rompen la convencion: se registran como
+     * {@code modern_light_0_dark} pero sus modelos son
+     * {@code modern_light_0_off_dark}, con el sufijo al final.
+     */
+    public String model(boolean lit) {
+        String state = lit ? "_on" : "_off";
+        return modelStyle() == ModelStyle.FACE_MOUNTED_DARK
+                ? id.replace("_dark", "") + state + "_dark"
+                : id + state;
+    }
 
     /**
      * Nombre en ingles, para el datagen del lang.
