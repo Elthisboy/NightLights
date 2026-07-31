@@ -1,16 +1,16 @@
 package com.elthisboy.nightlights.blocks.custom;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.random.Random;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Clase base para luces MEDIEVALES DE FUEGO (velas, antorchas).
@@ -19,49 +19,49 @@ import net.minecraft.world.World;
  */
 public abstract class AbstractCandleLight extends AbstractNightLight {
 
-    public AbstractCandleLight(Settings settings, int lightLevel) {
+    public AbstractCandleLight(Properties settings, int lightLevel) {
         super(settings, lightLevel);
     }
 
     // Sobreescribe toggleState para NO hacer nada — el switch las ignora
     @Override
-    public void toggleState(World world, BlockPos pos, BlockState state, boolean activate) {
+    public void toggleState(Level level, BlockPos pos, BlockState state, boolean activate) {
         // Intencional: las velas no responden al WallSwitch
     }
 
     @Override
-    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (world.isClient()) return ActionResult.SUCCESS;
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.isClientSide()) return InteractionResult.SUCCESS;
 
-        boolean isLit = state.get(ACTIVATED);
-        ItemStack hand = player.getMainHandStack();
+        boolean isLit = state.getValue(ACTIVATED);
+        ItemStack hand = player.getMainHandItem();
 
-        if (hand.isOf(Items.FLINT_AND_STEEL)) {
-            world.setBlockState(pos, state.with(ACTIVATED, !isLit), 3);
+        if (hand.is(Items.FLINT_AND_STEEL)) {
+            level.setBlock(pos, state.setValue(ACTIVATED, !isLit), 3);
             if (!isLit) {
-                world.playSound(null, pos, SoundEvents.ITEM_FLINTANDSTEEL_USE,
-                        SoundCategory.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE,
+                        SoundSource.BLOCKS, 1.0F, 1.0F);
             }
-            return ActionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
 
         if (hand.isEmpty() && isLit) {
-            world.setBlockState(pos, state.with(ACTIVATED, false), 3);
+            level.setBlock(pos, state.setValue(ACTIVATED, false), 3);
             // Blow-out sound
-            world.playSound(null, pos, SoundEvents.BLOCK_CANDLE_EXTINGUISH,
-                    SoundCategory.BLOCKS, 1.0F, 1.0F);
-            return ActionResult.SUCCESS;
+            level.playSound(null, pos, SoundEvents.CANDLE_EXTINGUISH,
+                    SoundSource.BLOCKS, 1.0F, 1.0F);
+            return InteractionResult.SUCCESS;
         }
 
-        return ActionResult.PASS;
+        return InteractionResult.PASS;
     }
 
     @Override
-    public void randomDisplayTick(BlockState state, World world, BlockPos pos, Random random) {
-        if (state.get(ACTIVATED)) {
-            spawnFlameParticles(world, pos, state);
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(ACTIVATED)) {
+            spawnFlameParticles(level, pos, state);
         }
     }
 
-    protected abstract void spawnFlameParticles(World world, BlockPos pos, BlockState state);
+    protected abstract void spawnFlameParticles(Level level, BlockPos pos, BlockState state);
 }

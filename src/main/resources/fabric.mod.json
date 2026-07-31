@@ -26,13 +26,6 @@
 			"com.elthisboy.nightlights.NightLightsDataGenerator"
 		]
 	},
-	"mixins": [
-		"nightlights.mixins.json",
-		{
-			"config": "nightlights.client.mixins.json",
-			"environment": "client"
-		}
-	],
 	"depends": {
 		"fabricloader": ">=0.16.10",
 		"minecraft": "~1.21.1",

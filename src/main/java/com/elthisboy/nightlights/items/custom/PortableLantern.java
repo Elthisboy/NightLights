@@ -1,16 +1,16 @@
 package com.elthisboy.nightlights.items.custom;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.Hand;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.TypedActionResult;
-import net.minecraft.world.World;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 
 /**
  * Portable Lantern — one item, two behaviors depending on which hand:
  *   Main hand  → light level 15 (full brightness)
- *   Off hand   → light level 12 (dim, ambient)
+ *   Off hand   → light level 10 (dim, ambient)
  *
  * Implements dev.lambdaurora.lambdynlights.api.item.LuminanceItem via duck typing:
  * LambDynamicLights calls getLuminance(stack, submerged) if the item has that method.
@@ -20,7 +20,7 @@ public class PortableLantern extends Item {
     public static final int LEVEL_MAIN = 15;
     public static final int LEVEL_OFF  = 10;
 
-    public PortableLantern(Settings settings) {
+    public PortableLantern(Properties settings) {
         super(settings);
     }
 
@@ -42,7 +42,7 @@ public class PortableLantern extends Item {
     }
 
     @Override
-    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-        return TypedActionResult.pass(user.getStackInHand(hand));
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        return InteractionResultHolder.pass(player.getItemInHand(hand));
     }
 }

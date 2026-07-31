@@ -4,495 +4,455 @@ import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.init.ItemInit;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.minecraft.block.Blocks;
-import net.minecraft.data.server.recipe.RecipeExporter;
-import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
-import net.minecraft.item.Item;
-import net.minecraft.item.Items;
-import net.minecraft.recipe.book.RecipeCategory;
-import net.minecraft.registry.RegistryWrapper;
-import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.concurrent.CompletableFuture;
 
 public class NightLightsRecipeProvider extends FabricRecipeProvider {
-    public NightLightsRecipeProvider(FabricDataOutput output, CompletableFuture<RegistryWrapper.WrapperLookup> registriesFuture) {
+    public NightLightsRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
     @Override
-    public void generate(RecipeExporter recipeExporter) {
-        System.out.println("🎨 Generando recipes...");
+    public void buildRecipes(RecipeOutput recipeExporter) {
         //MODERN_LIGHT_0
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_0,2)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('Q', Items.QUARTZ)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_0, 2)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ)
                 .pattern(" G ")
                 .pattern("QQQ")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE_DUST), conditionsFromItem(Items.GLOWSTONE_DUST))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_0_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_0_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_0)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_0_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_0)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(Items.BLACK_DYE), conditionsFromItem(Items.BLACK_DYE))
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_0), conditionsFromItem(BlockInit.MODERN_LIGHT_0))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.BLACK_DYE), has(Items.BLACK_DYE))
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_0), has(BlockInit.MODERN_LIGHT_0))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_1
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_1,2)
-                .input('G', BlockInit.MODERN_LIGHT_0)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_1, 2)
+                .define('G', BlockInit.MODERN_LIGHT_0)
                 .pattern("GG")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_0), conditionsFromItem(BlockInit.MODERN_LIGHT_0))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_0), has(BlockInit.MODERN_LIGHT_0))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_1_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_1_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_1)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_1_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_1)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(Items.BLACK_DYE), conditionsFromItem(Items.BLACK_DYE))
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_1), conditionsFromItem(BlockInit.MODERN_LIGHT_1))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.BLACK_DYE), has(Items.BLACK_DYE))
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_1), has(BlockInit.MODERN_LIGHT_1))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_2
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_2,2)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('Q', Items.QUARTZ)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_2, 2)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ)
                 .pattern("GGG")
                 .pattern("QQQ")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_2_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_2_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_2)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_2_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_2)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_2), conditionsFromItem(BlockInit.MODERN_LIGHT_2))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_2), has(BlockInit.MODERN_LIGHT_2))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_3
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_3,2)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('Q', Items.QUARTZ)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_3, 2)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ)
                 .pattern("QG")
                 .pattern("QG")
                 .pattern("QG")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_3_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_3_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_3)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_3_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_3)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_3), conditionsFromItem(BlockInit.MODERN_LIGHT_3))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_3), has(BlockInit.MODERN_LIGHT_3))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_4
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_4,2)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('Q', Items.QUARTZ)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_4, 2)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ)
                 .pattern("QGG")
                 .pattern("QGG")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_4_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_4_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_4)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_4_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_4)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_4), conditionsFromItem(BlockInit.MODERN_LIGHT_4))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_4), has(BlockInit.MODERN_LIGHT_4))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_5
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_5,2)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('Q', Items.QUARTZ)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_5, 2)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ)
                 .pattern("GGG")
                 .pattern("GGG")
                 .pattern("QQQ")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_5_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_5_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_5)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_5_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_5)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_5), conditionsFromItem(BlockInit.MODERN_LIGHT_5))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_5), has(BlockInit.MODERN_LIGHT_5))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_6
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_6,2)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('Q', Items.QUARTZ)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_6, 2)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ)
                 .pattern(" G ")
                 .pattern(" G ")
                 .pattern("QQQ")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_6_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_6_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_6)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_6_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_6)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_6), conditionsFromItem(BlockInit.MODERN_LIGHT_6))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_6), has(BlockInit.MODERN_LIGHT_6))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_7
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_7,2)
-                .input('G', Items.GLOWSTONE_DUST)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_7, 2)
+                .define('G', Items.GLOWSTONE_DUST)
                 .pattern("GG")
                 .pattern("GG")
                 .pattern("GG")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
-
-
-
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_8
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_8,2)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('Q', Items.QUARTZ)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_8, 2)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('Q', Items.QUARTZ)
                 .pattern("GG")
                 .pattern("QQ")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_8_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_8_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_8)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_8_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_8)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_8), conditionsFromItem(BlockInit.MODERN_LIGHT_8))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_8), has(BlockInit.MODERN_LIGHT_8))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_9
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_9,4)
-                .input('G', BlockInit.MODERN_LIGHT_8)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_9, 4)
+                .define('G', BlockInit.MODERN_LIGHT_8)
                 .pattern("GG")
                 .pattern("GG")
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ), conditionsFromItem(Items.QUARTZ))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_9_DARK
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_9_DARK)
-                .input('G', BlockInit.MODERN_LIGHT_9)
-                .input('Q', Items.BLACK_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_9_DARK)
+                .define('G', BlockInit.MODERN_LIGHT_9)
+                .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .criterion(FabricRecipeProvider.hasItem(BlockInit.MODERN_LIGHT_9), conditionsFromItem(BlockInit.MODERN_LIGHT_9))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_9), has(BlockInit.MODERN_LIGHT_9))
+                .save(recipeExporter);
 
         //MODERN_LIGHT_10
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_10,2)
-                .input('G', Items.GLOWSTONE_DUST)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_10, 2)
+                .define('G', Items.GLOWSTONE_DUST)
                 .pattern("G  ")
                 .pattern(" G ")
                 .pattern("  G")
-                .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE_DUST), conditionsFromItem(Items.GLOWSTONE_DUST))
-                .offerTo(recipeExporter);
-
-
-
+                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .save(recipeExporter);
 
         //WOODEN_LAMP_RED
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_RED)
-                .input('P', ItemTags.PLANKS)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('R', Items.RED_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_RED)
+                .define('P', ItemTags.PLANKS)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('R', Items.RED_DYE)
                 .pattern("RPR")
                 .pattern("PG ")
                 .pattern("PPP")
-                .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE_DUST), conditionsFromItem(Items.GLOWSTONE_DUST))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .save(recipeExporter);
 
         //WOODEN_LAMP_GREEN
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_GREEN)
-                .input('P', ItemTags.PLANKS)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('R', Items.GREEN_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_GREEN)
+                .define('P', ItemTags.PLANKS)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('R', Items.GREEN_DYE)
                 .pattern("RPR")
                 .pattern("PG ")
                 .pattern("PPP")
-                .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE_DUST), conditionsFromItem(Items.GLOWSTONE_DUST))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .save(recipeExporter);
 
         //WOODEN_LAMP_BLUE
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_BLUE)
-                .input('P', ItemTags.PLANKS)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('R', Items.BLUE_DYE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_BLUE)
+                .define('P', ItemTags.PLANKS)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('R', Items.BLUE_DYE)
                 .pattern("RPR")
                 .pattern("PG ")
                 .pattern("PPP")
-                .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE_DUST), conditionsFromItem(Items.GLOWSTONE_DUST))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .save(recipeExporter);
 
         //CONTROL
-        ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, ItemInit.CONTROL)
-                .input('L', Items.LEVER)
-                .input('S', Items.STONE)
-                .input('R', Blocks.REDSTONE_BLOCK)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ItemInit.CONTROL)
+                .define('L', Items.LEVER)
+                .define('S', Items.STONE)
+                .define('R', Blocks.REDSTONE_BLOCK)
                 .pattern(" SL")
                 .pattern("SRS")
                 .pattern("SSS")
-                .criterion(FabricRecipeProvider.hasItem(Items.LEVER), conditionsFromItem(Items.LEVER))
-                .criterion(FabricRecipeProvider.hasItem(Items.STONE), conditionsFromItem(Items.STONE))
-                .criterion(FabricRecipeProvider.hasItem(Blocks.REDSTONE_BLOCK), conditionsFromItem(Blocks.REDSTONE_BLOCK))
-                .offerTo(recipeExporter);
-
-
+                .unlockedBy(getHasName(Items.LEVER), has(Items.LEVER))
+                .unlockedBy(getHasName(Items.STONE), has(Items.STONE))
+                .unlockedBy(getHasName(Blocks.REDSTONE_BLOCK), has(Blocks.REDSTONE_BLOCK))
+                .save(recipeExporter);
 
         //WALL_SWITCH
-        ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, BlockInit.WALL_SWITCH)
-                .input('L', Items.LEVER)
-                .input('Q', Items.QUARTZ)
-                .input('R', Items.REDSTONE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BlockInit.WALL_SWITCH)
+                .define('L', Items.LEVER)
+                .define('Q', Items.QUARTZ)
+                .define('R', Items.REDSTONE)
                 .pattern(" R ")
                 .pattern(" L ")
                 .pattern("QQQ")
-                .criterion(FabricRecipeProvider.hasItem(Items.LEVER), conditionsFromItem(Items.LEVER))
-                .criterion(FabricRecipeProvider.hasItem(Items.STONE), conditionsFromItem(Items.STONE))
-                .criterion(FabricRecipeProvider.hasItem(Blocks.REDSTONE_BLOCK), conditionsFromItem(Blocks.REDSTONE_BLOCK))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.LEVER), has(Items.LEVER))
+                .unlockedBy(getHasName(Items.STONE), has(Items.STONE))
+                .unlockedBy(getHasName(Blocks.REDSTONE_BLOCK), has(Blocks.REDSTONE_BLOCK))
+                .save(recipeExporter);
 
         //medieval_1
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_1)
-                .input('I', Items.IRON_INGOT)
-                .input('T', Items.TORCH)
-                .input('N', Items.IRON_NUGGET)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_1)
+                .define('I', Items.IRON_INGOT)
+                .define('T', Items.TORCH)
+                .define('N', Items.IRON_NUGGET)
                 .pattern(" N ")
                 .pattern("ITI")
                 .pattern(" I ")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
+                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .save(recipeExporter);
 
         //medieval_2
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_2)
-                .input('I', Items.IRON_INGOT)
-                .input('T', Items.TORCH)
-                .input('P', ItemTags.PLANKS)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_2)
+                .define('I', Items.IRON_INGOT)
+                .define('T', Items.TORCH)
+                .define('P', ItemTags.PLANKS)
                 .pattern("PPP")
                 .pattern("ITI")
                 .pattern("PPP")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
+                .save(recipeExporter);
 
         //medieval_3
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_3)
-                .input('T', Items.TORCH)
-                .input('P', ItemTags.PLANKS)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_3)
+                .define('T', Items.TORCH)
+                .define('P', ItemTags.PLANKS)
                 .pattern("PPP")
                 .pattern("PTP")
                 .pattern("PPP")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
+                .save(recipeExporter);
 
         //medieval_4
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_4)
-                .input('T', Items.TORCH)
-                .input('W', Items.WHITE_WOOL)
-                .input('P', ItemTags.PLANKS)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_4)
+                .define('T', Items.TORCH)
+                .define('W', Items.WHITE_WOOL)
+                .define('P', ItemTags.PLANKS)
                 .pattern("W")
                 .pattern("T")
                 .pattern("P")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.TORCH), conditionsFromItem(Items.TORCH))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
+                .save(recipeExporter);
 
         //medieval_5
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_5)
-                .input('C', Items.CANDLE)
-                .input('N', Items.GOLD_NUGGET)
-                .input('G', Items.GOLD_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_5)
+                .define('C', Items.CANDLE)
+                .define('N', Items.GOLD_NUGGET)
+                .define('G', Items.GOLD_INGOT)
                 .pattern("CGC")
                 .pattern("NGN")
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         //medieval_6
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_6)
-                .input('C', Items.CANDLE)
-                .input('N', Items.IRON_NUGGET)
-                .input('G', Items.IRON_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_6)
+                .define('C', Items.CANDLE)
+                .define('N', Items.IRON_NUGGET)
+                .define('G', Items.IRON_INGOT)
                 .pattern("CGC")
                 .pattern("NGN")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         //medieval_7
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_7)
-                .input('C', Items.CANDLE)
-                .input('N', Items.GOLD_NUGGET)
-                .input('G', Items.GOLD_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_7)
+                .define('C', Items.CANDLE)
+                .define('N', Items.GOLD_NUGGET)
+                .define('G', Items.GOLD_INGOT)
                 .pattern("NC")
                 .pattern(" G")
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         //medieval_8
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_8)
-                .input('C', Items.CANDLE)
-                .input('N', Items.IRON_NUGGET)
-                .input('G', Items.IRON_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_8)
+                .define('C', Items.CANDLE)
+                .define('N', Items.IRON_NUGGET)
+                .define('G', Items.IRON_INGOT)
                 .pattern("NC")
                 .pattern(" G")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         //medieval_9
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_9)
-                .input('C', Items.CANDLE)
-                .input('N', Items.IRON_NUGGET)
-                .input('G', Items.IRON_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_9)
+                .define('C', Items.CANDLE)
+                .define('N', Items.IRON_NUGGET)
+                .define('G', Items.IRON_INGOT)
                 .pattern("CGC")
                 .pattern("NCN")
                 .pattern("NGN")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         //medieval_10
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_10)
-                .input('C', Items.CANDLE)
-                .input('N', Items.GOLD_NUGGET)
-                .input('G', Items.GOLD_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_10)
+                .define('C', Items.CANDLE)
+                .define('N', Items.GOLD_NUGGET)
+                .define('G', Items.GOLD_INGOT)
                 .pattern("CGC")
                 .pattern("NCN")
                 .pattern("NGN")
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
-
-
+                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         //medieval_11
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_11)
-                .input('C', Items.CANDLE)
-                .input('N', Items.GOLD_NUGGET)
-                .input('G', Items.GOLD_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_11)
+                .define('C', Items.CANDLE)
+                .define('N', Items.GOLD_NUGGET)
+                .define('G', Items.GOLD_INGOT)
                 .pattern("CN ")
                 .pattern("GCC")
                 .pattern("GGN")
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.GOLD_NUGGET), conditionsFromItem(Items.GOLD_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
-
+                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
+                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         //medieval_12
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_12)
-                .input('C', Items.CANDLE)
-                .input('N', Items.IRON_NUGGET)
-                .input('G', Items.IRON_INGOT)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_12)
+                .define('C', Items.CANDLE)
+                .define('N', Items.IRON_NUGGET)
+                .define('G', Items.IRON_INGOT)
                 .pattern("CN ")
                 .pattern("GCC")
                 .pattern("GGN")
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
-                .criterion(FabricRecipeProvider.hasItem(Items.IRON_NUGGET), conditionsFromItem(Items.IRON_NUGGET))
-                .criterion(FabricRecipeProvider.hasItem(Items.CANDLE), conditionsFromItem(Items.CANDLE))
-                .offerTo(recipeExporter);
-
-
-
-
-
-
-
-
-
-
-
-
-
+                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
+                .save(recipeExporter);
 
         // DIMMABLE LIGHT
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.DIMMABLE_LIGHT, 2)
-                .input('Q', Items.QUARTZ_BLOCK)
-                .input('G', Items.GLOWSTONE_DUST)
-                .input('R', Items.REDSTONE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.DIMMABLE_LIGHT, 2)
+                .define('Q', Items.QUARTZ_BLOCK)
+                .define('G', Items.GLOWSTONE_DUST)
+                .define('R', Items.REDSTONE)
                 .pattern("QQQ")
                 .pattern("GRG")
-                .criterion(FabricRecipeProvider.hasItem(Items.REDSTONE), conditionsFromItem(Items.REDSTONE))
-                .criterion(FabricRecipeProvider.hasItem(Items.QUARTZ_BLOCK), conditionsFromItem(Items.QUARTZ_BLOCK))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                .unlockedBy(getHasName(Items.QUARTZ_BLOCK), has(Items.QUARTZ_BLOCK))
+                .save(recipeExporter);
 
         // EMERGENCY LIGHT
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.EMERGENCY_LIGHT)
-                .input('I', Items.IRON_INGOT)
-                .input('G', Items.GLOWSTONE)
-                .input('R', Items.REDSTONE)
-                .input('D', Blocks.DAYLIGHT_DETECTOR)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.EMERGENCY_LIGHT)
+                .define('I', Items.IRON_INGOT)
+                .define('G', Items.GLOWSTONE)
+                .define('R', Items.REDSTONE)
+                .define('D', Blocks.DAYLIGHT_DETECTOR)
                 .pattern("IRI")
                 .pattern("IGI")
                 .pattern("IDI")
-                .criterion(FabricRecipeProvider.hasItem(Items.GLOWSTONE), conditionsFromItem(Items.GLOWSTONE))
-                .criterion(FabricRecipeProvider.hasItem(Items.REDSTONE), conditionsFromItem(Items.REDSTONE))
-                .offerTo(recipeExporter);
+                .unlockedBy(getHasName(Items.GLOWSTONE), has(Items.GLOWSTONE))
+                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                .save(recipeExporter);
 
         // LIGHT_SENSOR — crafted with daylight sensor + quartz + redstone
-        ShapedRecipeJsonBuilder.create(RecipeCategory.DECORATIONS, BlockInit.LIGHT_SENSOR)
-                .input('D', Blocks.DAYLIGHT_DETECTOR)
-                .input('Q', Items.QUARTZ)
-                .input('R', Items.REDSTONE)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.LIGHT_SENSOR)
+                .define('D', Blocks.DAYLIGHT_DETECTOR)
+                .define('Q', Items.QUARTZ)
+                .define('R', Items.REDSTONE)
                 .pattern("QQQ")
                 .pattern("RDR")
-                .criterion(FabricRecipeProvider.hasItem(Blocks.DAYLIGHT_DETECTOR), conditionsFromItem(Blocks.DAYLIGHT_DETECTOR))
-                .criterion(FabricRecipeProvider.hasItem(Items.REDSTONE), conditionsFromItem(Items.REDSTONE))
-                .offerTo(recipeExporter);
-
-        System.out.println("Done!");
+                .unlockedBy(getHasName(Blocks.DAYLIGHT_DETECTOR), has(Blocks.DAYLIGHT_DETECTOR))
+                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                .save(recipeExporter);
     }
 }

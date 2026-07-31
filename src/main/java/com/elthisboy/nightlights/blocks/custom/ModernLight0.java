@@ -1,42 +1,42 @@
 package com.elthisboy.nightlights.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.fluid.Fluids;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.world.BlockView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class ModernLight0 extends AbstractNightLight {
-    public static final MapCodec<ModernLight0> CODEC = createCodec(ModernLight0::new);
+    public static final MapCodec<ModernLight0> CODEC = simpleCodec(ModernLight0::new);
 
-    private static final VoxelShape SHAPE_UP    = Block.createCuboidShape(5.0, 0.0, 5.0, 11.0,  5.0, 11.0);
-    private static final VoxelShape SHAPE_DOWN  = Block.createCuboidShape(5.0,11.0, 5.0, 11.0, 16.0, 11.0);
-    private static final VoxelShape SHAPE_NORTH = Block.createCuboidShape(5.0, 5.0,11.0, 11.0, 11.0, 16.0);
-    private static final VoxelShape SHAPE_SOUTH = Block.createCuboidShape(5.0, 5.0, 0.0, 11.0, 11.0,  5.0);
-    private static final VoxelShape SHAPE_WEST  = Block.createCuboidShape(11.0,5.0, 5.0, 16.0, 11.0, 11.0);
-    private static final VoxelShape SHAPE_EAST  = Block.createCuboidShape(0.0, 5.0, 5.0,  5.0, 11.0, 11.0);
+    private static final VoxelShape SHAPE_UP    = Block.box(5.0, 0.0, 5.0, 11.0,  5.0, 11.0);
+    private static final VoxelShape SHAPE_DOWN  = Block.box(5.0,11.0, 5.0, 11.0, 16.0, 11.0);
+    private static final VoxelShape SHAPE_NORTH = Block.box(5.0, 5.0,11.0, 11.0, 11.0, 16.0);
+    private static final VoxelShape SHAPE_SOUTH = Block.box(5.0, 5.0, 0.0, 11.0, 11.0,  5.0);
+    private static final VoxelShape SHAPE_WEST  = Block.box(11.0,5.0, 5.0, 16.0, 11.0, 11.0);
+    private static final VoxelShape SHAPE_EAST  = Block.box(0.0, 5.0, 5.0,  5.0, 11.0, 11.0);
 
-    public ModernLight0(Settings settings) { super(settings, 14); }
+    public ModernLight0(Properties settings) { super(settings, 14); }
 
     @Nullable @Override
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        return getDefaultState()
-                .with(FACING, ctx.getSide())
-                .with(WATERLOGGED, ctx.getWorld().getFluidState(ctx.getBlockPos()).isOf(Fluids.WATER));
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        return defaultBlockState()
+                .setValue(FACING, ctx.getClickedFace())
+                .setValue(WATERLOGGED, ctx.getLevel().getFluidState(ctx.getClickedPos()).is(Fluids.WATER));
     }
 
     @Override
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return switch (state.get(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return switch (state.getValue(FACING)) {
             case DOWN  -> SHAPE_DOWN;  case NORTH -> SHAPE_NORTH; case SOUTH -> SHAPE_SOUTH;
             case WEST  -> SHAPE_WEST;  case EAST  -> SHAPE_EAST;  default    -> SHAPE_UP;
         };
     }
 
-    @Override public MapCodec<? extends Block> getCodec() { return CODEC; }
+    @Override public MapCodec<? extends Block> codec() { return CODEC; }
 }

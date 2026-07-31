@@ -1,15 +1,15 @@
 package com.elthisboy.nightlights.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Invisible light-emitting block used by the Portable Lantern.
@@ -17,29 +17,29 @@ import net.minecraft.world.BlockView;
  * Placed and removed automatically — never shows in inventory.
  */
 public class LightSource extends Block {
-    public static final MapCodec<LightSource> CODEC = createCodec(LightSource::new);
-    public static final IntProperty LEVEL = IntProperty.of("level", 1, 15);
+    public static final MapCodec<LightSource> CODEC = simpleCodec(LightSource::new);
+    public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 15);
 
-    public LightSource(Settings settings) {
-        super(settings.luminance(state -> state.get(LEVEL)));
-        setDefaultState(getStateManager().getDefaultState().with(LEVEL, 15));
+    public LightSource(Properties settings) {
+        super(settings.lightLevel(state -> state.getValue(LEVEL)));
+        registerDefaultState(getStateDefinition().any().setValue(LEVEL, 15));
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LEVEL);
     }
 
     @Override
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext ctx) {
-        return VoxelShapes.empty();
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return Shapes.empty();
     }
 
     @Override
-    public VoxelShape getCollisionShape(BlockState state, BlockView world, BlockPos pos, ShapeContext ctx) {
-        return VoxelShapes.empty();
+    public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
+        return Shapes.empty();
     }
 
-    @Override public boolean isTransparent(BlockState state, BlockView world, BlockPos pos) { return true; }
-    @Override public MapCodec<? extends Block> getCodec() { return CODEC; }
+    @Override public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) { return true; }
+    @Override public MapCodec<? extends Block> codec() { return CODEC; }
 }

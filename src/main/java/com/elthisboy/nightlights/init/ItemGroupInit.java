@@ -3,59 +3,56 @@ package com.elthisboy.nightlights.init;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.data.provider.NightLightsBlockTagProvider;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.Items;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.text.Text;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Items;
 
 import java.util.Optional;
 
 public class ItemGroupInit {
 
-    public static final Text NIGHT_LIGHTS_TEXT = Text.translatable("itemGroup."+ NightLights.MOD_ID+ ".titleGroup");
-    public static final ItemGroup NIGHT_LIGHTS_GROUP = register("night_lights_group", FabricItemGroup.builder()
-            .displayName(NIGHT_LIGHTS_TEXT)
-            .icon(Items.LIGHT::getDefaultStack)
-            .entries((displayContext, entries) -> Registries.ITEM.getIds()
+    public static final Component NIGHT_LIGHTS_TEXT = Component.translatable("itemGroup." + NightLights.MOD_ID + ".titleGroup");
+
+    public static final CreativeModeTab NIGHT_LIGHTS_GROUP = register("night_lights_group", FabricItemGroup.builder()
+            .title(NIGHT_LIGHTS_TEXT)
+            .icon(Items.LIGHT::getDefaultInstance)
+            .displayItems((displayContext, entries) -> BuiltInRegistries.ITEM.keySet()
                     .stream()
                     .filter(key -> key.getNamespace().equals(NightLights.MOD_ID))
                     .filter(key -> !key.getPath().equals("lantern") && !key.getPath().equals("light_source"))
-                    .map(Registries.ITEM::getOrEmpty)
+                    .map(BuiltInRegistries.ITEM::getOptional)
                     .map(Optional::orElseThrow)
                     .sorted((item1, item2) -> {
-                        boolean item1IsModernLight = item1 instanceof BlockItem && ((BlockItem) item1).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT);
-                        boolean item2IsModernLight = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT);
-                        boolean item1IsModernLightDark = item1 instanceof BlockItem && ((BlockItem) item1).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
-                        boolean item2IsModernLightDark = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
-                        boolean item1IsModernLightMedieval = item1 instanceof BlockItem && ((BlockItem) item1).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MEDIEVAL_LIGHT);
-                        boolean item2IsModernLightMedieval = item2 instanceof BlockItem && ((BlockItem) item2).getBlock().getRegistryEntry().isIn(NightLightsBlockTagProvider.MEDIEVAL_LIGHT);
+                        boolean item1IsModernLight = isIn(item1, NightLightsBlockTagProvider.MODERN_LIGHT);
+                        boolean item2IsModernLight = isIn(item2, NightLightsBlockTagProvider.MODERN_LIGHT);
+                        boolean item1IsModernLightDark = isIn(item1, NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
+                        boolean item2IsModernLightDark = isIn(item2, NightLightsBlockTagProvider.MODERN_LIGHT_DARK);
+                        boolean item1IsModernLightMedieval = isIn(item1, NightLightsBlockTagProvider.MEDIEVAL_LIGHT);
+                        boolean item2IsModernLightMedieval = isIn(item2, NightLightsBlockTagProvider.MEDIEVAL_LIGHT);
 
-                    //    boolean item1IsFood = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
-                    //    boolean item2IsFood = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.FOOD_ITEMS);
-                    //    boolean item1IsIngredients = item1.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.INGREDIENTS_ITEMS);
-                    //    boolean item2IsIngredients = item2.getRegistryEntry().isIn(BrewingTeaTalesItemTagProvider.INGREDIENTS_ITEMS);
-
-                    //    // Priorizar por tags
-                    if (item1IsModernLight && !item2IsModernLight) return -1;
-                    if (!item1IsModernLight && item2IsModernLight) return 1;
-                    if (item1IsModernLightDark && !item2IsModernLightDark) return -1;
-                    if (!item1IsModernLightDark && item2IsModernLightDark) return 1;
-                    if (item1IsModernLightMedieval && !item2IsModernLightMedieval) return -1;
-                    if (!item1IsModernLightMedieval && item2IsModernLightMedieval) return 1;
-                    //    if (item1IsFood && !item2IsFood) return -1;
-                    //    if (!item1IsFood && item2IsFood) return 1;
-                    //    if (item1IsIngredients && !item2IsIngredients) return -1;
-                    //    if (!item1IsIngredients && item2IsIngredients) return 1;
-                    //    // Ordenar alfabéticamente como fallback
-                    return Registries.ITEM.getId(item1).getPath().compareTo(Registries.ITEM.getId(item2).getPath());
+                        // Priorizar por tags
+                        if (item1IsModernLight && !item2IsModernLight) return -1;
+                        if (!item1IsModernLight && item2IsModernLight) return 1;
+                        if (item1IsModernLightDark && !item2IsModernLightDark) return -1;
+                        if (!item1IsModernLightDark && item2IsModernLightDark) return 1;
+                        if (item1IsModernLightMedieval && !item2IsModernLightMedieval) return -1;
+                        if (!item1IsModernLightMedieval && item2IsModernLightMedieval) return 1;
+                        // Ordenar alfabéticamente como fallback
+                        return BuiltInRegistries.ITEM.getKey(item1).getPath()
+                                .compareTo(BuiltInRegistries.ITEM.getKey(item2).getPath());
                     })
-                    .forEach(entries::add))
+                    .forEach(entries::accept))
             .build());
 
-    public static <T extends ItemGroup> T register(String name, T itemGroup){
-        return Registry.register(Registries.ITEM_GROUP, NightLights.id(name), itemGroup);
+    private static boolean isIn(net.minecraft.world.item.Item item, net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> tag) {
+        return item instanceof BlockItem blockItem && blockItem.getBlock().builtInRegistryHolder().is(tag);
+    }
+
+    public static <T extends CreativeModeTab> T register(String name, T itemGroup){
+        return Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, NightLights.id(name), itemGroup);
     }
 
     public static void load() {}

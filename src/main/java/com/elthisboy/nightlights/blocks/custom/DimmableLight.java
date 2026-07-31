@@ -1,123 +1,124 @@
 package com.elthisboy.nightlights.blocks.custom;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.block.Waterloggable;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.fluid.FluidState;
-import net.minecraft.fluid.Fluids;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.DirectionProperty;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.text.Text;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Luz con 4 niveles de intensidad: 0 (apagado), 5, 10, 15.
  * Click: sube un nivel. Shift+Click: apaga directamente.
  */
-public class DimmableLight extends Block implements Waterloggable, ToggleableBlock {
-    public static final MapCodec<DimmableLight> CODEC = createCodec(DimmableLight::new);
+public class DimmableLight extends Block implements SimpleWaterloggedBlock, ToggleableBlock {
+    public static final MapCodec<DimmableLight> CODEC = simpleCodec(DimmableLight::new);
 
-    public static final DirectionProperty FACING    = Properties.FACING;
-    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+    public static final DirectionProperty FACING      = BlockStateProperties.FACING;
+    public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
     // 0 = apagado, 1 = tenue (5), 2 = medio (10), 3 = máximo (15)
-    public static final IntProperty LIGHT_LEVEL = IntProperty.of("light_level", 0, 3);
+    public static final IntegerProperty LIGHT_LEVEL = IntegerProperty.create("light_level", 0, 3);
 
-    private static final VoxelShape SHAPE_UP    = Block.createCuboidShape(1.0, 0.0, 1.0, 15.0,  3.0, 15.0);
-    private static final VoxelShape SHAPE_DOWN  = Block.createCuboidShape(1.0,13.0, 1.0, 15.0, 16.0, 15.0);
-    private static final VoxelShape SHAPE_NORTH = Block.createCuboidShape(1.0, 1.0,13.0, 15.0, 15.0, 16.0);
-    private static final VoxelShape SHAPE_SOUTH = Block.createCuboidShape(1.0, 1.0, 0.0, 15.0, 15.0,  3.0);
-    private static final VoxelShape SHAPE_WEST  = Block.createCuboidShape(13.0,1.0, 1.0, 16.0, 15.0, 15.0);
-    private static final VoxelShape SHAPE_EAST  = Block.createCuboidShape(0.0, 1.0, 1.0,  3.0, 15.0, 15.0);
+    private static final VoxelShape SHAPE_UP    = Block.box(1.0, 0.0, 1.0, 15.0,  3.0, 15.0);
+    private static final VoxelShape SHAPE_DOWN  = Block.box(1.0,13.0, 1.0, 15.0, 16.0, 15.0);
+    private static final VoxelShape SHAPE_NORTH = Block.box(1.0, 1.0,13.0, 15.0, 15.0, 16.0);
+    private static final VoxelShape SHAPE_SOUTH = Block.box(1.0, 1.0, 0.0, 15.0, 15.0,  3.0);
+    private static final VoxelShape SHAPE_WEST  = Block.box(13.0,1.0, 1.0, 16.0, 15.0, 15.0);
+    private static final VoxelShape SHAPE_EAST  = Block.box(0.0, 1.0, 1.0,  3.0, 15.0, 15.0);
 
-    public DimmableLight(Settings settings) {
-        super(settings.luminance(state -> switch (state.get(LIGHT_LEVEL)) {
+    public DimmableLight(Properties settings) {
+        super(settings.lightLevel(state -> switch (state.getValue(LIGHT_LEVEL)) {
             case 1 -> 5; case 2 -> 10; case 3 -> 15; default -> 0;
         }));
-        setDefaultState(getStateManager().getDefaultState()
-                .with(FACING, Direction.UP)
-                .with(LIGHT_LEVEL, 0)
-                .with(WATERLOGGED, false));
+        registerDefaultState(getStateDefinition().any()
+                .setValue(FACING, Direction.UP)
+                .setValue(LIGHT_LEVEL, 0)
+                .setValue(WATERLOGGED, false));
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, LIGHT_LEVEL, WATERLOGGED);
     }
 
     @Nullable @Override
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        return getDefaultState()
-                .with(FACING, ctx.getSide())
-                .with(WATERLOGGED, ctx.getWorld().getFluidState(ctx.getBlockPos()).isOf(Fluids.WATER));
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        return defaultBlockState()
+                .setValue(FACING, ctx.getClickedFace())
+                .setValue(WATERLOGGED, ctx.getLevel().getFluidState(ctx.getClickedPos()).is(Fluids.WATER));
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return switch (state.get(FACING)) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return switch (state.getValue(FACING)) {
             case DOWN  -> SHAPE_DOWN;  case NORTH -> SHAPE_NORTH; case SOUTH -> SHAPE_SOUTH;
             case WEST  -> SHAPE_WEST;  case EAST  -> SHAPE_EAST;  default    -> SHAPE_UP;
         };
     }
 
     @Override
-    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (!world.isClient()) {
-            if (player.isSneaking()) {
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide()) {
+            if (player.isShiftKeyDown()) {
                 // Shift+click: apagar
-                world.setBlockState(pos, state.with(LIGHT_LEVEL, 0), 3);
-                player.sendMessage(Text.translatable("block.nightlights.dimmable_light.off"), true);
+                level.setBlock(pos, state.setValue(LIGHT_LEVEL, 0), 3);
+                player.displayClientMessage(Component.translatable("block.nightlights.dimmable_light.off"), true);
             } else {
                 // Click: subir nivel (cicla 0→1→2→3→0)
-                int next = (state.get(LIGHT_LEVEL) + 1) % 4;
-                world.setBlockState(pos, state.with(LIGHT_LEVEL, next), 3);
+                int next = (state.getValue(LIGHT_LEVEL) + 1) % 4;
+                level.setBlock(pos, state.setValue(LIGHT_LEVEL, next), 3);
                 String[] keys = {
                     "block.nightlights.dimmable_light.level_0",
                     "block.nightlights.dimmable_light.level_1",
                     "block.nightlights.dimmable_light.level_2",
                     "block.nightlights.dimmable_light.level_3"
                 };
-                player.sendMessage(Text.translatable(keys[next]), true);
+                player.displayClientMessage(Component.translatable(keys[next]), true);
             }
         }
-        return ActionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @Override
-    public void toggleState(World world, BlockPos pos, BlockState state, boolean activate) {
-        int newLevel = activate ? 3 : 0;
-        if (state.get(LIGHT_LEVEL) == 0 != !activate) {
-            world.setBlockState(pos, state.with(LIGHT_LEVEL, newLevel), 3);
+    public void toggleState(Level level, BlockPos pos, BlockState state, boolean activate) {
+        boolean isOff = state.getValue(LIGHT_LEVEL) == 0;
+        // Solo actua si el estado actual no coincide ya con lo pedido
+        if (isOff == activate) {
+            level.setBlock(pos, state.setValue(LIGHT_LEVEL, activate ? 3 : 0), 3);
         }
     }
 
     @Override
-    public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState,
-                                                WorldAccess world, BlockPos pos, BlockPos neighborPos) {
-        if (state.get(WATERLOGGED)) {
-            world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
-    @Override public MapCodec<? extends Block> getCodec() { return CODEC; }
+    @Override public MapCodec<? extends Block> codec() { return CODEC; }
 }

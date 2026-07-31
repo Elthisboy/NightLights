@@ -1,108 +1,107 @@
 package com.elthisboy.nightlights.blocks.custom;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.ShapeContext;
-import net.minecraft.block.Waterloggable;
-import net.minecraft.fluid.Fluid;
-import net.minecraft.fluid.FluidState;
-import net.minecraft.fluid.Fluids;
-import net.minecraft.item.ItemPlacementContext;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.DirectionProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.util.shape.VoxelShape;
-import net.minecraft.util.shape.VoxelShapes;
-import net.minecraft.world.BlockView;
-import net.minecraft.world.World;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class ModernLight10 extends Block implements Waterloggable, ToggleableBlock {
-    public static final DirectionProperty FACING = Properties.FACING;
-    public static final BooleanProperty ACTIVATED = BooleanProperty.of("activated");
-    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
+public class ModernLight10 extends Block implements SimpleWaterloggedBlock, ToggleableBlock {
+    public static final DirectionProperty FACING      = BlockStateProperties.FACING;
+    public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
+    public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    public static final BooleanProperty NORTH = BooleanProperty.of("north");
-    public static final BooleanProperty SOUTH = BooleanProperty.of("south");
-    public static final BooleanProperty EAST = BooleanProperty.of("east");
-    public static final BooleanProperty WEST = BooleanProperty.of("west");
+    public static final BooleanProperty NORTH = BooleanProperty.create("north");
+    public static final BooleanProperty SOUTH = BooleanProperty.create("south");
+    public static final BooleanProperty EAST  = BooleanProperty.create("east");
+    public static final BooleanProperty WEST  = BooleanProperty.create("west");
 
-    public ModernLight10(Settings settings) {
-        super(settings.luminance(state -> state.get(ACTIVATED) ? 15 : 0));
-        setDefaultState(getStateManager().getDefaultState()
-                .with(FACING, Direction.UP)
-                .with(ACTIVATED, false)
-                .with(WATERLOGGED, false)
-                .with(NORTH, false)
-                .with(SOUTH, false)
-                .with(EAST, false)
-                .with(WEST, false));
+    public ModernLight10(Properties settings) {
+        super(settings.lightLevel(state -> state.getValue(ACTIVATED) ? 15 : 0));
+        registerDefaultState(getStateDefinition().any()
+                .setValue(FACING, Direction.UP)
+                .setValue(ACTIVATED, false)
+                .setValue(WATERLOGGED, false)
+                .setValue(NORTH, false)
+                .setValue(SOUTH, false)
+                .setValue(EAST, false)
+                .setValue(WEST, false));
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, ACTIVATED, WATERLOGGED, NORTH, SOUTH, EAST, WEST);
     }
 
     @Override
-    public void toggleState(World world, BlockPos pos, BlockState state, boolean activate) {
-        if (state.get(ACTIVATED) != activate) { // Solo cambia si el estado es diferente
-            world.setBlockState(pos, state.with(ACTIVATED, activate), 3);
+    public void toggleState(Level level, BlockPos pos, BlockState state, boolean activate) {
+        if (state.getValue(ACTIVATED) != activate) { // Solo cambia si el estado es diferente
+            level.setBlock(pos, state.setValue(ACTIVATED, activate), 3);
         }
     }
 
     @Nullable
     @Override
-    public BlockState getPlacementState(ItemPlacementContext ctx) {
-        World world = ctx.getWorld();
-        BlockPos pos = ctx.getBlockPos();
-        boolean waterlogged = world.getFluidState(pos).isOf(Fluids.WATER);
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        Level level = ctx.getLevel();
+        BlockPos pos = ctx.getClickedPos();
+        boolean waterlogged = level.getFluidState(pos).is(Fluids.WATER);
 
-        return this.getDefaultState()
-                .with(FACING, ctx.getSide())
-                .with(WATERLOGGED, waterlogged)
-                .with(NORTH, hasSolidSide(world, pos.north()))
-                .with(SOUTH, hasSolidSide(world, pos.south()))
-                .with(EAST, hasSolidSide(world, pos.east()))
-                .with(WEST, hasSolidSide(world, pos.west()));
+        return defaultBlockState()
+                .setValue(FACING, ctx.getClickedFace())
+                .setValue(WATERLOGGED, waterlogged)
+                .setValue(NORTH, hasSolidSide(level, pos.north()))
+                .setValue(SOUTH, hasSolidSide(level, pos.south()))
+                .setValue(EAST, hasSolidSide(level, pos.east()))
+                .setValue(WEST, hasSolidSide(level, pos.west()));
     }
 
-    private boolean hasSolidSide(World world, BlockPos pos) {
-        return world.getBlockState(pos).isOpaqueFullCube(world, pos);
+    private boolean hasSolidSide(Level level, BlockPos pos) {
+        return level.getBlockState(pos).isSolidRender(level, pos);
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    public VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        VoxelShape shape = VoxelShapes.empty();
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        VoxelShape shape = Shapes.empty();
 
-        if (state.get(WEST)) shape = VoxelShapes.union(shape, Block.createCuboidShape(14.0, 0.0, 0.0, 16.0, 16.0, 0.0));
+        if (state.getValue(WEST)) shape = Shapes.or(shape, Block.box(14.0, 0.0, 0.0, 16.0, 16.0, 0.0));
 
-        if (state.get(NORTH)) shape = VoxelShapes.union(shape, Block.createCuboidShape(0.0, 0.0, 0.0, 16.0, 2.0, 2.0));
+        if (state.getValue(NORTH)) shape = Shapes.or(shape, Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 2.0));
 
-        if (state.get(SOUTH)) shape = VoxelShapes.union(shape, Block.createCuboidShape(0.0, 0.0, 14.0, 16.0, 2.0, 16.0)); //listo
+        if (state.getValue(SOUTH)) shape = Shapes.or(shape, Block.box(0.0, 0.0, 14.0, 16.0, 2.0, 16.0)); //listo
 
-        if (state.get(EAST)) shape = VoxelShapes.union(shape, Block.createCuboidShape(14.0, 0.0, 0.0, 16.0, 2.0, 16.0));
+        if (state.getValue(EAST)) shape = Shapes.or(shape, Block.box(14.0, 0.0, 0.0, 16.0, 2.0, 16.0));
 
-        return shape.isEmpty() ? Block.createCuboidShape(0.0, 0.0, 0.0, 16.0, 1.0, 16.0) : shape;
+        return shape.isEmpty() ? Block.box(0.0, 0.0, 0.0, 16.0, 1.0, 16.0) : shape;
     }
 
     @Override
-    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (!world.isClient()) {
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide()) {
             BlockState newState = state.cycle(ACTIVATED);
-            world.setBlockState(pos, newState, 3);
+            level.setBlock(pos, newState, 3);
         }
-        return ActionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 }

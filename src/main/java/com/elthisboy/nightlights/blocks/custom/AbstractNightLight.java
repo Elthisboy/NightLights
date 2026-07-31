@@ -1,25 +1,25 @@
 package com.elthisboy.nightlights.blocks.custom;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Waterloggable;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.fluid.FluidState;
-import net.minecraft.fluid.Fluids;
-import net.minecraft.sound.SoundCategory;
-import net.minecraft.sound.SoundEvents;
-import net.minecraft.state.StateManager;
-import net.minecraft.state.property.BooleanProperty;
-import net.minecraft.state.property.DirectionProperty;
-import net.minecraft.state.property.IntProperty;
-import net.minecraft.state.property.Properties;
-import net.minecraft.text.Text;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Direction;
-import net.minecraft.world.World;
-import net.minecraft.world.WorldAccess;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.BlockHitResult;
 
 /**
  * Base class for all electric lights.
@@ -28,71 +28,68 @@ import net.minecraft.world.WorldAccess;
  * - Channel 0 means "responds to all switches"
  * - Channel 1-8 means "only responds to a switch on the same channel"
  */
-public abstract class AbstractNightLight extends Block implements Waterloggable, ToggleableBlock {
+public abstract class AbstractNightLight extends Block implements SimpleWaterloggedBlock, ToggleableBlock {
 
-    public static final DirectionProperty FACING    = Properties.FACING;
-    public static final BooleanProperty ACTIVATED   = BooleanProperty.of("activated");
-    public static final BooleanProperty WATERLOGGED = Properties.WATERLOGGED;
-    public static final IntProperty CHANNEL         = IntProperty.of("channel", 0, 8);
+    public static final DirectionProperty FACING      = BlockStateProperties.FACING;
+    public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
+    public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
+    public static final IntegerProperty   CHANNEL     = IntegerProperty.create("channel", 0, 8);
 
-    public AbstractNightLight(Settings settings, int lightLevel) {
-        super(settings.luminance(state -> state.get(ACTIVATED) ? lightLevel : 0));
-        setDefaultState(getStateManager().getDefaultState()
-                .with(FACING, Direction.UP)
-                .with(ACTIVATED, false)
-                .with(WATERLOGGED, false)
-                .with(CHANNEL, 0));
+    public AbstractNightLight(Properties settings, int lightLevel) {
+        super(settings.lightLevel(state -> state.getValue(ACTIVATED) ? lightLevel : 0));
+        registerDefaultState(getStateDefinition().any()
+                .setValue(FACING, Direction.UP)
+                .setValue(ACTIVATED, false)
+                .setValue(WATERLOGGED, false)
+                .setValue(CHANNEL, 0));
     }
 
     @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING, ACTIVATED, WATERLOGGED, CHANNEL);
     }
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.get(WATERLOGGED) ? Fluids.WATER.getStill(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     @Override
-    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
-        if (!world.isClient()) {
-            if (player.isSneaking()) {
+    public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide()) {
+            if (player.isShiftKeyDown()) {
                 // Shift+Click: cycle channel 0→1→2...→8→0
-                int next = (state.get(CHANNEL) + 1) % 9;
-                world.setBlockState(pos, state.with(CHANNEL, next), 3);
-                String msg = next == 0
-                    ? Text.translatable("block.nightlights.channel.none").getString()
-                    : Text.translatable("block.nightlights.channel.set", next).getString();
-                player.sendMessage(Text.translatable(next == 0
+                int next = (state.getValue(CHANNEL) + 1) % 9;
+                level.setBlock(pos, state.setValue(CHANNEL, next), 3);
+                player.displayClientMessage(Component.translatable(next == 0
                     ? "block.nightlights.channel.none"
                     : "block.nightlights.channel.set", next), true);
             } else {
                 // Normal click: toggle
-                boolean nowOn = !state.get(ACTIVATED);
-                world.setBlockState(pos, state.with(ACTIVATED, nowOn), 3);
-                world.playSound(null, pos, SoundEvents.BLOCK_LEVER_CLICK,
-                        SoundCategory.BLOCKS, 0.3F, nowOn ? 0.6F : 0.5F);
+                boolean nowOn = !state.getValue(ACTIVATED);
+                level.setBlock(pos, state.setValue(ACTIVATED, nowOn), 3);
+                level.playSound(null, pos, SoundEvents.LEVER_CLICK,
+                        SoundSource.BLOCKS, 0.3F, nowOn ? 0.6F : 0.5F);
             }
         }
-        return ActionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @Override
-    public void toggleState(World world, BlockPos pos, BlockState state, boolean activate) {
-        if (state.get(ACTIVATED) != activate) {
-            world.setBlockState(pos, state.with(ACTIVATED, activate), 3);
-            world.playSound(null, pos, SoundEvents.BLOCK_LEVER_CLICK,
-                    SoundCategory.BLOCKS, 0.3F, activate ? 0.6F : 0.5F);
+    public void toggleState(Level level, BlockPos pos, BlockState state, boolean activate) {
+        if (state.getValue(ACTIVATED) != activate) {
+            level.setBlock(pos, state.setValue(ACTIVATED, activate), 3);
+            level.playSound(null, pos, SoundEvents.LEVER_CLICK,
+                    SoundSource.BLOCKS, 0.3F, activate ? 0.6F : 0.5F);
         }
     }
 
     @Override
-    public BlockState getStateForNeighborUpdate(BlockState state, Direction direction, BlockState neighborState,
-                                                WorldAccess world, BlockPos pos, BlockPos neighborPos) {
-        if (state.get(WATERLOGGED)) {
-            world.scheduleFluidTick(pos, Fluids.WATER, Fluids.WATER.getTickRate(world));
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return super.getStateForNeighborUpdate(state, direction, neighborState, world, pos, neighborPos);
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 }

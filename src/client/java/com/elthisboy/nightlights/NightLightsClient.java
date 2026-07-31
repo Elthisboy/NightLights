@@ -7,15 +7,15 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Hand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class NightLightsClient implements ClientModInitializer {
 
@@ -42,8 +42,8 @@ public class NightLightsClient implements ClientModInitializer {
             if (hasDynamicLights) {
                 client.execute(() -> {
                     if (client.player != null) {
-                        client.player.sendMessage(
-                            Text.literal("§a[Night Lights] §fLambDynamicLights detected ✔ — lantern emits dynamic light."),
+                        client.player.displayClientMessage(
+                            Component.literal("§a[Night Lights] §fLambDynamicLights detected ✔ — lantern emits dynamic light."),
                             false
                         );
                     }
@@ -52,66 +52,66 @@ public class NightLightsClient implements ClientModInitializer {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.world == null || client.player == null) return;
+            if (client.level == null || client.player == null) return;
             // Only run block-swap if LambDynamicLights is NOT installed
             if (!hasDynamicLights) {
                 updateLanternLight(client);
             } else {
                 // LambDynamicLights handles the light — just clean up any leftover block
-                cleanupLightSource(client.world);
+                cleanupLightSource(client.level);
             }
         });
     }
 
     // ── Block-swap fallback (only used without LambDynamicLights) ─────────────────
 
-    private void updateLanternLight(MinecraftClient client) {
-        ClientPlayerEntity player = client.player;
-        World world = client.world;
+    private void updateLanternLight(Minecraft client) {
+        LocalPlayer player = client.player;
+        Level level = client.level;
 
-        ItemStack mainHand = player.getStackInHand(Hand.MAIN_HAND);
-        ItemStack offHand  = player.getStackInHand(Hand.OFF_HAND);
+        ItemStack mainHand = player.getItemInHand(InteractionHand.MAIN_HAND);
+        ItemStack offHand  = player.getItemInHand(InteractionHand.OFF_HAND);
 
         int lightLevel = 0;
         if (mainHand.getItem() instanceof PortableLantern) {
             lightLevel = PortableLantern.LEVEL_MAIN; // 15
         } else if (offHand.getItem() instanceof PortableLantern) {
-            lightLevel = PortableLantern.LEVEL_OFF;  // 12
+            lightLevel = PortableLantern.LEVEL_OFF;  // 10
         }
 
-        BlockPos playerPos = player.getBlockPos();
+        BlockPos playerPos = player.blockPosition();
 
         if (lightLevel > 0) {
             if (!playerPos.equals(lastLightPos) || lightLevel != lastLightLevel) {
-                removeLightAt(world, lastLightPos);
-                BlockState current = world.getBlockState(playerPos);
+                removeLightAt(level, lastLightPos);
+                BlockState current = level.getBlockState(playerPos);
                 if (current.isAir() || current.getBlock() instanceof LightSource) {
-                    world.setBlockState(playerPos,
-                        BlockInit.LIGHT_SOURCE.getDefaultState()
-                            .with(LightSource.LEVEL, lightLevel));
+                    level.setBlock(playerPos,
+                        BlockInit.LIGHT_SOURCE.defaultBlockState()
+                            .setValue(LightSource.LEVEL, lightLevel), 3);
                     lastLightPos    = playerPos;
                     lastLightLevel  = lightLevel;
                 }
             }
         } else {
-            removeLightAt(world, lastLightPos);
+            removeLightAt(level, lastLightPos);
             lastLightPos    = null;
             lastLightLevel  = 0;
         }
     }
 
-    private void cleanupLightSource(World world) {
+    private void cleanupLightSource(Level level) {
         if (lastLightPos != null) {
-            removeLightAt(world, lastLightPos);
+            removeLightAt(level, lastLightPos);
             lastLightPos    = null;
             lastLightLevel  = 0;
         }
     }
 
-    private void removeLightAt(World world, BlockPos pos) {
+    private void removeLightAt(Level level, BlockPos pos) {
         if (pos == null) return;
-        if (world.getBlockState(pos).getBlock() instanceof LightSource) {
-            world.setBlockState(pos, Blocks.AIR.getDefaultState());
+        if (level.getBlockState(pos).getBlock() instanceof LightSource) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
         }
     }
 }
