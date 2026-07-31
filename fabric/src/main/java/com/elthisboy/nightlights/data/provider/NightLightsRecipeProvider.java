@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights.data.provider;
 
 import com.elthisboy.nightlights.init.BlockInit;
+import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.init.ItemInit;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
@@ -22,7 +23,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
     @Override
     public void buildRecipes(RecipeOutput recipeExporter) {
         //MODERN_LIGHT_0
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_0, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_0.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('Q', Items.QUARTZ)
                 .pattern(" G ")
@@ -32,36 +33,36 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_0_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_0_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_0)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_0_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_0.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
                 .unlockedBy(getHasName(Items.BLACK_DYE), has(Items.BLACK_DYE))
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_0), has(BlockInit.MODERN_LIGHT_0))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_0.block()), has(LightCatalog.MODERN_LIGHT_0.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_1
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_1, 2)
-                .define('G', BlockInit.MODERN_LIGHT_0)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_1.block(), 2)
+                .define('G', LightCatalog.MODERN_LIGHT_0.block())
                 .pattern("GG")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_0), has(BlockInit.MODERN_LIGHT_0))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_0.block()), has(LightCatalog.MODERN_LIGHT_0.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_1_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_1_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_1)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_1_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_1.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
                 .unlockedBy(getHasName(Items.BLACK_DYE), has(Items.BLACK_DYE))
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_1), has(BlockInit.MODERN_LIGHT_1))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_1.block()), has(LightCatalog.MODERN_LIGHT_1.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_2
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_2, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_2.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('Q', Items.QUARTZ)
                 .pattern("GGG")
@@ -70,17 +71,17 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_2_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_2_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_2_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_2.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_2), has(BlockInit.MODERN_LIGHT_2))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_2.block()), has(LightCatalog.MODERN_LIGHT_2.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_3
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_3, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_3.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('Q', Items.QUARTZ)
                 .pattern("QG")
@@ -90,17 +91,17 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_3_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_3_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_3)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_3_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_3.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_3), has(BlockInit.MODERN_LIGHT_3))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_3.block()), has(LightCatalog.MODERN_LIGHT_3.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_4
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_4, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_4.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('Q', Items.QUARTZ)
                 .pattern("QGG")
@@ -109,17 +110,17 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_4_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_4_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_4)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_4_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_4.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_4), has(BlockInit.MODERN_LIGHT_4))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_4.block()), has(LightCatalog.MODERN_LIGHT_4.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_5
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_5, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_5.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('Q', Items.QUARTZ)
                 .pattern("GGG")
@@ -129,17 +130,17 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_5_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_5_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_5)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_5_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_5.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_5), has(BlockInit.MODERN_LIGHT_5))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_5.block()), has(LightCatalog.MODERN_LIGHT_5.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_6
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_6, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_6.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('Q', Items.QUARTZ)
                 .pattern(" G ")
@@ -149,17 +150,17 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_6_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_6_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_6)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_6_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_6.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_6), has(BlockInit.MODERN_LIGHT_6))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_6.block()), has(LightCatalog.MODERN_LIGHT_6.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_7
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_7, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_7.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .pattern("GG")
                 .pattern("GG")
@@ -168,7 +169,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_8
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_8, 2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_8.block(), 2)
                 .define('G', Items.GLOWSTONE_DUST)
                 .define('Q', Items.QUARTZ)
                 .pattern("GG")
@@ -177,31 +178,31 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //MODERN_LIGHT_8_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_8_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_8)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_8_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_8.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_8), has(BlockInit.MODERN_LIGHT_8))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_8.block()), has(LightCatalog.MODERN_LIGHT_8.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_9
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_9, 4)
-                .define('G', BlockInit.MODERN_LIGHT_8)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_9.block(), 4)
+                .define('G', LightCatalog.MODERN_LIGHT_8.block())
                 .pattern("GG")
                 .pattern("GG")
                 .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_9_DARK
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_9_DARK)
-                .define('G', BlockInit.MODERN_LIGHT_9)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_9_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_9.block())
                 .define('Q', Items.BLACK_DYE)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(BlockInit.MODERN_LIGHT_9), has(BlockInit.MODERN_LIGHT_9))
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_9.block()), has(LightCatalog.MODERN_LIGHT_9.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_10
@@ -273,7 +274,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_1
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_1)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_1.block())
                 .define('I', Items.IRON_INGOT)
                 .define('T', Items.TORCH)
                 .define('N', Items.IRON_NUGGET)
@@ -286,7 +287,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_2
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_2)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_2.block())
                 .define('I', Items.IRON_INGOT)
                 .define('T', Items.TORCH)
                 .define('P', ItemTags.PLANKS)
@@ -298,7 +299,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_3
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_3)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_3.block())
                 .define('T', Items.TORCH)
                 .define('P', ItemTags.PLANKS)
                 .pattern("PPP")
@@ -309,7 +310,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_4
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_4)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_4.block())
                 .define('T', Items.TORCH)
                 .define('W', Items.WHITE_WOOL)
                 .define('P', ItemTags.PLANKS)
@@ -321,7 +322,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_5
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_5)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_5.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.GOLD_NUGGET)
                 .define('G', Items.GOLD_INGOT)
@@ -333,7 +334,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_6
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_6)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_6.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.IRON_NUGGET)
                 .define('G', Items.IRON_INGOT)
@@ -345,7 +346,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_7
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_7)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_7.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.GOLD_NUGGET)
                 .define('G', Items.GOLD_INGOT)
@@ -357,7 +358,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_8
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_8)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_8.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.IRON_NUGGET)
                 .define('G', Items.IRON_INGOT)
@@ -369,7 +370,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_9
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_9)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_9.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.IRON_NUGGET)
                 .define('G', Items.IRON_INGOT)
@@ -382,7 +383,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_10
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_10)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_10.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.GOLD_NUGGET)
                 .define('G', Items.GOLD_INGOT)
@@ -395,7 +396,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_11
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_11)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_11.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.GOLD_NUGGET)
                 .define('G', Items.GOLD_INGOT)
@@ -408,7 +409,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .save(recipeExporter);
 
         //medieval_12
-        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MEDIEVAL_LIGHT_12)
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_12.block())
                 .define('C', Items.CANDLE)
                 .define('N', Items.IRON_NUGGET)
                 .define('G', Items.IRON_INGOT)

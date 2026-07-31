@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights.items;
 
 import com.elthisboy.nightlights.NightLights;
+import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.blocks.ModBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -32,43 +33,13 @@ public class ModCreativeModeTab {
                         output.accept(ModBlock.DIMMABLE_LIGHT.get());
                         output.accept(ModBlock.EMERGENCY_LIGHT.get());
 
-                        // Modern lights
-                        output.accept(ModBlock.MODERN_LIGHT_0.get());
-                        output.accept(ModBlock.MODERN_LIGHT_0_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_1.get());
-                        output.accept(ModBlock.MODERN_LIGHT_1_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_2.get());
-                        output.accept(ModBlock.MODERN_LIGHT_2_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_3.get());
-                        output.accept(ModBlock.MODERN_LIGHT_3_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_4.get());
-                        output.accept(ModBlock.MODERN_LIGHT_4_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_5.get());
-                        output.accept(ModBlock.MODERN_LIGHT_5_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_6.get());
-                        output.accept(ModBlock.MODERN_LIGHT_6_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_7.get());
-                        output.accept(ModBlock.MODERN_LIGHT_8.get());
-                        output.accept(ModBlock.MODERN_LIGHT_8_DARK.get());
-                        output.accept(ModBlock.MODERN_LIGHT_9.get());
-                        output.accept(ModBlock.MODERN_LIGHT_9_DARK.get());
+                        // Las luces del catalogo, en el orden en que estan declaradas
+                        for (LightCatalog light : LightCatalog.values()) {
+                            output.accept(light.block());
+                        }
+
+                        // Luces con logica propia
                         output.accept(ModBlock.MODERN_LIGHT_10.get());
-
-                        // Medieval lights
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_1.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_2.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_3.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_4.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_5.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_6.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_7.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_8.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_9.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_10.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_11.get());
-                        output.accept(ModBlock.MEDIEVAL_LIGHT_12.get());
-
-                        // Wooden lamps
                         output.accept(ModBlock.WOODEN_LAMP_BLUE.get());
                         output.accept(ModBlock.WOODEN_LAMP_GREEN.get());
                         output.accept(ModBlock.WOODEN_LAMP_RED.get());

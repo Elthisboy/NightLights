@@ -1,0 +1,146 @@
+package com.elthisboy.nightlights.blocks;
+
+import com.elthisboy.nightlights.blocks.custom.CandleLightBlock;
+import com.elthisboy.nightlights.blocks.custom.NightLightBlock;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+import java.util.Map;
+import java.util.Objects;
+import java.util.function.Supplier;
+
+
+/**
+ * Todas las luces del mod en un solo lugar.
+ *
+ * Agregar una luz nueva es agregar una linea aca: de esta tabla salen el
+ * registro en los dos loaders, el orden de la pestana del creativo y, mas
+ * adelante, los blockstates, modelos, recetas y loot tables por datagen.
+ *
+ * El orden de las constantes es el orden en que aparecen en el creativo.
+ *
+ * Los bloques con logica propia (WallSwitch, DimmableLight, EmergencyLight,
+ * LightSensor, LightSource, WoodenLamp, ModernLight10) no estan aca: tienen su
+ * propia clase porque hacen algo mas que iluminar.
+ */
+public enum LightCatalog {
+
+    // ── Modern: variante clara ────────────────────────────────────────────────
+    MODERN_LIGHT_0     ("modern_light_0",      Family.MODERN,      14, LightShapes.SMALL_DOME),
+    MODERN_LIGHT_1     ("modern_light_1",      Family.MODERN,      14, LightShapes.FLAT_PANEL),
+    MODERN_LIGHT_2     ("modern_light_2",      Family.MODERN,      15, LightShapes.WIDE_BAR),
+    MODERN_LIGHT_3     ("modern_light_3",      Family.MODERN,      15, LightShapes.LONG_BAR),
+    MODERN_LIGHT_4     ("modern_light_4",      Family.MODERN,      15, LightShapes.BIG_PANEL),
+    MODERN_LIGHT_5     ("modern_light_5",      Family.MODERN,      15, LightShapes.FULL_BAR),
+    MODERN_LIGHT_6     ("modern_light_6",      Family.MODERN,      14, LightShapes.SMALL_DOME),
+    MODERN_LIGHT_7     ("modern_light_7",      Family.MODERN,      14, LightShapes.PILLAR),
+    MODERN_LIGHT_8     ("modern_light_8",      Family.MODERN,      14, LightShapes.SMALL_DOME),
+    MODERN_LIGHT_9     ("modern_light_9",      Family.MODERN,      15, LightShapes.BIG_PANEL),
+
+    // ── Modern: variante oscura ───────────────────────────────────────────────
+    MODERN_LIGHT_0_DARK("modern_light_0_dark", Family.MODERN_DARK, 14, LightShapes.SMALL_DOME),
+    MODERN_LIGHT_1_DARK("modern_light_1_dark", Family.MODERN_DARK, 14, LightShapes.FLAT_PANEL),
+    MODERN_LIGHT_2_DARK("modern_light_2_dark", Family.MODERN_DARK, 15, LightShapes.WIDE_BAR),
+    MODERN_LIGHT_3_DARK("modern_light_3_dark", Family.MODERN_DARK, 15, LightShapes.LONG_BAR),
+    MODERN_LIGHT_4_DARK("modern_light_4_dark", Family.MODERN_DARK, 15, LightShapes.BIG_PANEL),
+    MODERN_LIGHT_5_DARK("modern_light_5_dark", Family.MODERN_DARK, 15, LightShapes.FULL_BAR),
+    MODERN_LIGHT_6_DARK("modern_light_6_dark", Family.MODERN_DARK, 14, LightShapes.SMALL_DOME),
+    MODERN_LIGHT_8_DARK("modern_light_8_dark", Family.MODERN_DARK, 14, LightShapes.SMALL_DOME),
+    MODERN_LIGHT_9_DARK("modern_light_9_dark", Family.MODERN_DARK, 15, LightShapes.BIG_PANEL),
+
+    // ── Medieval electricas ───────────────────────────────────────────────────
+    MEDIEVAL_LIGHT_1   ("medieval_light_1",    Family.MEDIEVAL,    14, LightShapes.LANTERN),
+    MEDIEVAL_LIGHT_2   ("medieval_light_2",    Family.MEDIEVAL,    14, LightShapes.LANTERN),
+    MEDIEVAL_LIGHT_3   ("medieval_light_3",    Family.MEDIEVAL,    14, LightShapes.BOX_LANTERN),
+    MEDIEVAL_LIGHT_4   ("medieval_light_4",    Family.MEDIEVAL,    14, LightShapes.TALL_LANTERN),
+
+    // ── Medieval de fuego ─────────────────────────────────────────────────────
+    // Los pares 5/6, 7/8, 9/10 y 11/12 comparten forma y llamas: cambia solo la
+    // textura, que viene del blockstate JSON.
+    MEDIEVAL_LIGHT_5   ("medieval_light_5",  14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.WALL_PAIR),
+    MEDIEVAL_LIGHT_6   ("medieval_light_6",  14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.WALL_PAIR),
+    MEDIEVAL_LIGHT_7   ("medieval_light_7",  14, LightShapes.LOW_TABLE,  Placement.HORIZONTAL,   FlamePattern.TABLE_QUAD),
+    MEDIEVAL_LIGHT_8   ("medieval_light_8",  14, LightShapes.LOW_TABLE,  Placement.HORIZONTAL,   FlamePattern.TABLE_QUAD),
+    MEDIEVAL_LIGHT_9   ("medieval_light_9",  14, LightShapes.LANTERN,    Placement.CLICKED_FACE, FlamePattern.CHANDELIER),
+    MEDIEVAL_LIGHT_10  ("medieval_light_10", 14, LightShapes.LANTERN,    Placement.CLICKED_FACE, FlamePattern.CHANDELIER),
+    MEDIEVAL_LIGHT_11  ("medieval_light_11", 14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.TALL_QUAD),
+    MEDIEVAL_LIGHT_12  ("medieval_light_12", 14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.TALL_QUAD);
+
+    /** Para tags y para ordenar la pestana del creativo. */
+    public enum Family { MODERN, MODERN_DARK, MEDIEVAL, MEDIEVAL_FIRE }
+
+    private final String id;
+    private final Family family;
+    private final int lightLevel;
+    private final Map<Direction, VoxelShape> shapes;
+    private final Placement placement;
+    private final FlamePattern flames; // null = luz electrica
+
+    private Supplier<Block> binding;
+
+    /** Luz electrica: se pega a la cara donde hiciste click. */
+    LightCatalog(String id, Family family, int lightLevel, Map<Direction, VoxelShape> shapes) {
+        this(id, family, lightLevel, shapes, Placement.CLICKED_FACE, null);
+    }
+
+    /** Luz de fuego. */
+    LightCatalog(String id, int lightLevel, Map<Direction, VoxelShape> shapes,
+                 Placement placement, FlamePattern flames) {
+        this(id, Family.MEDIEVAL_FIRE, lightLevel, shapes, placement, flames);
+    }
+
+    LightCatalog(String id, Family family, int lightLevel, Map<Direction, VoxelShape> shapes,
+                 Placement placement, FlamePattern flames) {
+        this.id = id;
+        this.family = family;
+        this.lightLevel = lightLevel;
+        this.shapes = shapes;
+        this.placement = placement;
+        this.flames = flames;
+    }
+
+    public String id()        { return id; }
+    public Family family()    { return family; }
+    public boolean isCandle() { return flames != null; }
+
+    /**
+     * Nombre en ingles, para el datagen del lang.
+     *
+     * Se deriva de la familia y del numero, no del id: la variante oscura se
+     * registra como {@code modern_light_0_dark} pero se muestra como
+     * "Modern Light Dark 0".
+     */
+    public String displayName() {
+        String number = id.replaceAll("^(modern|medieval)_light_", "").replace("_dark", "");
+        return switch (family) {
+            case MODERN                 -> "Modern Light " + number;
+            case MODERN_DARK            -> "Modern Light Dark " + number;
+            case MEDIEVAL, MEDIEVAL_FIRE -> "Medieval Light " + number;
+        };
+    }
+
+    /** Crea la instancia del bloque. Cada loader la registra a su manera. */
+    public Block create() {
+        BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
+                .strength(0.75F, 0.75F)
+                .noOcclusion();
+        return flames == null
+                ? new NightLightBlock(props, lightLevel, shapes, placement)
+                : new CandleLightBlock(props, lightLevel, shapes, placement, flames);
+    }
+
+    /**
+     * El loader deja aca como llegar al bloque ya registrado. En Fabric es el
+     * bloque directo; en NeoForge el DeferredBlock, que recien resuelve despues
+     * del registro.
+     */
+    public void bind(Supplier<Block> supplier) {
+        this.binding = supplier;
+    }
+
+    public Block block() {
+        return Objects.requireNonNull(binding, () -> "Luz sin registrar: " + id).get();
+    }
+}
