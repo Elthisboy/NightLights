@@ -57,11 +57,30 @@ al jar de los dos loaders.
 El datagen corre **solo desde Fabric** y escribe en `common`, para que los dos
 loaders consuman exactamente los mismos datos. No hay datagen de NeoForge.
 
+## Config
+
+`common/config/NightLightsConfig.java` — un JSON plano leido con el Gson que ya
+trae vanilla. Fabric y NeoForge tienen sistemas de config incompatibles, asi que
+el mod usa el suyo; lo unico especifico de cada loader es de donde sale la
+carpeta (`FabricLoader.getConfigDir()` / `FMLPaths.CONFIGDIR`).
+
+Se escribe en `config/nightlights.json` la primera vez que arranca. Los valores
+se acotan a rangos sanos al cargar, asi que un numero absurdo en el archivo no
+hace escanear medio mundo.
+
+La opcion que mas importa es `lanternBlockFallback`. Cuando LambDynamicLights no
+esta instalado, la linterna ilumina colocando un bloque de luz invisible a los
+pies del jugador y moviendolo con el. Funciona, pero escribe bloques en el mundo
+del cliente cada vez que el jugador cambia de bloque, y cada escritura fuerza
+recalculo de iluminacion y rebuild del chunk. Viene en `true` para no cambiar el
+comportamiento de siempre; si se notan tirones al caminar con la linterna,
+ponerlo en `false` deja la linterna decorativa.
+
 ## Pendientes conocidos
 
-- El fallback de luz de la linterna escribe bloques en el `Level` del cliente en
-  cada cambio de posicion; fuerza recalculo de iluminacion y rebuild de chunk.
-  Ver el TODO en `NightLightsClient` / `NightLightsClientNeoForge`.
-- `WallSwitch` y `LightSensor` recorren cubos de 11³ y 17³ posiciones.
-- Hay ~19 clases de luz que solo difieren en 6 numeros de `VoxelShape`; el plan
-  es reemplazarlas por una clase + una tabla de datos.
+- Siete luces medievales no tienen modelo apagado, asi que se ven encendidas
+  aunque esten apagadas. Se arregla con arte (`_off`), no con codigo.
+- `EmergencyLight` busca mobs con `getEntitiesOfClass` sobre una AABB de radio
+  configurable; corre en `randomTick`, o sea ~1 vez por minuto por bloque.
+- Los ~130 modelos de bloque e item son geometria de Blockbench y se escriben a
+  mano a proposito. Solo los blockstates que siguen una regla salen por datagen.

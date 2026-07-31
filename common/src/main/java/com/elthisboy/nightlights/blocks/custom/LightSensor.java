@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,12 +26,16 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Sensor de luz — controla automaticamente las luces electricas cercanas
- * (radio 8), revisando cada 2 segundos con un scheduled tick.
+ * Sensor de luz — controla automaticamente las luces electricas cercanas,
+ * revisando cada tanto con un scheduled tick. Radio, intervalo y umbral salen
+ * de la config.
  *
  * Modo NOCHE (DARK_MODE=false): enciende cuando el tiempo esta entre 13000 y 23000.
- * Modo OSCURIDAD (DARK_MODE=true): enciende cuando max(luz de cielo, luz de bloque) < 8,
- * asi que tambien funciona bajo tierra.
+ * Modo OSCURIDAD (DARK_MODE=true): enciende cuando max(luz de cielo, luz de bloque)
+ * esta por debajo del umbral, asi que tambien funciona bajo tierra.
+ *
+ * El barrido de las luces cercanas solo corre cuando el sensor cambia de estado,
+ * no en cada tick.
  *
  * Shift+Click alterna el modo.
  *
@@ -43,11 +48,8 @@ public class LightSensor extends AbstractNightLight {
     /** false = modo noche (por hora), true = modo oscuridad (por nivel de luz) */
     public static final BooleanProperty DARK_MODE = BooleanProperty.create("dark_mode");
 
-    private static final int  SENSOR_RADIUS  = 8;
-    private static final int  TICK_INTERVAL  = 40; // 2 segundos
-    private static final long NIGHT_START    = 13000L;
-    private static final long NIGHT_END      = 23000L;
-    private static final int  DARK_THRESHOLD = 8;
+    private static final long NIGHT_START = 13000L;
+    private static final long NIGHT_END   = 23000L;
 
     // Sin variantes por cara: siempre plano, como un daylight detector
     private static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 3.0, 15.0);
@@ -97,7 +99,7 @@ public class LightSensor extends AbstractNightLight {
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean notify) {
         if (!level.isClientSide()) {
-            level.scheduleTick(pos, this, TICK_INTERVAL);
+            level.scheduleTick(pos, this, NightLightsConfig.get().lightSensorIntervalTicks);
         }
     }
 
@@ -109,7 +111,7 @@ public class LightSensor extends AbstractNightLight {
             propagate(level, pos, shouldActivate);
         }
         // Siempre reprograma
-        level.scheduleTick(pos, this, TICK_INTERVAL);
+        level.scheduleTick(pos, this, NightLightsConfig.get().lightSensorIntervalTicks);
     }
 
     private boolean shouldLightsBeOn(BlockState state, ServerLevel level, BlockPos pos) {
@@ -117,7 +119,7 @@ public class LightSensor extends AbstractNightLight {
             // Modo oscuridad: cubre tanto la noche como estar bajo tierra
             int skyLight   = level.getBrightness(LightLayer.SKY,   pos);
             int blockLight = level.getBrightness(LightLayer.BLOCK, pos);
-            return Math.max(skyLight, blockLight) < DARK_THRESHOLD;
+            return Math.max(skyLight, blockLight) < NightLightsConfig.get().lightSensorDarkThreshold;
         } else {
             // Modo noche: sigue el ciclo dia/noche
             long time = level.getDayTime() % 24000L;
@@ -126,9 +128,10 @@ public class LightSensor extends AbstractNightLight {
     }
 
     private void propagate(ServerLevel level, BlockPos sensorPos, boolean activate) {
+        int radius = NightLightsConfig.get().lightSensorRadius;
         for (BlockPos targetPos : BlockPos.betweenClosed(
-                sensorPos.offset(-SENSOR_RADIUS, -SENSOR_RADIUS, -SENSOR_RADIUS),
-                sensorPos.offset(SENSOR_RADIUS, SENSOR_RADIUS, SENSOR_RADIUS))) {
+                sensorPos.offset(-radius, -radius, -radius),
+                sensorPos.offset(radius, radius, radius))) {
             if (targetPos.equals(sensorPos)) continue;
             BlockPos immutable = targetPos.immutable();
             BlockState targetState = level.getBlockState(immutable);

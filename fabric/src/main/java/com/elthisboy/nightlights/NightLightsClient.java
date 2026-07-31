@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights;
 
 import com.elthisboy.nightlights.blocks.custom.LightSource;
+import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.items.custom.PortableLantern;
 import net.fabricmc.api.ClientModInitializer;
@@ -37,9 +38,10 @@ public class NightLightsClient implements ClientModInitializer {
             NightLights.LOGGER.info("[NightLights] LambDynamicLights not found — using block light fallback for lantern.");
         }
 
-        // Show status in chat once when joining a world, only if the mod IS present (confirmation)
+        // Aviso por chat al entrar al mundo. Apagado por defecto: no hace falta
+        // avisarle al jugador en cada mundo que otro mod esta instalado.
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
-            if (hasDynamicLights) {
+            if (hasDynamicLights && NightLightsConfig.get().showJoinMessage) {
                 client.execute(() -> {
                     if (client.player != null) {
                         client.player.displayClientMessage(
@@ -53,11 +55,11 @@ public class NightLightsClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.level == null || client.player == null) return;
-            // Only run block-swap if LambDynamicLights is NOT installed
-            if (!hasDynamicLights) {
+            if (!hasDynamicLights && NightLightsConfig.get().lanternBlockFallback) {
                 updateLanternLight(client);
             } else {
-                // LambDynamicLights handles the light — just clean up any leftover block
+                // Lo maneja LambDynamicLights, o el fallback esta apagado:
+                // limpiar cualquier bloque de luz que haya quedado colgado
                 cleanupLightSource(client.level);
             }
         });

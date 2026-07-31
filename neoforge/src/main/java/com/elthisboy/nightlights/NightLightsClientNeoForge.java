@@ -2,6 +2,7 @@ package com.elthisboy.nightlights;
 
 import com.elthisboy.nightlights.blocks.ModBlock;
 import com.elthisboy.nightlights.blocks.custom.LightSource;
+import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.items.custom.PortableLantern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -65,9 +66,11 @@ public class NightLightsClientNeoForge {
             init();
         }
 
-        if (!hasDynamicLights) {
+        if (!hasDynamicLights && NightLightsConfig.get().lanternBlockFallback) {
             updateLanternLight(mc);
         } else {
+            // Lo maneja LambDynamicLights, o el fallback esta apagado:
+            // limpiar cualquier bloque de luz que haya quedado colgado
             cleanupLightSource(mc.level);
         }
     }

@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -115,7 +116,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     }
 
     private void propagate(ServerLevel level, BlockPos switchPos, boolean activate, int switchChannel) {
-        int radius = 5;
+        int radius = NightLightsConfig.get().wallSwitchRadius;
         for (BlockPos targetPos : BlockPos.betweenClosed(
                 switchPos.offset(-radius, -radius, -radius),
                 switchPos.offset(radius, radius, radius))) {

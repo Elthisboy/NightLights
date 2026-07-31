@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.items.custom;
 
+import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.blocks.custom.ToggleableBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -21,7 +22,7 @@ public class Control extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (level instanceof ServerLevel serverLevel) {
             BlockPos playerPos = player.blockPosition();
-            int radius = 3; // Radio de 3 en cada dirección para un área de 7x7x7 (cubo)
+            int radius = NightLightsConfig.get().controlRadius;
 
             boolean shouldActivate = !player.isShiftKeyDown(); // Si el jugador está agachado, apagará; si no, encenderá
 

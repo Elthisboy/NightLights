@@ -1,9 +1,11 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.init.ItemGroupInit;
 import com.elthisboy.nightlights.init.ItemInit;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 
 /**
  * Entrypoint de Fabric. Solo dispara el registro; toda la logica de bloques
@@ -14,6 +16,7 @@ public class NightLightsFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         NightLights.LOGGER.info("Loading...");
+        NightLightsConfig.load(FabricLoader.getInstance().getConfigDir());
         ItemInit.load();
         BlockInit.load();
         ItemGroupInit.load();

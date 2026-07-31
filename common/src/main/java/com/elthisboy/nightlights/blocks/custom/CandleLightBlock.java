@@ -37,6 +37,15 @@ public class CandleLightBlock extends AbstractCandleLight {
         this.shapes = shapes;
         this.placement = placement;
         this.flames = flames;
+
+        // AbstractNightLight deja FACING=UP por defecto, pero una luz de
+        // colocacion horizontal nunca se coloca asi, y su blockstate JSON solo
+        // declara las cuatro caras horizontales. Sin esto, el estado por defecto
+        // (el que da /setblock sin propiedades) no tiene variante y sale el
+        // cubo de "modelo faltante".
+        if (placement == Placement.HORIZONTAL) {
+            registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+        }
     }
 
     @Nullable @Override

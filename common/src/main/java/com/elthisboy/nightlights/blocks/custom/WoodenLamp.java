@@ -32,8 +32,12 @@ public class WoodenLamp extends Block implements SimpleWaterloggedBlock {
 
     public WoodenLamp(Properties settings) {
         super(settings.lightLevel(state -> state.getValue(ACTIVATED) ? 15 : 0)); // Cambia la luz según el estado
+        // FACING horizontal: la lampara se coloca mirando al jugador y su
+        // blockstate JSON solo declara las cuatro caras horizontales. Con
+        // FACING=UP por defecto, el estado que da /setblock sin propiedades no
+        // tiene variante y sale el cubo de "modelo faltante".
         registerDefaultState(getStateDefinition().any()
-                .setValue(FACING, Direction.UP)
+                .setValue(FACING, Direction.NORTH)
                 .setValue(ACTIVATED, false)); // Estado inicial apagado
     }
 

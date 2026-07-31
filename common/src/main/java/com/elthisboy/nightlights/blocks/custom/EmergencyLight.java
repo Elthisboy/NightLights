@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,7 +41,6 @@ public class EmergencyLight extends AbstractNightLight {
     /** true = automatico (detecta mobs), false = manual */
     public static final BooleanProperty AUTO = BooleanProperty.create("auto");
 
-    private static final int DETECTION_RADIUS = 16;
 
     private static final VoxelShape SHAPE_UP    = Block.box(3.0, 0.0, 3.0, 13.0,  4.0, 13.0);
     private static final VoxelShape SHAPE_DOWN  = Block.box(3.0,12.0, 3.0, 13.0, 16.0, 13.0);
@@ -106,7 +106,7 @@ public class EmergencyLight extends AbstractNightLight {
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(AUTO)) {
-            AABB box = new AABB(pos).inflate(DETECTION_RADIUS);
+            AABB box = new AABB(pos).inflate(NightLightsConfig.get().emergencyLightRadius);
             List<Monster> hostiles = level.getEntitiesOfClass(Monster.class, box, e -> true);
             boolean shouldBeActive = !hostiles.isEmpty();
             if (shouldBeActive != state.getValue(ACTIVATED)) {
