@@ -43,3 +43,7 @@ replay_*.log
 runs/
 */build/
 buildSrc/build/
+
+# Mods de terceros para probar a mano en los runs. No son del proyecto.
+mods fabric/
+mods neoforge/
