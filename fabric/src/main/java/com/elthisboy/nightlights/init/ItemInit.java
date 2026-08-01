@@ -5,6 +5,7 @@ import com.elthisboy.nightlights.items.custom.Cable;
 import com.elthisboy.nightlights.items.custom.Control;
 import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
 import com.elthisboy.nightlights.recipe.LightDyeRecipe;
+import com.elthisboy.nightlights.sound.ModSounds;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import com.elthisboy.nightlights.items.custom.PortableLantern;
 import net.minecraft.core.Registry;
@@ -23,6 +24,10 @@ public class ItemInit {
             new PortableLantern(new Item.Properties().stacksTo(1)));
 
     static {
+        ModSounds.lightOn   = registerSound(ModSounds.LIGHT_ON);
+        ModSounds.switchOn  = registerSound(ModSounds.SWITCH_ON);
+        ModSounds.switchOff = registerSound(ModSounds.SWITCH_OFF);
+
         ControlCopyRecipe.SERIALIZER = Registry.register(
                 BuiltInRegistries.RECIPE_SERIALIZER,
                 NightLights.id("control_copy"),
@@ -36,6 +41,12 @@ public class ItemInit {
 
     public static <T extends Item> T register(String name, T item){
         return Registry.register(BuiltInRegistries.ITEM, NightLights.id(name), item);
+    }
+
+    private static net.minecraft.sounds.SoundEvent registerSound(String name) {
+        var id = NightLights.id(name);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id,
+                net.minecraft.sounds.SoundEvent.createVariableRangeEvent(id));
     }
 
     public static void load(){}

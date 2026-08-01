@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
@@ -75,8 +76,8 @@ public abstract class AbstractNightLight extends Block implements SimpleWaterlog
                 // Normal click: toggle
                 boolean nowOn = !state.getValue(ACTIVATED);
                 level.setBlock(pos, state.setValue(ACTIVATED, nowOn), 3);
-                level.playSound(null, pos, SoundEvents.LEVER_CLICK,
-                        SoundSource.BLOCKS, 0.3F, nowOn ? 0.6F : 0.5F);
+                level.playSound(null, pos, ModSounds.lightOn,
+                        SoundSource.BLOCKS, 0.6F, ModSounds.lightPitch(nowOn));
             }
         }
         return InteractionResult.SUCCESS;
@@ -86,8 +87,8 @@ public abstract class AbstractNightLight extends Block implements SimpleWaterlog
     public void toggleState(ServerLevel level, BlockPos pos, BlockState state, boolean activate) {
         if (state.getValue(ACTIVATED) != activate) {
             level.setBlock(pos, state.setValue(ACTIVATED, activate), 3);
-            level.playSound(null, pos, SoundEvents.LEVER_CLICK,
-                    SoundSource.BLOCKS, 0.3F, activate ? 0.6F : 0.5F);
+            level.playSound(null, pos, ModSounds.lightOn,
+                    SoundSource.BLOCKS, 0.6F, ModSounds.lightPitch(activate));
         }
     }
 

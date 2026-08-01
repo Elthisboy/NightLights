@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.items.custom;
 
+import com.elthisboy.nightlights.sound.ModSounds;
 import com.elthisboy.nightlights.blocks.custom.AbstractCandleLight;
 import com.elthisboy.nightlights.blocks.custom.ToggleableBlock;
 import net.minecraft.ChatFormatting;
@@ -144,8 +145,9 @@ public class Control extends Item {
         player.displayClientMessage(Component.translatable(turnOn
                 ? "item.nightlights.control.activated"
                 : "item.nightlights.control.deactivated", changed), true);
-        level.playSound(null, player.blockPosition(), SoundEvents.LEVER_CLICK,
-                SoundSource.PLAYERS, 0.4F, turnOn ? 0.7F : 0.5F);
+        level.playSound(null, player.blockPosition(),
+                turnOn ? ModSounds.switchOn : ModSounds.switchOff,
+                SoundSource.PLAYERS, 0.5F, 1.0F);
     }
 
     /** Las velas se prenden a mano, no responden a controles. */

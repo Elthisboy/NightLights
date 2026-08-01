@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.sound.ModSounds;
 import com.elthisboy.nightlights.blocks.entity.SwitchNetwork;
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.config.NightLightsConfig;
@@ -110,8 +111,8 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             BlockState newState = state.cycle(ACTIVATED);
             boolean on = newState.getValue(ACTIVATED);
             level.setBlock(pos, newState, 3);
-            level.playSound(null, pos, SoundEvents.LEVER_CLICK,
-                    SoundSource.BLOCKS, 0.3F, on ? 0.6F : 0.5F);
+            level.playSound(null, pos, on ? ModSounds.switchOn : ModSounds.switchOff,
+                    SoundSource.BLOCKS, 0.7F, 1.0F);
             propagate(serverLevel, pos, on);
             mirrorToGroup(serverLevel, pos, state.getValue(CHANNEL), on);
         }

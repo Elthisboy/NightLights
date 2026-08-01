@@ -131,5 +131,8 @@
   "lore.nightlights.switch_toggle": "Right-click to toggle its lights",
   "lore.nightlights.switchable": "Controlled by wall switches",
   "lore.nightlights.toggle": "Right-click to turn on or off",
-  "message.nightlights.dynamic_lights_found": "§a[Night Lights] §fLambDynamicLights detected — the lantern emits dynamic light."
+  "message.nightlights.dynamic_lights_found": "§a[Night Lights] §fLambDynamicLights detected — the lantern emits dynamic light.",
+  "subtitles.nightlights.light_on": "Light clicks",
+  "subtitles.nightlights.switch_off": "Switch flips off",
+  "subtitles.nightlights.switch_on": "Switch flips on"
 }

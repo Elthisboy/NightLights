@@ -1,0 +1,20 @@
+{
+  "light_on": {
+    "subtitle": "subtitles.nightlights.light_on",
+    "sounds": [
+      { "name": "nightlights:light_on", "stream": false }
+    ]
+  },
+  "switch_on": {
+    "subtitle": "subtitles.nightlights.switch_on",
+    "sounds": [
+      { "name": "nightlights:switch_on", "stream": false }
+    ]
+  },
+  "switch_off": {
+    "subtitle": "subtitles.nightlights.switch_off",
+    "sounds": [
+      { "name": "nightlights:switch_off", "stream": false }
+    ]
+  }
+}

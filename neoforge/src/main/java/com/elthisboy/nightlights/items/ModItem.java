@@ -2,6 +2,7 @@ package com.elthisboy.nightlights.items;
 
 import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
 import com.elthisboy.nightlights.recipe.LightDyeRecipe;
+import com.elthisboy.nightlights.sound.ModSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
@@ -44,13 +45,32 @@ public class ModItem {
             RECIPE_SERIALIZERS.register("light_dye",
                     () -> new SimpleCraftingRecipeSerializer<>(LightDyeRecipe::new));
 
+    // ── Sonidos ───────────────────────────────────────────────────────────────
+
+    public static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS =
+            DeferredRegister.create(Registries.SOUND_EVENT, NightLights.MOD_ID);
+
+    private static Supplier<net.minecraft.sounds.SoundEvent> sound(String name) {
+        return SOUNDS.register(name,
+                () -> net.minecraft.sounds.SoundEvent.createVariableRangeEvent(NightLights.id(name)));
+    }
+
+    public static final Supplier<net.minecraft.sounds.SoundEvent> LIGHT_ON   = sound(ModSounds.LIGHT_ON);
+    public static final Supplier<net.minecraft.sounds.SoundEvent> SWITCH_ON  = sound(ModSounds.SWITCH_ON);
+    public static final Supplier<net.minecraft.sounds.SoundEvent> SWITCH_OFF = sound(ModSounds.SWITCH_OFF);
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
         RECIPE_SERIALIZERS.register(eventBus);
-        // common no conoce DeferredRegister, se le pasan los serializers ya resueltos
+        SOUNDS.register(eventBus);
+        // common no conoce DeferredRegister, se le pasa todo ya resuelto
         eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class, event -> {
             ControlCopyRecipe.SERIALIZER = CONTROL_COPY.get();
             LightDyeRecipe.SERIALIZER = LIGHT_DYE.get();
+
+            ModSounds.lightOn   = LIGHT_ON.get();
+            ModSounds.switchOn  = SWITCH_ON.get();
+            ModSounds.switchOff = SWITCH_OFF.get();
         });
     }
 }
