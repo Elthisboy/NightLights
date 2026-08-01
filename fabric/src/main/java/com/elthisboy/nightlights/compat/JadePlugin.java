@@ -31,8 +31,9 @@ public class JadePlugin implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
-        registration.registerBlockComponent(Provider.INSTANCE, WallSwitch.class);
-        // Todas las luces del mod pasan por esta interfaz
+        // Una sola vez, sobre Block: registrarlo ademas para WallSwitch hacia que
+        // un switch entrara por las dos y Jade mostrara todo duplicado.
+        // Que bloques responden lo decide el propio provider.
         registration.registerBlockComponent(Provider.INSTANCE, net.minecraft.world.level.block.Block.class);
     }
 
