@@ -144,6 +144,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     private void propagate(ServerLevel level, BlockPos switchPos, boolean activate) {
         WallSwitchBlockEntity be = level.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity w ? w : null;
 
+        // Con cable propio: solo esas luces, sin importar la distancia
         if (be != null && be.hasLinks()) {
             be.pruneLinks(pos -> level.getBlockState(pos).getBlock() instanceof ToggleableBlock);
             for (BlockPos target : List.copyOf(be.linkedLights())) {
@@ -152,12 +153,24 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             return;
         }
 
+        // Sin cable: barrido por radio, pero respetando lo que ya es de otro.
+        // Una luz cableada a otro switch solo responde si comparten canal; asi
+        // un switch nuevo no se roba el circuito del de al lado.
+        int channel = level.getBlockState(switchPos).hasProperty(CHANNEL)
+                ? level.getBlockState(switchPos).getValue(CHANNEL) : 0;
+        var claimed = SwitchNetwork.claimedLights(level, switchPos, SwitchNetwork.defaultChunkRadius(level));
+
         int radius = be != null ? be.radius() : NightLightsConfig.get().wallSwitchRadius;
         for (BlockPos targetPos : BlockPos.betweenClosed(
                 switchPos.offset(-radius, -radius, -radius),
                 switchPos.offset(radius, radius, radius))) {
             if (targetPos.equals(switchPos)) continue;
-            apply(level, targetPos.immutable(), activate);
+            BlockPos target = targetPos.immutable();
+
+            var owners = claimed.get(target);
+            if (owners != null && !owners.contains(channel)) continue;
+
+            apply(level, target, activate);
         }
     }
 

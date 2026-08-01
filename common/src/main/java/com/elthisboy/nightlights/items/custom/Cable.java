@@ -7,6 +7,8 @@ import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -84,6 +86,8 @@ public class Cable extends Item {
             player.displayClientMessage(Component.translatable(
                     "item.nightlights.cable.mode_on", be.linkedLights().size(), be.radius()), true);
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.5F, 1.2F);
+            // Marca de una lo que ya esta cableado, para no adivinar
+            showLinked(serverLevel, be);
             return InteractionResult.SUCCESS;
         }
 
@@ -118,10 +122,47 @@ public class Cable extends Item {
                     : "item.nightlights.cable.unlinked", be.linkedLights().size()), true);
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
                     0.5F, linked ? 1.8F : 1.0F);
+            burst(serverLevel, pos, linked ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.SMOKE, 10);
             return InteractionResult.SUCCESS;
         }
 
         return InteractionResult.PASS;
+    }
+
+    // ── Feedback visual ───────────────────────────────────────────────────────
+
+    /**
+     * Mientras el cable esta en modo cableado y en la mano, marca cada segundo
+     * las luces ya conectadas y el switch al que apunta.
+     *
+     * Es lo que evita tener que adivinar que quedo cableado: se ve en el mundo.
+     */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!selected || !(level instanceof ServerLevel serverLevel)) return;
+        if (serverLevel.getGameTime() % 20 != 0) return;
+
+        BlockPos switchPos = getLinkingSwitch(stack);
+        if (switchPos == null) return;
+        if (!serverLevel.isLoaded(switchPos)) return;
+        if (!(serverLevel.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity be)) return;
+
+        showLinked(serverLevel, be);
+        burst(serverLevel, switchPos, ParticleTypes.ELECTRIC_SPARK, 3);
+    }
+
+    /** Una marca sobre cada luz conectada al switch. */
+    private static void showLinked(ServerLevel level, WallSwitchBlockEntity be) {
+        for (BlockPos light : be.linkedLights()) {
+            if (!level.isLoaded(light)) continue;
+            burst(level, light, ParticleTypes.END_ROD, 4);
+        }
+    }
+
+    private static void burst(ServerLevel level, BlockPos pos, net.minecraft.core.particles.SimpleParticleType type, int count) {
+        level.sendParticles(type,
+                pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5,
+                count, 0.25, 0.25, 0.25, 0.0);
     }
 
     /** Las velas se prenden a mano, no tiene sentido cablearlas. */

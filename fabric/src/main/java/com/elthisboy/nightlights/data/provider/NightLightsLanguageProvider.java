@@ -31,12 +31,18 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
         addText(translationBuilder, ItemGroupInit.NIGHT_LIGHTS_TEXT, "Night Lights Mod");
 
-        // Control: prender y apagar a distancia
-        translationBuilder.add("item.nightlights.control.activated",       "%s lights on");
-        translationBuilder.add("item.nightlights.control.deactivated",     "%s lights off");
-        translationBuilder.add("item.nightlights.control.nothing_linked",  "No wired lights nearby");
-        translationBuilder.add("item.nightlights.control.tip.use",         "Right-click to turn wired lights on or off");
-        translationBuilder.add("item.nightlights.control.tip.linked_only", "Only affects lights wired to a switch");
+        // Control: cada uno maneja su propia lista de luces
+        translationBuilder.add("item.nightlights.control.activated",      "%s lights on");
+        translationBuilder.add("item.nightlights.control.deactivated",    "%s lights off");
+        translationBuilder.add("item.nightlights.control.nothing_linked", "This control has no lights yet");
+        translationBuilder.add("item.nightlights.control.none_loaded",    "Its lights are too far away");
+        translationBuilder.add("item.nightlights.control.linked",         "Light added (%s total)");
+        translationBuilder.add("item.nightlights.control.unlinked",       "Light removed (%s left)");
+        translationBuilder.add("item.nightlights.control.cleared",        "Control emptied");
+        translationBuilder.add("item.nightlights.control.tip.count",      "Lights: %s");
+        translationBuilder.add("item.nightlights.control.tip.use",        "Right-click to turn them on or off");
+        translationBuilder.add("item.nightlights.control.tip.link",       "Sneak-click a light to add or remove it");
+        translationBuilder.add("item.nightlights.control.tip.clear",      "Sneak-click the air to empty it");
 
         // Lineas de descripcion de los items
         translationBuilder.add("lore.nightlights.light_level",     "Light level %s");

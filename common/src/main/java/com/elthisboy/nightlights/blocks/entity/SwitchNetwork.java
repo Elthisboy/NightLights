@@ -42,6 +42,30 @@ public final class SwitchNetwork {
     }
 
     /**
+     * Que luces ya tiene cableadas algun switch, y en que canales estan esos
+     * switches.
+     *
+     * Sirve para que un switch que trabaja por radio no se robe luces que ya
+     * pertenecen al circuito de otro: solo puede accionarlas si comparte canal
+     * con el switch que las cableo.
+     */
+    public static java.util.Map<BlockPos, java.util.Set<Integer>> claimedLights(
+            ServerLevel level, BlockPos center, int chunkRadius) {
+
+        java.util.Map<BlockPos, java.util.Set<Integer>> claimed = new java.util.HashMap<>();
+        forEachSwitch(level, center, chunkRadius, (pos, be) -> {
+            if (!be.hasLinks()) return;
+            var state = level.getBlockState(pos);
+            if (!state.hasProperty(com.elthisboy.nightlights.blocks.custom.WallSwitch.CHANNEL)) return;
+            int channel = state.getValue(com.elthisboy.nightlights.blocks.custom.WallSwitch.CHANNEL);
+            for (BlockPos light : be.linkedLights()) {
+                claimed.computeIfAbsent(light, k -> new java.util.HashSet<>()).add(channel);
+            }
+        });
+        return claimed;
+    }
+
+    /**
      * Corre la accion sobre cada luz vinculada a algun switch de los chunks
      * cargados. Una luz vinculada a dos switches se visita una sola vez.
      */

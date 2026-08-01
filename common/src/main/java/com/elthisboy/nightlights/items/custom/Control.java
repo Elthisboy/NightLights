@@ -1,10 +1,13 @@
 package com.elthisboy.nightlights.items.custom;
 
+import com.elthisboy.nightlights.blocks.custom.AbstractCandleLight;
 import com.elthisboy.nightlights.blocks.custom.ToggleableBlock;
-import com.elthisboy.nightlights.blocks.entity.SwitchNetwork;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -12,6 +15,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -21,52 +25,117 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
- * El control remoto: prende y apaga a distancia.
+ * El control remoto: prende y apaga sus propias luces a distancia.
  *
- * Solo acciona luces que esten conectadas a algun Wall Switch con el cable. Si
- * no hay ninguna conectada no hace nada, y lo dice. Asi el jugador decide que
- * entra al circuito en vez de que el item toque todo lo que encuentra.
+ * Cada control guarda su lista, asi que dos controles distintos manejan
+ * circuitos distintos. Por eso no apila: apilarlos mezclaria las listas.
  *
- * Funciona igual apuntando al aire o a un bloque, y alterna: un click prende,
- * el siguiente apaga.
+ *   click derecho              prende o apaga las luces del control
+ *   shift + click en una luz   la agrega o la saca de la lista
+ *   shift + click al aire      vacia la lista
+ *
+ * El tooltip muestra cuantas tiene.
  */
 public class Control extends Item {
 
+    private static final String KEY_LIGHTS  = "ControlledLights";
     private static final String KEY_LAST_ON = "LastStateOn";
 
     public Control(Properties settings) {
         super(settings);
     }
 
+    // ── Prender y apagar ──────────────────────────────────────────────────────
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (level instanceof ServerLevel serverLevel) {
-            trigger(serverLevel, player, stack);
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return InteractionResultHolder.success(stack);
         }
+
+        // Shift al aire: vaciar la lista
+        if (player.isShiftKeyDown()) {
+            if (!getLights(stack).isEmpty()) {
+                setLights(stack, new LinkedHashSet<>());
+                player.displayClientMessage(
+                        Component.translatable("item.nightlights.control.cleared"), true);
+            }
+            return InteractionResultHolder.success(stack);
+        }
+
+        trigger(serverLevel, player, stack);
         return InteractionResultHolder.success(stack);
     }
 
-    /** Apuntar a un bloque hace lo mismo que apuntar al aire. */
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         Player player = ctx.getPlayer();
         if (player == null) return InteractionResult.PASS;
-        if (ctx.getLevel() instanceof ServerLevel serverLevel) {
-            trigger(serverLevel, player, ctx.getItemInHand());
+        if (!(ctx.getLevel() instanceof ServerLevel level)) return InteractionResult.sidedSuccess(true);
+
+        ItemStack stack = ctx.getItemInHand();
+        BlockPos pos = ctx.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+
+        // Shift en una luz: agregarla o sacarla
+        if (player.isShiftKeyDown() && isControllable(state)) {
+            Set<BlockPos> lights = getLights(stack);
+            boolean added = lights.add(pos.immutable());
+            if (!added) lights.remove(pos.immutable());
+            setLights(stack, lights);
+
+            player.displayClientMessage(Component.translatable(added
+                    ? "item.nightlights.control.linked"
+                    : "item.nightlights.control.unlinked", lights.size()), true);
+            level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
+                    0.5F, added ? 1.8F : 1.0F);
+            burst(level, pos, added ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.SMOKE, 10);
+            return InteractionResult.SUCCESS;
         }
+
+        // Click normal apuntando a un bloque: igual que al aire
+        trigger(level, player, stack);
         return InteractionResult.SUCCESS;
     }
 
     private static void trigger(ServerLevel level, Player player, ItemStack stack) {
+        Set<BlockPos> lights = getLights(stack);
+        if (lights.isEmpty()) {
+            player.displayClientMessage(Component.translatable("item.nightlights.control.nothing_linked")
+                    .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+
         boolean turnOn = !wasLastOn(stack);
-        int changed = toggleLinkedLights(level, player, turnOn);
+        int changed = 0;
+        List<BlockPos> gone = new ArrayList<>();
+
+        for (BlockPos pos : lights) {
+            if (!level.isLoaded(pos)) continue; // fuera de chunks cargados, se deja para despues
+            BlockState state = level.getBlockState(pos);
+            if (!isControllable(state)) {
+                gone.add(pos); // ya no hay una luz ahi
+                continue;
+            }
+            ((ToggleableBlock) state.getBlock()).toggleState(level, pos, state, turnOn);
+            changed++;
+        }
+
+        // Limpia las que dejaron de existir
+        if (!gone.isEmpty()) {
+            lights.removeAll(gone);
+            setLights(stack, lights);
+        }
 
         if (changed == 0) {
-            player.displayClientMessage(Component.translatable("item.nightlights.control.nothing_linked")
+            player.displayClientMessage(Component.translatable("item.nightlights.control.none_loaded")
                     .withStyle(ChatFormatting.RED), true);
             return;
         }
@@ -79,38 +148,63 @@ public class Control extends Item {
                 SoundSource.PLAYERS, 0.4F, turnOn ? 0.7F : 0.5F);
     }
 
-    /**
-     * Acciona las luces conectadas a algun switch de los chunks cargados.
-     *
-     * Recorre los block entities de cada chunk, que es un mapa ya armado, en
-     * vez de barrer bloques. Una luz conectada a dos switches se acciona una
-     * sola vez.
-     */
-    private static int toggleLinkedLights(ServerLevel level, Player player, boolean activate) {
-        BlockPos center = player.blockPosition();
-        int[] changed = {0};
+    /** Las velas se prenden a mano, no responden a controles. */
+    private static boolean isControllable(BlockState state) {
+        return state.getBlock() instanceof ToggleableBlock
+                && !(state.getBlock() instanceof AbstractCandleLight);
+    }
 
-        SwitchNetwork.forEachLinkedLight(level, center, SwitchNetwork.defaultChunkRadius(level), pos -> {
-            if (!level.isLoaded(pos)) return;
-            BlockState state = level.getBlockState(pos);
-            if (state.getBlock() instanceof ToggleableBlock toggleable) {
-                toggleable.toggleState(level, pos, state, activate);
-                changed[0]++;
+    // ── Feedback visual ───────────────────────────────────────────────────────
+
+    /** Con el control en la mano y agachado, marca sus luces cada segundo. */
+    @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+        if (!selected || !(level instanceof ServerLevel serverLevel)) return;
+        if (!(entity instanceof Player player) || !player.isShiftKeyDown()) return;
+        if (serverLevel.getGameTime() % 20 != 0) return;
+
+        for (BlockPos pos : getLights(stack)) {
+            if (serverLevel.isLoaded(pos)) {
+                burst(serverLevel, pos, ParticleTypes.END_ROD, 4);
             }
-        });
+        }
+    }
 
-        return changed[0];
+    private static void burst(ServerLevel level, BlockPos pos, SimpleParticleType type, int count) {
+        level.sendParticles(type,
+                pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5,
+                count, 0.25, 0.25, 0.25, 0.0);
     }
 
     // ── Tooltip ───────────────────────────────────────────────────────────────
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        int count = getLights(stack).size();
+        lines.add(Component.translatable("item.nightlights.control.tip.count", count)
+                .withStyle(count > 0 ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
         lines.add(Component.translatable("item.nightlights.control.tip.use").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.nightlights.control.tip.linked_only").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable("item.nightlights.control.tip.link").withStyle(ChatFormatting.GRAY));
+        if (count > 0) {
+            lines.add(Component.translatable("item.nightlights.control.tip.clear").withStyle(ChatFormatting.DARK_GRAY));
+        }
     }
 
     // ── Estado guardado en el item ────────────────────────────────────────────
+
+    public static Set<BlockPos> getLights(ItemStack stack) {
+        CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+        Set<BlockPos> lights = new LinkedHashSet<>();
+        for (long packed : tag.getLongArray(KEY_LIGHTS)) {
+            lights.add(BlockPos.of(packed));
+        }
+        return lights;
+    }
+
+    private static void setLights(ItemStack stack, Set<BlockPos> lights) {
+        long[] packed = lights.stream().mapToLong(BlockPos::asLong).toArray();
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> tag.putLongArray(KEY_LIGHTS, packed));
+    }
 
     private static boolean wasLastOn(ItemStack stack) {
         return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(KEY_LAST_ON);
