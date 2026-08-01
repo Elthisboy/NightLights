@@ -42,6 +42,35 @@ public final class SwitchNetwork {
     }
 
     /**
+     * Igual pero sirve tambien del lado del cliente, para lo que se dibuja al
+     * apuntar un bloque. Usa hasChunk asi que nunca fuerza a cargar uno.
+     */
+    public static void forEachSwitchNearby(net.minecraft.world.level.Level level, BlockPos center, int chunkRadius,
+                                           BiConsumer<BlockPos, WallSwitchBlockEntity> action) {
+        ChunkPos origin = new ChunkPos(center);
+        for (int cx = origin.x - chunkRadius; cx <= origin.x + chunkRadius; cx++) {
+            for (int cz = origin.z - chunkRadius; cz <= origin.z + chunkRadius; cz++) {
+                if (!level.hasChunk(cx, cz)) continue;
+                LevelChunk chunk = level.getChunk(cx, cz);
+                for (var entry : java.util.List.copyOf(chunk.getBlockEntities().entrySet())) {
+                    if (entry.getValue() instanceof WallSwitchBlockEntity be) {
+                        action.accept(entry.getKey(), be);
+                    }
+                }
+            }
+        }
+    }
+
+    /** Cuantos switches cercanos tienen cableada esa luz. */
+    public static int wiredToCount(net.minecraft.world.level.Level level, BlockPos light) {
+        int[] count = {0};
+        forEachSwitchNearby(level, light, 4, (pos, be) -> {
+            if (be.isLinked(light)) count[0]++;
+        });
+        return count[0];
+    }
+
+    /**
      * Que luces ya tiene cableadas algun switch, y en que canales estan esos
      * switches.
      *

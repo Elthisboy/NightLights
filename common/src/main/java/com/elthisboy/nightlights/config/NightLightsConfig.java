@@ -69,6 +69,14 @@ public final class NightLightsConfig {
     /** Avisar por chat al entrar a un mundo si LambDynamicLights fue detectado. */
     public boolean showJoinMessage = false;
 
+    /**
+     * Mostrar un recuadro con el estado del bloque al apuntarlo.
+     *
+     * Se apaga solo si el jugador tiene Jade o The One Probe, que ya muestran
+     * lo mismo por su cuenta.
+     */
+    public boolean showBlockInfo = true;
+
     // ── Carga ─────────────────────────────────────────────────────────────────
 
     public static NightLightsConfig get() {

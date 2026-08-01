@@ -1,5 +1,7 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.client.BlockInfoOverlay;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import com.elthisboy.nightlights.client.WallSwitchScreen;
 import com.elthisboy.nightlights.network.ClientHooks;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -37,6 +39,12 @@ public class NightLightsClient implements ClientModInitializer {
         ClientHooks.openWallSwitchScreen = pos ->
                 Minecraft.getInstance().setScreen(new WallSwitchScreen(pos));
         ClientHooks.sendToServer = ClientPlayNetworking::send;
+
+        // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
+        BlockInfoOverlay.suppressed =
+                FabricLoader.getInstance().isModLoaded("jade")
+                        || FabricLoader.getInstance().isModLoaded("theoneprobe");
+        HudRenderCallback.EVENT.register((gfx, tickDelta) -> BlockInfoOverlay.render(gfx));
 
         hasDynamicLights = FabricLoader.getInstance().isModLoaded("lambdynlights");
 

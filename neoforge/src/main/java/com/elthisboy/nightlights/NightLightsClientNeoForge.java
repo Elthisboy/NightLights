@@ -2,6 +2,7 @@ package com.elthisboy.nightlights;
 
 import com.elthisboy.nightlights.blocks.ModBlock;
 import com.elthisboy.nightlights.blocks.custom.LightSource;
+import com.elthisboy.nightlights.client.BlockInfoOverlay;
 import com.elthisboy.nightlights.client.WallSwitchScreen;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.network.ClientHooks;
@@ -47,6 +48,10 @@ public class NightLightsClientNeoForge {
                 Minecraft.getInstance().setScreen(new WallSwitchScreen(pos));
         ClientHooks.sendToServer = payload -> PacketDistributor.sendToServer(payload);
 
+        // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
+        BlockInfoOverlay.suppressed =
+                ModList.get().isLoaded("jade") || ModList.get().isLoaded("theoneprobe");
+
         hasDynamicLights = ModList.get().isLoaded("lambdynlights");
         if (hasDynamicLights) {
             NightLights.LOGGER.info("[NightLights] LambDynamicLights detected - using dynamic lighting for lantern.");
@@ -62,6 +67,12 @@ public class NightLightsClientNeoForge {
         lastLightPos   = null;
         lastLightLevel = 0;
         initialized    = false;
+    }
+
+    /** Dibuja el recuadro de informacion sobre el HUD. */
+    @SubscribeEvent
+    public static void onRenderGui(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) {
+        BlockInfoOverlay.render(event.getGuiGraphics());
     }
 
     @SubscribeEvent

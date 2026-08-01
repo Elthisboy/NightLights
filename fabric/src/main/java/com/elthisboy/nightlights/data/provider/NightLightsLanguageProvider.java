@@ -51,6 +51,17 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.nightlights.control.tip.link",       "Sneak-click a light to add or remove it");
         translationBuilder.add("item.nightlights.control.tip.clear",      "Sneak-click the air to empty it");
 
+        // Lo que se muestra al apuntar un bloque
+        translationBuilder.add("info.nightlights.on",          "On");
+        translationBuilder.add("info.nightlights.off",         "Off");
+        translationBuilder.add("info.nightlights.circuit",     "Circuit %s");
+        translationBuilder.add("info.nightlights.no_circuit",  "No circuit");
+        translationBuilder.add("info.nightlights.wired_count", "%s wired lights");
+        translationBuilder.add("info.nightlights.wired_to",    "Wired to %s switch(es)");
+        translationBuilder.add("info.nightlights.range",       "Range %s blocks");
+        translationBuilder.add("info.nightlights.brightness",  "Brightness %s of %s");
+        translationBuilder.add("info.nightlights.hand_lit",    "Lit by hand");
+
         // Logros
         advancement(translationBuilder, "root",
                 "Night Lights", "Get your hands on a light that isn't a torch");
