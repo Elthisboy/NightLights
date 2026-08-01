@@ -1,5 +1,7 @@
 package com.elthisboy.nightlights.init;
 
+import com.elthisboy.nightlights.items.Lore;
+import com.elthisboy.nightlights.items.LoreBlockItem;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.blocks.custom.*;
@@ -20,38 +22,47 @@ public class BlockInit {
 
     static {
         for (LightCatalog light : LightCatalog.values()) {
-            Block registered = registerWithItem(light.id(), light.create());
-            light.bind(() -> registered);
+            Block block = register(light.id(), light.create());
+            ItemInit.register(light.id(), new LoreBlockItem(block, new Item.Properties(), light.lore()));
+            light.bind(() -> block);
         }
     }
 
     // ── Bloques con logica propia ─────────────────────────────────────────────
 
-    public static final Block WALL_SWITCH = registerWithItem("wall_switch",
-            new WallSwitch(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()));
+    public static final Block WALL_SWITCH = registerWithLore("wall_switch",
+            new WallSwitch(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
+            Lore.of("switch_toggle", "switch_menu", "switch_link"));
 
-    public static final Block MODERN_LIGHT_10 = registerWithItem("modern_light_10",
-            new ModernLight10(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()));
+    public static final Block MODERN_LIGHT_10 = registerWithLore("modern_light_10",
+            new ModernLight10(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
+            Lore.electricLight(15));
 
-    public static final Block WOODEN_LAMP_GREEN = registerWithItem("wooden_lamp_green",
-            new WoodenLamp(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()));
+    public static final Block WOODEN_LAMP_GREEN = registerWithLore("wooden_lamp_green",
+            new WoodenLamp(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
+            Lore.of("toggle"));
 
-    public static final Block WOODEN_LAMP_RED = registerWithItem("wooden_lamp_red",
-            new WoodenLamp(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()));
+    public static final Block WOODEN_LAMP_RED = registerWithLore("wooden_lamp_red",
+            new WoodenLamp(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
+            Lore.of("toggle"));
 
-    public static final Block WOODEN_LAMP_BLUE = registerWithItem("wooden_lamp_blue",
-            new WoodenLamp(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()));
+    public static final Block WOODEN_LAMP_BLUE = registerWithLore("wooden_lamp_blue",
+            new WoodenLamp(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
+            Lore.of("toggle"));
 
-    public static final Block DIMMABLE_LIGHT = registerWithItem("dimmable_light",
-            new DimmableLight(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()));
+    public static final Block DIMMABLE_LIGHT = registerWithLore("dimmable_light",
+            new DimmableLight(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
+            Lore.of("dimmable_cycle", "dimmable_off"));
 
     /** randomTicks activo: la deteccion de mobs corre en randomTick. */
-    public static final Block EMERGENCY_LIGHT = registerWithItem("emergency_light",
-            new EmergencyLight(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion().randomTicks()));
+    public static final Block EMERGENCY_LIGHT = registerWithLore("emergency_light",
+            new EmergencyLight(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion().randomTicks()),
+            Lore.of("emergency_auto", "emergency_mode"));
 
     /** Sin randomTicks: el sensor se reprograma solo con scheduleTick cada 40 ticks. */
-    public static final Block LIGHT_SENSOR = registerWithItem("light_sensor",
-            new LightSensor(BlockBehaviour.Properties.of().strength(0.5F).noOcclusion()));
+    public static final Block LIGHT_SENSOR = registerWithLore("light_sensor",
+            new LightSensor(BlockBehaviour.Properties.of().strength(0.5F).noOcclusion()),
+            Lore.of("sensor_auto", "sensor_mode"));
 
     /** Bloque de luz invisible del Portable Lantern. Sin item: nunca va al inventario. */
     public static final Block LIGHT_SOURCE = register("light_source",
@@ -84,6 +95,13 @@ public class BlockInit {
 
     public static <T extends Block> T registerWithItem(String name, T block) {
         return registerWithItem(name, block, new Item.Properties());
+    }
+
+    /** Registra el bloque con un item que muestra las lineas de descripcion dadas. */
+    public static <T extends Block> T registerWithLore(String name, T block, java.util.List<net.minecraft.network.chat.Component> lore) {
+        T registered = register(name, block);
+        ItemInit.register(name, new LoreBlockItem(registered, new Item.Properties(), lore));
+        return registered;
     }
 
     public static void load() {}

@@ -45,6 +45,23 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.nightlights.control.tip.link",      "Right-click a switch, then lights, to link them");
         translationBuilder.add("item.nightlights.control.tip.selected",  "Selected switch: %s, %s, %s");
 
+        // Lineas de descripcion de los items
+        translationBuilder.add("lore.nightlights.light_level",     "Light level %s");
+        translationBuilder.add("lore.nightlights.toggle",          "Right-click to turn on or off");
+        translationBuilder.add("lore.nightlights.switchable",      "Controlled by wall switches");
+        translationBuilder.add("lore.nightlights.channel",         "Sneak-click to change its channel");
+        translationBuilder.add("lore.nightlights.candle_light",    "Light it with flint and steel");
+        translationBuilder.add("lore.nightlights.candle_ignores",  "Switches don't affect it");
+        translationBuilder.add("lore.nightlights.switch_toggle",   "Right-click to toggle its lights");
+        translationBuilder.add("lore.nightlights.switch_menu",     "Sneak-click to open its settings");
+        translationBuilder.add("lore.nightlights.switch_link",     "Link lights to it with the Control");
+        translationBuilder.add("lore.nightlights.dimmable_cycle",  "Right-click to step through 4 brightness levels");
+        translationBuilder.add("lore.nightlights.dimmable_off",    "Sneak-click to turn it off");
+        translationBuilder.add("lore.nightlights.emergency_auto",  "Turns itself on when hostile mobs come near");
+        translationBuilder.add("lore.nightlights.emergency_mode",  "Sneak-click to switch to manual");
+        translationBuilder.add("lore.nightlights.sensor_auto",     "Turns nearby lights on by itself");
+        translationBuilder.add("lore.nightlights.sensor_mode",     "Sneak-click to switch between night and darkness");
+
         // Wall switch: modos de redstone
         translationBuilder.add("gui.nightlights.wall_switch.redstone.follow", "Follow signal");
         translationBuilder.add("gui.nightlights.wall_switch.redstone.invert", "Invert signal");

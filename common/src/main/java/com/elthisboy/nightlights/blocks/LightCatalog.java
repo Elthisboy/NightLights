@@ -117,7 +117,15 @@ public enum LightCatalog {
 
     public String id()        { return id; }
     public Family family()    { return family; }
+    public int lightLevel()   { return lightLevel; }
     public boolean isCandle() { return flames != null; }
+
+    /** Lineas de descripcion del item, segun sea luz electrica o de fuego. */
+    public java.util.List<net.minecraft.network.chat.Component> lore() {
+        return isCandle()
+                ? com.elthisboy.nightlights.items.Lore.candleLight(lightLevel)
+                : com.elthisboy.nightlights.items.Lore.electricLight(lightLevel);
+    }
 
     /** Como se arma el blockstate. Ver {@link ModelStyle}. */
     public ModelStyle modelStyle() {
