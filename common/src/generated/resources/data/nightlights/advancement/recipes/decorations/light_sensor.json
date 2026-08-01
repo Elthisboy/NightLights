@@ -11,11 +11,11 @@
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_redstone": {
+    "has_dusts_redstone": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:redstone"
+            "items": "#c:dusts/redstone"
           }
         ]
       },
@@ -32,7 +32,7 @@
     [
       "has_the_recipe",
       "has_daylight_detector",
-      "has_redstone"
+      "has_dusts_redstone"
     ]
   ],
   "rewards": {

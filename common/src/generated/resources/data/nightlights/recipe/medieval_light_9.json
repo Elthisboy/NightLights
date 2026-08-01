@@ -6,10 +6,10 @@
       "item": "minecraft:candle"
     },
     "G": {
-      "item": "minecraft:iron_ingot"
+      "tag": "c:ingots/iron"
     },
     "N": {
-      "item": "minecraft:iron_nugget"
+      "tag": "c:nuggets/iron"
     }
   },
   "pattern": [

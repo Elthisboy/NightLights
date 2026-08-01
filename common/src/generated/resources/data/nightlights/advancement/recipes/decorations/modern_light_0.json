@@ -1,21 +1,21 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_glowstone_dust": {
+    "has_dusts_glowstone": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:glowstone_dust"
+            "items": "#c:dusts/glowstone"
           }
         ]
       },
       "trigger": "minecraft:inventory_changed"
     },
-    "has_quartz": {
+    "has_gems_quartz": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:quartz"
+            "items": "#c:gems/quartz"
           }
         ]
       },
@@ -31,8 +31,8 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_quartz",
-      "has_glowstone_dust"
+      "has_gems_quartz",
+      "has_dusts_glowstone"
     ]
   ],
   "rewards": {

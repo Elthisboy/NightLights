@@ -6,7 +6,7 @@
       "item": "nightlights:modern_light_5"
     },
     "Q": {
-      "item": "minecraft:black_dye"
+      "tag": "c:dyes/black"
     }
   },
   "pattern": [

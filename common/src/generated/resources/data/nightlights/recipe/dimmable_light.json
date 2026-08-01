@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "G": {
-      "item": "minecraft:glowstone_dust"
+      "tag": "c:dusts/glowstone"
     },
     "Q": {
-      "item": "minecraft:quartz_block"
+      "tag": "c:storage_blocks/quartz"
     },
     "R": {
-      "item": "minecraft:redstone"
+      "tag": "c:dusts/redstone"
     }
   },
   "pattern": [

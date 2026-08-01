@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_quartz": {
+    "has_gems_quartz": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:quartz"
+            "items": "#c:gems/quartz"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_quartz"
+      "has_gems_quartz"
     ]
   ],
   "rewards": {

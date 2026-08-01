@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights.data.provider;
 
 import com.elthisboy.nightlights.NightLights;
+import com.elthisboy.nightlights.data.CommonTags;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
@@ -23,26 +24,36 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
         super(output, registriesFuture);
     }
 
+    /**
+     * Nombre del criterio que desbloquea la receta, a partir del tag.
+     *
+     * El equivalente de {@code getHasName} pero para tags: "c:ingots/iron"
+     * termina siendo "has_ingots_iron".
+     */
+    private static String hasTag(net.minecraft.tags.TagKey<net.minecraft.world.item.Item> tag) {
+        return "has_" + tag.location().getPath().replace('/', '_');
+    }
+
     @Override
     public void buildRecipes(RecipeOutput recipeExporter) {
         //MODERN_LIGHT_0
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_0.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('Q', Items.QUARTZ)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
                 .pattern(" G ")
                 .pattern("QQQ")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
-                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), has(CommonTags.GLOWSTONE_DUSTS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_0_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_0_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_0.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(Items.BLACK_DYE), has(Items.BLACK_DYE))
+                .unlockedBy(hasTag(CommonTags.BLACK_DYES), has(CommonTags.BLACK_DYES))
                 .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_0.block()), has(LightCatalog.MODERN_LIGHT_0.block()))
                 .save(recipeExporter);
 
@@ -56,27 +67,27 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
         //MODERN_LIGHT_1_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_1_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_1.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
-                .unlockedBy(getHasName(Items.BLACK_DYE), has(Items.BLACK_DYE))
+                .unlockedBy(hasTag(CommonTags.BLACK_DYES), has(CommonTags.BLACK_DYES))
                 .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_1.block()), has(LightCatalog.MODERN_LIGHT_1.block()))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_2
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_2.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('Q', Items.QUARTZ)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
                 .pattern("GGG")
                 .pattern("QQQ")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_2_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_2_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_2.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
@@ -85,18 +96,18 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
         //MODERN_LIGHT_3
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_3.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('Q', Items.QUARTZ)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
                 .pattern("QG")
                 .pattern("QG")
                 .pattern("QG")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_3_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_3_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_3.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
@@ -105,17 +116,17 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
         //MODERN_LIGHT_4
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_4.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('Q', Items.QUARTZ)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
                 .pattern("QGG")
                 .pattern("QGG")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_4_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_4_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_4.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
@@ -124,18 +135,18 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
         //MODERN_LIGHT_5
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_5.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('Q', Items.QUARTZ)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
                 .pattern("GGG")
                 .pattern("GGG")
                 .pattern("QQQ")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_5_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_5_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_5.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
@@ -144,18 +155,18 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
         //MODERN_LIGHT_6
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_6.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('Q', Items.QUARTZ)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
                 .pattern(" G ")
                 .pattern(" G ")
                 .pattern("QQQ")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_6_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_6_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_6.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
@@ -164,26 +175,26 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
         //MODERN_LIGHT_7
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_7.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
                 .pattern("GG")
                 .pattern("GG")
                 .pattern("GG")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_8
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_8.block(), 2)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('Q', Items.QUARTZ)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
                 .pattern("GG")
                 .pattern("QQ")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_8_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_8_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_8.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
@@ -195,13 +206,13 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .define('G', LightCatalog.MODERN_LIGHT_8.block())
                 .pattern("GG")
                 .pattern("GG")
-                .unlockedBy(getHasName(Items.QUARTZ), has(Items.QUARTZ))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_GEMS), has(CommonTags.QUARTZ_GEMS))
                 .save(recipeExporter);
 
         //MODERN_LIGHT_9_DARK
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_9_DARK.block())
                 .define('G', LightCatalog.MODERN_LIGHT_9.block())
-                .define('Q', Items.BLACK_DYE)
+                .define('Q', CommonTags.BLACK_DYES)
                 .pattern(" Q ")
                 .pattern("QGQ")
                 .pattern(" Q ")
@@ -210,57 +221,57 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
         //MODERN_LIGHT_10
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_10, 2)
-                .define('G', Items.GLOWSTONE_DUST)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
                 .pattern("G  ")
                 .pattern(" G ")
                 .pattern("  G")
-                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), has(CommonTags.GLOWSTONE_DUSTS))
                 .save(recipeExporter);
 
         //WOODEN_LAMP_RED
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_RED)
                 .define('P', ItemTags.PLANKS)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('R', Items.RED_DYE)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('R', CommonTags.RED_DYES)
                 .pattern("RPR")
                 .pattern("PG ")
                 .pattern("PPP")
-                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), has(CommonTags.GLOWSTONE_DUSTS))
                 .save(recipeExporter);
 
         //WOODEN_LAMP_GREEN
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_GREEN)
                 .define('P', ItemTags.PLANKS)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('R', Items.GREEN_DYE)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('R', CommonTags.GREEN_DYES)
                 .pattern("RPR")
                 .pattern("PG ")
                 .pattern("PPP")
-                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), has(CommonTags.GLOWSTONE_DUSTS))
                 .save(recipeExporter);
 
         //WOODEN_LAMP_BLUE
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.WOODEN_LAMP_BLUE)
                 .define('P', ItemTags.PLANKS)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('R', Items.BLUE_DYE)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('R', CommonTags.BLUE_DYES)
                 .pattern("RPR")
                 .pattern("PG ")
                 .pattern("PPP")
-                .unlockedBy(getHasName(Items.GLOWSTONE_DUST), has(Items.GLOWSTONE_DUST))
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), has(CommonTags.GLOWSTONE_DUSTS))
                 .save(recipeExporter);
 
         //CONTROL
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ItemInit.CONTROL)
                 .define('L', Items.LEVER)
                 .define('S', Items.STONE)
-                .define('R', Blocks.REDSTONE_BLOCK)
+                .define('R', CommonTags.REDSTONE_BLOCKS)
                 .pattern(" SL")
                 .pattern("SRS")
                 .pattern("SSS")
                 .unlockedBy(getHasName(Items.LEVER), has(Items.LEVER))
                 .unlockedBy(getHasName(Items.STONE), has(Items.STONE))
-                .unlockedBy(getHasName(Blocks.REDSTONE_BLOCK), has(Blocks.REDSTONE_BLOCK))
+                .unlockedBy(hasTag(CommonTags.REDSTONE_BLOCKS), has(CommonTags.REDSTONE_BLOCKS))
                 .save(recipeExporter);
 
         // Copiar un control a otro. Es una receta especial: la logica esta en
@@ -270,48 +281,48 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
 
         //CABLE  (uno solo: guarda a que switch esta conectando, asi que no apila)
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ItemInit.CABLE)
-                .define('R', Items.REDSTONE)
-                .define('C', Items.COPPER_INGOT)
+                .define('R', CommonTags.REDSTONE_DUSTS)
+                .define('C', CommonTags.COPPER_INGOTS)
                 .pattern("RCR")
-                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
-                .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                .unlockedBy(hasTag(CommonTags.REDSTONE_DUSTS), has(CommonTags.REDSTONE_DUSTS))
+                .unlockedBy(hasTag(CommonTags.COPPER_INGOTS), has(CommonTags.COPPER_INGOTS))
                 .save(recipeExporter);
 
         //WALL_SWITCH
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BlockInit.WALL_SWITCH)
                 .define('L', Items.LEVER)
-                .define('Q', Items.QUARTZ)
-                .define('R', Items.REDSTONE)
+                .define('Q', CommonTags.QUARTZ_GEMS)
+                .define('R', CommonTags.REDSTONE_DUSTS)
                 .pattern(" R ")
                 .pattern(" L ")
                 .pattern("QQQ")
                 .unlockedBy(getHasName(Items.LEVER), has(Items.LEVER))
                 .unlockedBy(getHasName(Items.STONE), has(Items.STONE))
-                .unlockedBy(getHasName(Blocks.REDSTONE_BLOCK), has(Blocks.REDSTONE_BLOCK))
+                .unlockedBy(hasTag(CommonTags.REDSTONE_BLOCKS), has(CommonTags.REDSTONE_BLOCKS))
                 .save(recipeExporter);
 
         //medieval_1
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_1.block())
-                .define('I', Items.IRON_INGOT)
+                .define('I', CommonTags.IRON_INGOTS)
                 .define('T', Items.TORCH)
-                .define('N', Items.IRON_NUGGET)
+                .define('N', CommonTags.IRON_NUGGETS)
                 .pattern(" N ")
                 .pattern("ITI")
                 .pattern(" I ")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
                 .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
-                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(hasTag(CommonTags.IRON_NUGGETS), has(CommonTags.IRON_NUGGETS))
                 .save(recipeExporter);
 
         //medieval_2
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_2.block())
-                .define('I', Items.IRON_INGOT)
+                .define('I', CommonTags.IRON_INGOTS)
                 .define('T', Items.TORCH)
                 .define('P', ItemTags.PLANKS)
                 .pattern("PPP")
                 .pattern("ITI")
                 .pattern("PPP")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
                 .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
                 .save(recipeExporter);
 
@@ -322,7 +333,7 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .pattern("PPP")
                 .pattern("PTP")
                 .pattern("PPP")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
                 .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
                 .save(recipeExporter);
 
@@ -334,143 +345,143 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .pattern("W")
                 .pattern("T")
                 .pattern("P")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
                 .unlockedBy(getHasName(Items.TORCH), has(Items.TORCH))
                 .save(recipeExporter);
 
         //medieval_5
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_5.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.GOLD_NUGGET)
-                .define('G', Items.GOLD_INGOT)
+                .define('N', CommonTags.GOLD_NUGGETS)
+                .define('G', CommonTags.GOLD_INGOTS)
                 .pattern("CGC")
                 .pattern("NGN")
-                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
-                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(hasTag(CommonTags.GOLD_INGOTS), has(CommonTags.GOLD_INGOTS))
+                .unlockedBy(hasTag(CommonTags.GOLD_NUGGETS), has(CommonTags.GOLD_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         //medieval_6
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_6.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.IRON_NUGGET)
-                .define('G', Items.IRON_INGOT)
+                .define('N', CommonTags.IRON_NUGGETS)
+                .define('G', CommonTags.IRON_INGOTS)
                 .pattern("CGC")
                 .pattern("NGN")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
+                .unlockedBy(hasTag(CommonTags.IRON_NUGGETS), has(CommonTags.IRON_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         //medieval_7
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_7.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.GOLD_NUGGET)
-                .define('G', Items.GOLD_INGOT)
+                .define('N', CommonTags.GOLD_NUGGETS)
+                .define('G', CommonTags.GOLD_INGOTS)
                 .pattern("NC")
                 .pattern(" G")
-                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
-                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(hasTag(CommonTags.GOLD_INGOTS), has(CommonTags.GOLD_INGOTS))
+                .unlockedBy(hasTag(CommonTags.GOLD_NUGGETS), has(CommonTags.GOLD_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         //medieval_8
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_8.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.IRON_NUGGET)
-                .define('G', Items.IRON_INGOT)
+                .define('N', CommonTags.IRON_NUGGETS)
+                .define('G', CommonTags.IRON_INGOTS)
                 .pattern("NC")
                 .pattern(" G")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
+                .unlockedBy(hasTag(CommonTags.IRON_NUGGETS), has(CommonTags.IRON_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         //medieval_9
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_9.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.IRON_NUGGET)
-                .define('G', Items.IRON_INGOT)
+                .define('N', CommonTags.IRON_NUGGETS)
+                .define('G', CommonTags.IRON_INGOTS)
                 .pattern("CGC")
                 .pattern("NCN")
                 .pattern("NGN")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
+                .unlockedBy(hasTag(CommonTags.IRON_NUGGETS), has(CommonTags.IRON_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         //medieval_10
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_10.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.GOLD_NUGGET)
-                .define('G', Items.GOLD_INGOT)
+                .define('N', CommonTags.GOLD_NUGGETS)
+                .define('G', CommonTags.GOLD_INGOTS)
                 .pattern("CGC")
                 .pattern("NCN")
                 .pattern("NGN")
-                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
-                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(hasTag(CommonTags.GOLD_INGOTS), has(CommonTags.GOLD_INGOTS))
+                .unlockedBy(hasTag(CommonTags.GOLD_NUGGETS), has(CommonTags.GOLD_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         //medieval_11
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_11.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.GOLD_NUGGET)
-                .define('G', Items.GOLD_INGOT)
+                .define('N', CommonTags.GOLD_NUGGETS)
+                .define('G', CommonTags.GOLD_INGOTS)
                 .pattern("CN ")
                 .pattern("GCC")
                 .pattern("GGN")
-                .unlockedBy(getHasName(Items.GOLD_INGOT), has(Items.GOLD_INGOT))
-                .unlockedBy(getHasName(Items.GOLD_NUGGET), has(Items.GOLD_NUGGET))
+                .unlockedBy(hasTag(CommonTags.GOLD_INGOTS), has(CommonTags.GOLD_INGOTS))
+                .unlockedBy(hasTag(CommonTags.GOLD_NUGGETS), has(CommonTags.GOLD_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         //medieval_12
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_12.block())
                 .define('C', Items.CANDLE)
-                .define('N', Items.IRON_NUGGET)
-                .define('G', Items.IRON_INGOT)
+                .define('N', CommonTags.IRON_NUGGETS)
+                .define('G', CommonTags.IRON_INGOTS)
                 .pattern("CN ")
                 .pattern("GCC")
                 .pattern("GGN")
-                .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
-                .unlockedBy(getHasName(Items.IRON_NUGGET), has(Items.IRON_NUGGET))
+                .unlockedBy(hasTag(CommonTags.IRON_INGOTS), has(CommonTags.IRON_INGOTS))
+                .unlockedBy(hasTag(CommonTags.IRON_NUGGETS), has(CommonTags.IRON_NUGGETS))
                 .unlockedBy(getHasName(Items.CANDLE), has(Items.CANDLE))
                 .save(recipeExporter);
 
         // DIMMABLE LIGHT
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.DIMMABLE_LIGHT, 2)
-                .define('Q', Items.QUARTZ_BLOCK)
-                .define('G', Items.GLOWSTONE_DUST)
-                .define('R', Items.REDSTONE)
+                .define('Q', CommonTags.QUARTZ_BLOCKS)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('R', CommonTags.REDSTONE_DUSTS)
                 .pattern("QQQ")
                 .pattern("GRG")
-                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
-                .unlockedBy(getHasName(Items.QUARTZ_BLOCK), has(Items.QUARTZ_BLOCK))
+                .unlockedBy(hasTag(CommonTags.REDSTONE_DUSTS), has(CommonTags.REDSTONE_DUSTS))
+                .unlockedBy(hasTag(CommonTags.QUARTZ_BLOCKS), has(CommonTags.QUARTZ_BLOCKS))
                 .save(recipeExporter);
 
         // EMERGENCY LIGHT
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.EMERGENCY_LIGHT)
-                .define('I', Items.IRON_INGOT)
+                .define('I', CommonTags.IRON_INGOTS)
                 .define('G', Items.GLOWSTONE)
-                .define('R', Items.REDSTONE)
+                .define('R', CommonTags.REDSTONE_DUSTS)
                 .define('D', Blocks.DAYLIGHT_DETECTOR)
                 .pattern("IRI")
                 .pattern("IGI")
                 .pattern("IDI")
                 .unlockedBy(getHasName(Items.GLOWSTONE), has(Items.GLOWSTONE))
-                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                .unlockedBy(hasTag(CommonTags.REDSTONE_DUSTS), has(CommonTags.REDSTONE_DUSTS))
                 .save(recipeExporter);
 
         // LIGHT_SENSOR — crafted with daylight sensor + quartz + redstone
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.LIGHT_SENSOR)
                 .define('D', Blocks.DAYLIGHT_DETECTOR)
-                .define('Q', Items.QUARTZ)
-                .define('R', Items.REDSTONE)
+                .define('Q', CommonTags.QUARTZ_GEMS)
+                .define('R', CommonTags.REDSTONE_DUSTS)
                 .pattern("QQQ")
                 .pattern("RDR")
                 .unlockedBy(getHasName(Blocks.DAYLIGHT_DETECTOR), has(Blocks.DAYLIGHT_DETECTOR))
-                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                .unlockedBy(hasTag(CommonTags.REDSTONE_DUSTS), has(CommonTags.REDSTONE_DUSTS))
                 .save(recipeExporter);
     }
 }
