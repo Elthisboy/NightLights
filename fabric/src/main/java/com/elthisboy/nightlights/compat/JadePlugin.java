@@ -16,8 +16,13 @@ import snownee.jade.api.config.IPluginConfig;
 /**
  * Le pasa a Jade las mismas lineas que muestra el recuadro propio del mod.
  *
- * Solo se carga si Jade esta instalado: Jade busca esta anotacion, y si no
- * esta el mod nadie mira esta clase.
+ * En Fabric, Jade encuentra esta clase por el entrypoint "jade" del
+ * fabric.mod.json; la anotacion es la que usa el lado de NeoForge. Sin el
+ * entrypoint la clase queda escrita y nadie la llama, que es justo lo que
+ * pasaba antes.
+ *
+ * Solo se carga si Jade esta instalado: si no esta, nadie pide ese entrypoint
+ * y estas clases nunca se tocan.
  */
 @WailaPlugin
 public class JadePlugin implements IWailaPlugin {
