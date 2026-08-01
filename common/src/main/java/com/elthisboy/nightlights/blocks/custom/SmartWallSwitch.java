@@ -31,9 +31,10 @@ public class SmartWallSwitch extends WallSwitch {
     /**
      * Nace celeste, no blanco.
      *
-     * Comparte modelo y textura con el Wall Switch comun, asi que sin color se
-     * verian iguales. Con el celeste de fabrica se distingue de un vistazo, y
-     * de ahi se puede teñir de cualquiera de los 16.
+     * Comparte modelo y textura con el Wall Switch comun a proposito: son el
+     * mismo aparato con mas electronica adentro, y el color es lo que los
+     * separa. Sin un color de fabrica se verian iguales, asi que arranca
+     * celeste y de ahi se tiñe de cualquiera de los 16.
      */
     public static final net.minecraft.world.item.DyeColor DEFAULT_COLOR =
             net.minecraft.world.item.DyeColor.LIGHT_BLUE;
