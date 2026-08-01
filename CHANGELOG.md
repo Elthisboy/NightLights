@@ -1,0 +1,90 @@
+# Changelog
+
+Todas las versiones para Minecraft 1.21.1, en Fabric y NeoForge.
+
+## 1.4.0
+
+### Luces de color
+
+Las luces Modern se tiñen con cualquiera de los **16 tintes de vanilla**. Se
+puede hacer de dos formas: click derecho sobre la luz ya colocada, o poniendo
+la luz y el tinte juntos en la mesa de trabajo, que sirve para pintar un lote
+entero sin ir colocando una por una.
+
+Se tiñe la carcasa, no el panel encendido, así el color se ve sin apagar el
+brillo. Los tubos de neón son la excepción y se tiñen enteros, porque son luz
+de punta a punta.
+
+El color viaja con el item: si rompés la luz y la volvés a poner, sigue del
+mismo color. Y no llena el menú creativo: sigue habiendo un solo item por luz.
+
+### Las luces encendidas brillan
+
+La parte encendida ahora se dibuja a brillo pleno. Antes una luz daba luz pero
+se dibujaba con la sombra del lugar donde estaba, así que de noche se veía
+gris; ahora se ve encendida.
+
+Las velas de cera no cambian: su luz siempre fue la llama.
+
+### Smart Wall Switch
+
+Un interruptor nuevo que hace todo lo que hace el común y suma dos cosas:
+
+- **Encendido en secuencia.** Sus luces se prenden de a una en vez de todas
+  juntas, con el retardo que le pongas. Con luces cableadas sigue el orden en
+  que las cableaste; sin cable, la onda sale desde el interruptor hacia afuera.
+- **Temporizador.** Se acciona solo al amanecer, mediodía, atardecer, noche o
+  medianoche. Se elige por separado a qué hora enciende y a qué hora apaga.
+
+Se craftea con un Wall Switch, un reloj arriba y redstone a los lados. También
+se tiñe, y ahí solo se pinta la placa.
+
+### Sonidos propios
+
+Las luces y los interruptores dejaron de usar el click de palanca de vanilla y
+tienen sonido propio, con subtítulos para quien juega con subtítulos activados.
+
+### Las luces ya no flotan
+
+Ahora piden una cara firme del lado donde se apoyan, igual que una antorcha de
+pared. Si después sacás ese bloque, la luz se cae y se dropea como item.
+
+Los neones quedan fuera: el tubo va de piso a techo y las tiras van al ras del
+borde, así que se sostienen solos.
+
+> **Ojo con los mundos que ya existen:** una luz que hoy esté flotando se va a
+> caer la próxima vez que se actualice un bloque vecino.
+
+### Cable más directo
+
+Con el cable en la mano alcanza **click normal** para entrar en modo cableado y
+para conectar cada luz. **Shift+click** sale del modo. Antes hacía falta shift
+para todo, que es al revés de como se siente.
+
+Mientras tengas el cable en la mano principal las luces no se encienden al
+tocarlas: se entiende que estás cableando. Guardado en la mano secundaria, todo
+vuelve a funcionar normal.
+
+### Compatibilidad con otros mods
+
+- **Recetas por tag de material.** Las recetas piden `#c:ingots/iron`,
+  `#c:gems/quartz` y demás en vez del item de vanilla, así que el hierro o el
+  cobre de otro mod también sirven para craftear.
+- **Jade y The One Probe.** Al apuntar una luz o un interruptor se ve su
+  estado, circuito, alcance y, en el Smart Switch, el horario y la secuencia.
+
+### Correcciones
+
+- Jade no mostraba nada en Fabric. El plugin estaba escrito pero le faltaba el
+  entrypoint, así que nadie lo llamaba.
+- Jade mostraba la información duplicada al apuntar un Wall Switch.
+- Con Jade instalado el juego se quedaba sin resource packs por una traducción
+  faltante.
+- El brillo no se activaba nunca en Fabric por pedir el renderer demasiado
+  temprano.
+
+---
+
+## 1.3.0
+
+Primera versión del monorepo: Fabric y NeoForge salen del mismo código.
