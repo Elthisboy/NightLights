@@ -35,12 +35,23 @@ public class WallSwitchBlockEntity extends BlockEntity {
     private static final String KEY_LINKED = "LinkedLights";
     private static final String KEY_RADIUS = "Radius";
     private static final String KEY_MODE   = "RedstoneMode";
+    private static final String KEY_SEQUENCE = "SequenceDelay";
 
     /** LinkedHashSet para que la lista no se reordene sola entre guardados. */
     private final Set<BlockPos> linkedLights = new LinkedHashSet<>();
 
     private int radius = -1; // -1 = usar el valor de la config
     private RedstoneMode redstoneMode = RedstoneMode.FOLLOW;
+
+    /** Ticks entre luz y luz al encender en secuencia. 0 = todas juntas. */
+    private int sequenceDelay = 0;
+
+    // Estado del encendido en curso. No se guarda: si el mundo se descarga a
+    // mitad de la secuencia, las que faltaban simplemente no cambian.
+    private java.util.List<BlockPos> pending = java.util.List.of();
+    private int pendingIndex;
+    private int ticksToNext;
+    private boolean pendingActivate;
 
     public WallSwitchBlockEntity(BlockPos pos, BlockState state) {
         super(TYPE, pos, state);
@@ -108,6 +119,50 @@ public class WallSwitchBlockEntity extends BlockEntity {
         setChangedAndSync();
     }
 
+    public int sequenceDelay() {
+        return sequenceDelay;
+    }
+
+    public void setSequenceDelay(int ticks) {
+        this.sequenceDelay = Math.clamp(ticks, 0, 40);
+        setChangedAndSync();
+    }
+
+    // ── Encendido en secuencia ────────────────────────────────────────────────
+
+    /**
+     * Arranca una secuencia: las luces se van encendiendo de a una en el orden
+     * en que se cablearon, no todas de golpe.
+     *
+     * Devuelve false si no hay secuencia configurada, para que quien llame
+     * accione todo junto como siempre.
+     */
+    public boolean startSequence(java.util.List<BlockPos> lights, boolean activate) {
+        if (sequenceDelay <= 0 || lights.isEmpty()) return false;
+        pending = java.util.List.copyOf(lights);
+        pendingIndex = 0;
+        ticksToNext = 0;
+        pendingActivate = activate;
+        return true;
+    }
+
+    public boolean hasPendingSequence() {
+        return pendingIndex < pending.size();
+    }
+
+    /** Un paso de la secuencia. Lo llama el ticker del bloque. */
+    public void tickSequence(java.util.function.BiConsumer<BlockPos, Boolean> apply) {
+        if (!hasPendingSequence()) return;
+        if (ticksToNext-- > 0) return;
+
+        apply.accept(pending.get(pendingIndex++), pendingActivate);
+        ticksToNext = sequenceDelay;
+
+        if (!hasPendingSequence()) {
+            pending = java.util.List.of();
+        }
+    }
+
     // ── Guardado ──────────────────────────────────────────────────────────────
 
     private void setChangedAndSync() {
@@ -124,6 +179,7 @@ public class WallSwitchBlockEntity extends BlockEntity {
         tag.put(KEY_LINKED, new LongArrayTag(packed));
         tag.putInt(KEY_RADIUS, radius);
         tag.putString(KEY_MODE, redstoneMode.id());
+        tag.putInt(KEY_SEQUENCE, sequenceDelay);
     }
 
     @Override
@@ -135,6 +191,7 @@ public class WallSwitchBlockEntity extends BlockEntity {
         }
         radius = tag.contains(KEY_RADIUS, Tag.TAG_INT) ? tag.getInt(KEY_RADIUS) : -1;
         redstoneMode = RedstoneMode.byId(tag.getString(KEY_MODE));
+        sequenceDelay = tag.getInt(KEY_SEQUENCE);
     }
 
     // ── Sincronizacion con el cliente ─────────────────────────────────────────

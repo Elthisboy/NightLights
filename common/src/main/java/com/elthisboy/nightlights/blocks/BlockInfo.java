@@ -57,6 +57,10 @@ public final class BlockInfo {
             lines.add(wired > 0
                     ? key("wired_count", wired).withStyle(ChatFormatting.AQUA)
                     : key("range", be.radius()).withStyle(ChatFormatting.GRAY));
+            if (be.sequenceDelay() > 0) {
+                lines.add(key("sequence", String.format("%.2f", be.sequenceDelay() / 20.0f))
+                        .withStyle(ChatFormatting.LIGHT_PURPLE));
+            }
             lines.add(Component.translatable(be.redstoneMode().translationKey())
                     .withStyle(ChatFormatting.DARK_GRAY));
         }

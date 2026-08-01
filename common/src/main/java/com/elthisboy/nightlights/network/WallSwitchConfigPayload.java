@@ -22,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * se comparte entre los dos loaders; lo unico que cambia es el registro.
  */
 public record WallSwitchConfigPayload(BlockPos pos, int channel, int radius,
-                                      int redstoneMode, boolean clearLinks)
+                                      int redstoneMode, int sequenceDelay, boolean clearLinks)
         implements CustomPacketPayload {
 
     public static final Type<WallSwitchConfigPayload> TYPE =
@@ -34,6 +34,7 @@ public record WallSwitchConfigPayload(BlockPos pos, int channel, int radius,
                     ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::channel,
                     ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::radius,
                     ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::redstoneMode,
+                    ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::sequenceDelay,
                     ByteBufCodecs.BOOL,     WallSwitchConfigPayload::clearLinks,
                     WallSwitchConfigPayload::new);
 
@@ -69,6 +70,8 @@ public record WallSwitchConfigPayload(BlockPos pos, int channel, int radius,
 
         RedstoneMode[] modes = RedstoneMode.values();
         be.setRedstoneMode(modes[Math.clamp(payload.redstoneMode(), 0, modes.length - 1)]);
+
+        be.setSequenceDelay(payload.sequenceDelay());
 
         if (payload.clearLinks()) {
             be.clearLinks();

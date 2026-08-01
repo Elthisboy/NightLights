@@ -46,6 +46,7 @@ public class WallSwitchScreen extends Screen {
     private int channel;
     private int radius;
     private RedstoneMode redstoneMode;
+    private int sequenceDelay;
     private int linkedCount;
     private boolean pendingClear;
 
@@ -77,9 +78,10 @@ public class WallSwitchScreen extends Screen {
         var level = Minecraft.getInstance().level;
         var state = level != null ? level.getBlockState(pos) : null;
         channel      = state != null && state.hasProperty(WallSwitch.CHANNEL) ? state.getValue(WallSwitch.CHANNEL) : 0;
-        radius       = be.radius();
-        redstoneMode = be.redstoneMode();
-        linkedCount  = be.linkedLights().size();
+        radius        = be.radius();
+        redstoneMode  = be.redstoneMode();
+        sequenceDelay = be.sequenceDelay();
+        linkedCount   = be.linkedLights().size();
 
         int inner = PANEL_W - PADDING * 2;
         hintLines   = font.split(hintText(), inner);
@@ -92,6 +94,7 @@ public class WallSwitchScreen extends Screen {
         yChannelRow   = y;      y += BUTTON_H + 4;
         yHint         = y;      y += hintLines.size() * LINE_H + 6;
         int yRadius   = y;      y += BUTTON_H + 4;
+        int ySequence = y;      y += BUTTON_H + 4;
         int yRedstone = y;      y += BUTTON_H + 6;
         yStatus       = y;      y += statusLines.size() * LINE_H + 4;
         int yUnlink   = y;      y += BUTTON_H + 8;
@@ -103,7 +106,7 @@ public class WallSwitchScreen extends Screen {
 
         // Los rows se calcularon relativos al panel: pasarlos a pantalla
         yChannelLabel += top; yChannelRow += top; yHint += top; yStatus += top;
-        yRadius += top; yRedstone += top; yUnlink += top; yDone += top;
+        yRadius += top; ySequence += top; yRedstone += top; yUnlink += top; yDone += top;
 
         int cellW = inner / CHANNELS;
         int rowX  = left + (PANEL_W - cellW * CHANNELS) / 2;
@@ -116,6 +119,7 @@ public class WallSwitchScreen extends Screen {
         }
 
         addRenderableWidget(new RadiusSlider(left + PADDING, yRadius, inner, BUTTON_H));
+        addRenderableWidget(new SequenceSlider(left + PADDING, ySequence, inner, BUTTON_H));
 
         redstoneButton = Button.builder(redstoneLabel(), b -> cycleRedstone())
                 .bounds(left + PADDING, yRedstone, inner, BUTTON_H)
@@ -185,8 +189,8 @@ public class WallSwitchScreen extends Screen {
     }
 
     private void send() {
-        ClientHooks.sendToServer.accept(
-                new WallSwitchConfigPayload(pos, channel, radius, redstoneMode.ordinal(), pendingClear));
+        ClientHooks.sendToServer.accept(new WallSwitchConfigPayload(
+                pos, channel, radius, redstoneMode.ordinal(), sequenceDelay, pendingClear));
     }
 
     private void refreshChannelButtons() {
@@ -256,6 +260,39 @@ public class WallSwitchScreen extends Screen {
         protected void applyValue() {
             radius = MIN + (int) Math.round(value * (MAX - MIN));
             statusLines = font.split(statusText(), PANEL_W - PADDING * 2);
+        }
+
+        @Override
+        public void onRelease(double mouseX, double mouseY) {
+            super.onRelease(mouseX, mouseY);
+            send();
+        }
+    }
+
+    /**
+     * Slider del encendido en secuencia: cuantos ticks pasan entre una luz y la
+     * siguiente. En 0 se encienden todas juntas, que es como se comporto siempre.
+     */
+    private class SequenceSlider extends AbstractSliderButton {
+
+        private static final int MAX = 40; // 2 segundos entre luces
+
+        SequenceSlider(int x, int y, int w, int h) {
+            super(x, y, w, h, Component.empty(), sequenceDelay / (double) MAX);
+            updateMessage();
+        }
+
+        @Override
+        protected void updateMessage() {
+            setMessage(sequenceDelay == 0
+                    ? Component.translatable("gui.nightlights.wall_switch.sequence_off")
+                    : Component.translatable("gui.nightlights.wall_switch.sequence",
+                            String.format("%.2f", sequenceDelay / 20.0f)));
+        }
+
+        @Override
+        protected void applyValue() {
+            sequenceDelay = (int) Math.round(value * MAX);
         }
 
         @Override

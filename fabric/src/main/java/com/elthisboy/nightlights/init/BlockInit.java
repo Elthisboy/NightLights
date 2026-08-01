@@ -32,7 +32,7 @@ public class BlockInit {
 
     public static final Block WALL_SWITCH = registerWithLore("wall_switch",
             new WallSwitch(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
-            Lore.of("switch_toggle", "switch_menu", "switch_link"));
+            Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence"));
 
     public static final Block MODERN_LIGHT_10 = registerWithLore("modern_light_10",
             new ModernLight10(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),

@@ -61,6 +61,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("info.nightlights.range",       "Range %s blocks");
         translationBuilder.add("info.nightlights.brightness",  "Brightness %s of %s");
         translationBuilder.add("info.nightlights.hand_lit",    "Lit by hand");
+        translationBuilder.add("info.nightlights.sequence",    "Sequence: %ss apart");
 
         // Logros
         advancement(translationBuilder, "root",
@@ -93,6 +94,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("lore.nightlights.switch_toggle",   "Right-click to toggle its lights");
         translationBuilder.add("lore.nightlights.switch_menu",     "Sneak-click to open its settings");
         translationBuilder.add("lore.nightlights.switch_link",     "Link lights to it with the Control");
+        translationBuilder.add("lore.nightlights.switch_sequence", "Set a delay to light them one by one");
         translationBuilder.add("lore.nightlights.dimmable_cycle",  "Right-click to step through 4 brightness levels");
         translationBuilder.add("lore.nightlights.dimmable_off",    "Sneak-click to turn it off");
         translationBuilder.add("lore.nightlights.emergency_auto",  "Turns itself on when hostile mobs come near");
@@ -107,6 +109,8 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("gui.nightlights.wall_switch.channel_only", "Circuit %s: only lights on that channel");
         translationBuilder.add("gui.nightlights.wall_switch.radius",       "Range: %s blocks");
         translationBuilder.add("gui.nightlights.wall_switch.redstone",     "Redstone: %s");
+        translationBuilder.add("gui.nightlights.wall_switch.sequence",     "Sequence: %ss between lights");
+        translationBuilder.add("gui.nightlights.wall_switch.sequence_off", "Sequence: off (all at once)");
         translationBuilder.add("gui.nightlights.wall_switch.clear_links",  "Unlink all (%s)");
         translationBuilder.add("gui.nightlights.wall_switch.linked",       "%s wired lights: channel and range ignored");
         translationBuilder.add("gui.nightlights.wall_switch.no_links",     "No linked lights, using %s block range");
