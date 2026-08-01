@@ -57,9 +57,19 @@ public final class BlockInfo {
             lines.add(wired > 0
                     ? key("wired_count", wired).withStyle(ChatFormatting.AQUA)
                     : key("range", be.radius()).withStyle(ChatFormatting.GRAY));
-            if (be.sequenceDelay() > 0) {
-                lines.add(key("sequence", String.format("%.2f", be.sequenceDelay() / 20.0f))
-                        .withStyle(ChatFormatting.LIGHT_PURPLE));
+            if (be instanceof com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity smart) {
+                if (smart.sequenceDelay() > 0) {
+                    lines.add(key("sequence", String.format("%.2f", smart.sequenceDelay() / 20.0f))
+                            .withStyle(ChatFormatting.LIGHT_PURPLE));
+                }
+                if (smart.onAt().isSet()) {
+                    lines.add(key("on_at", Component.translatable(smart.onAt().translationKey()))
+                            .withStyle(ChatFormatting.GOLD));
+                }
+                if (smart.offAt().isSet()) {
+                    lines.add(key("off_at", Component.translatable(smart.offAt().translationKey()))
+                            .withStyle(ChatFormatting.GOLD));
+                }
             }
             lines.add(Component.translatable(be.redstoneMode().translationKey())
                     .withStyle(ChatFormatting.DARK_GRAY));

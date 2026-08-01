@@ -5,6 +5,7 @@ import com.elthisboy.nightlights.items.LoreBlockItem;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.blocks.custom.*;
+import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -33,6 +34,11 @@ public class BlockInit {
     public static final Block WALL_SWITCH = registerWithLore("wall_switch",
             new WallSwitch(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
             Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence"));
+
+    /** El mismo switch mas secuencia y horario. Ver SmartWallSwitch. */
+    public static final Block SMART_WALL_SWITCH = registerWithLore("smart_wall_switch",
+            new SmartWallSwitch(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
+            Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence", "switch_schedule"));
 
     public static final Block MODERN_LIGHT_10 = registerWithLore("modern_light_10",
             new ModernLight10(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
@@ -79,6 +85,11 @@ public class BlockInit {
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 NightLights.id("wall_switch"),
                 BlockEntityType.Builder.of(WallSwitchBlockEntity::new, WALL_SWITCH).build(null));
+
+        SmartWallSwitchBlockEntity.TYPE = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                NightLights.id("smart_wall_switch"),
+                BlockEntityType.Builder.of(SmartWallSwitchBlockEntity::new, SMART_WALL_SWITCH).build(null));
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────

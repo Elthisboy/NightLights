@@ -43,6 +43,7 @@ public class ModCreativeModeTab {
                         }
 
                         // Luces con logica propia
+                        output.accept(ModBlock.SMART_WALL_SWITCH.get());
                         output.accept(ModBlock.MODERN_LIGHT_10.get());
                         output.accept(ModBlock.WOODEN_LAMP_BLUE.get());
                         output.accept(ModBlock.WOODEN_LAMP_GREEN.get());

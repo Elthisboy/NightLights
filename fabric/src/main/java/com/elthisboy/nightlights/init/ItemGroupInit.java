@@ -41,6 +41,7 @@ public class ItemGroupInit {
                         }
 
                         // Luces con logica propia
+                        entries.accept(BlockInit.SMART_WALL_SWITCH);
                         entries.accept(BlockInit.MODERN_LIGHT_10);
                         entries.accept(BlockInit.WOODEN_LAMP_BLUE);
                         entries.accept(BlockInit.WOODEN_LAMP_GREEN);

@@ -2,6 +2,7 @@ package com.elthisboy.nightlights.blocks.custom;
 
 import com.elthisboy.nightlights.sound.ModSounds;
 import com.elthisboy.nightlights.blocks.entity.SwitchNetwork;
+import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.network.ClientHooks;
@@ -148,7 +149,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
      * es una consulta directa en vez de un barrido. Si no tiene ninguna cae al
      * cubo por radio, asi que un switch recien puesto ya hace algo.
      */
-    private void propagate(ServerLevel level, BlockPos switchPos, boolean activate) {
+    void propagate(ServerLevel level, BlockPos switchPos, boolean activate) {
         WallSwitchBlockEntity be = level.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity w ? w : null;
 
         int channel = level.getBlockState(switchPos).hasProperty(CHANNEL)
@@ -163,9 +164,10 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             be.pruneLinks(pos -> level.getBlockState(pos).getBlock() instanceof ToggleableBlock);
             List<BlockPos> targets = List.copyOf(be.linkedLights());
 
-            // Con retardo configurado se encienden de a una, en el orden en que
-            // se cablearon, y del resto se encarga el ticker
-            if (be.startSequence(targets, activate)) return;
+            // El Smart Switch las enciende de a una, en el orden en que se
+            // cablearon, y del resto se encarga su ticker
+            if (be instanceof SmartWallSwitchBlockEntity smart
+                    && smart.startSequence(targets, activate)) return;
 
             for (BlockPos target : targets) {
                 apply(level, target, activate, ANY_CHANNEL);
@@ -179,7 +181,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
         var claimed = SwitchNetwork.claimedLights(level, switchPos, SwitchNetwork.defaultChunkRadius(level));
 
         int radius = be != null ? be.radius() : NightLightsConfig.get().wallSwitchRadius;
-        boolean sequenced = be != null && be.sequenceDelay() > 0;
+        boolean sequenced = be instanceof SmartWallSwitchBlockEntity smart && smart.sequenceDelay() > 0;
 
         // Solo se junta la lista si hace falta ordenarla para la secuencia; en el
         // camino normal se acciona sobre la marcha, como siempre.
@@ -205,7 +207,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             // De la mas cercana a la mas lejana: la onda sale del switch
             found.sort(java.util.Comparator.comparingDouble(p -> p.distSqr(switchPos)));
             // Ya quedaron filtradas por canal, asi que el paso a paso no filtra de nuevo
-            if (!be.startSequence(found, activate)) {
+            if (!((SmartWallSwitchBlockEntity) be).startSequence(found, activate)) {
                 for (BlockPos target : found) {
                     apply(level, target, activate, ANY_CHANNEL);
                 }
@@ -214,7 +216,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     }
 
     /** Pasado como canal, no filtra: la luz responde sea cual sea el suyo. */
-    private static final int ANY_CHANNEL = 0;
+    static final int ANY_CHANNEL = 0;
 
     /**
      * Aplica el cambio a una posicion, si ahi hay una luz que corresponda.
@@ -227,7 +229,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
      * Las luces cableadas llegan aca con {@link #ANY_CHANNEL}: el cable ya dijo
      * cuales son, el canal no las vuelve a filtrar.
      */
-    private static void apply(ServerLevel level, BlockPos pos, boolean activate, int switchChannel) {
+    static void apply(ServerLevel level, BlockPos pos, boolean activate, int switchChannel) {
         BlockState targetState = level.getBlockState(pos);
         if (!isTarget(targetState, switchChannel)) return;
         ((ToggleableBlock) targetState.getBlock()).toggleState(level, pos, targetState, activate);
@@ -254,7 +256,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
      *
      * El canal 0 significa "sin grupo" y no arrastra a nadie.
      */
-    private static void mirrorToGroup(ServerLevel level, BlockPos origin, int channel, boolean activate) {
+    static void mirrorToGroup(ServerLevel level, BlockPos origin, int channel, boolean activate) {
         if (channel == 0) return;
 
         SwitchNetwork.forEachSwitch(level, origin, SwitchNetwork.defaultChunkRadius(level), (pos, be) -> {
@@ -289,23 +291,6 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     @Nullable @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new WallSwitchBlockEntity(pos, state);
-    }
-
-    /**
-     * Solo tickea mientras hay una secuencia en curso, y en el servidor.
-     *
-     * Un switch quieto no gasta nada: en cuanto la secuencia termina, el
-     * BlockEntity deja de tener pendientes y el ticker no hace trabajo.
-     */
-    @Nullable @Override
-    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
-            Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
-        if (level.isClientSide()) return null;
-        return (lvl, pos, st, be) -> {
-            if (be instanceof WallSwitchBlockEntity sw && sw.hasPendingSequence() && lvl instanceof ServerLevel server) {
-                sw.tickSequence((target, on) -> apply(server, target, on, ANY_CHANNEL));
-            }
-        };
     }
 
     @Override public MapCodec<? extends Block> codec() { return CODEC; }

@@ -62,6 +62,16 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("info.nightlights.brightness",  "Brightness %s of %s");
         translationBuilder.add("info.nightlights.hand_lit",    "Lit by hand");
         translationBuilder.add("info.nightlights.sequence",    "Sequence: %ss apart");
+        translationBuilder.add("info.nightlights.on_at",       "Turns on at %s");
+        translationBuilder.add("info.nightlights.off_at",      "Turns off at %s");
+
+        // Los momentos del dia del temporizador
+        translationBuilder.add("gui.nightlights.time.never",    "Never");
+        translationBuilder.add("gui.nightlights.time.sunrise",  "Sunrise");
+        translationBuilder.add("gui.nightlights.time.noon",     "Noon");
+        translationBuilder.add("gui.nightlights.time.sunset",   "Sunset");
+        translationBuilder.add("gui.nightlights.time.night",    "Night");
+        translationBuilder.add("gui.nightlights.time.midnight", "Midnight");
 
         // Logros
         advancement(translationBuilder, "root",
@@ -101,6 +111,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("lore.nightlights.switch_menu",     "Sneak-click to open its settings");
         translationBuilder.add("lore.nightlights.switch_link",     "Right-click it with a Cable to pick its lights");
         translationBuilder.add("lore.nightlights.switch_sequence", "Set a delay to light them one by one");
+        translationBuilder.add("lore.nightlights.switch_schedule", "Give it a time of day to switch itself");
         translationBuilder.add("lore.nightlights.dimmable_cycle",  "Right-click to step through 4 brightness levels");
         translationBuilder.add("lore.nightlights.dimmable_off",    "Sneak-click to turn it off");
         translationBuilder.add("lore.nightlights.emergency_auto",  "Turns itself on when hostile mobs come near");
@@ -110,6 +121,9 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
 
         // Pantalla del wall switch
         translationBuilder.add("gui.nightlights.wall_switch.title",        "Wall switch");
+        translationBuilder.add("gui.nightlights.wall_switch.title_smart",  "Smart wall switch");
+        translationBuilder.add("gui.nightlights.wall_switch.on_at",        "On: %s");
+        translationBuilder.add("gui.nightlights.wall_switch.off_at",       "Off: %s");
         translationBuilder.add("gui.nightlights.wall_switch.channel",      "Channel");
         translationBuilder.add("gui.nightlights.wall_switch.channel_all",  "No circuit: any light in range");
         translationBuilder.add("gui.nightlights.wall_switch.channel_only", "Circuit %s: only lights on that channel");
@@ -143,6 +157,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
 
         //.................................................BLOCKS................................................
         translationBuilder.add(BlockInit.WALL_SWITCH, "Wall Switch");
+        translationBuilder.add(BlockInit.SMART_WALL_SWITCH, "Smart Wall Switch");
 
         // Las ~30 luces salen del catalogo, con el nombre derivado de la familia
         for (LightCatalog light : LightCatalog.values()) {

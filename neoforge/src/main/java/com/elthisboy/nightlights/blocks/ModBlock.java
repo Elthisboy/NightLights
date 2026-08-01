@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.custom.*;
+import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.items.ModItem;
 import net.minecraft.core.registries.Registries;
@@ -47,6 +48,11 @@ public class ModBlock {
     public static final DeferredBlock<Block> WALL_SWITCH = registerWithLore("wall_switch",
             () -> new WallSwitch(light()), () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence"));
 
+    /** El mismo switch mas secuencia y horario. Ver SmartWallSwitch. */
+    public static final DeferredBlock<Block> SMART_WALL_SWITCH = registerWithLore("smart_wall_switch",
+            () -> new SmartWallSwitch(light()),
+            () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence", "switch_schedule"));
+
     public static final DeferredBlock<Block> MODERN_LIGHT_10 = registerWithLore("modern_light_10",
             () -> new ModernLight10(light()), () -> Lore.electricLight(15, true));
 
@@ -82,6 +88,10 @@ public class ModBlock {
             BLOCK_ENTITIES.register("wall_switch", () ->
                     BlockEntityType.Builder.of(WallSwitchBlockEntity::new, WALL_SWITCH.get()).build(null));
 
+    public static final Supplier<BlockEntityType<SmartWallSwitchBlockEntity>> SMART_WALL_SWITCH_ENTITY =
+            BLOCK_ENTITIES.register("smart_wall_switch", () ->
+                    BlockEntityType.Builder.of(SmartWallSwitchBlockEntity::new, SMART_WALL_SWITCH.get()).build(null));
+
     // ── Helpers ───────────────────────────────────────────────────────────────
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
@@ -102,7 +112,9 @@ public class ModBlock {
         BLOCKS.register(eventBus);
         BLOCK_ENTITIES.register(eventBus);
         // common no conoce DeferredRegister, asi que se le pasa el tipo ya resuelto
-        eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
-                event -> WallSwitchBlockEntity.TYPE = WALL_SWITCH_ENTITY.get());
+        eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class, event -> {
+            WallSwitchBlockEntity.TYPE = WALL_SWITCH_ENTITY.get();
+            SmartWallSwitchBlockEntity.TYPE = SMART_WALL_SWITCH_ENTITY.get();
+        });
     }
 }

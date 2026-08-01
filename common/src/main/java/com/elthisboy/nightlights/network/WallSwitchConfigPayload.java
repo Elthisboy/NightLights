@@ -3,10 +3,11 @@ package com.elthisboy.nightlights.network;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.custom.WallSwitch;
 import com.elthisboy.nightlights.blocks.entity.RedstoneMode;
+import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
+import com.elthisboy.nightlights.blocks.entity.TimeOfDay;
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
@@ -18,25 +19,44 @@ import net.minecraft.world.level.block.state.BlockState;
  * Va un solo paquete con toda la configuracion en vez de uno por control: es
  * mas simple y evita que queden estados a medio aplicar.
  *
+ * Los campos de secuencia y horario solo los usa el Smart Switch; en uno normal
+ * llegan y se ignoran.
+ *
  * {@link CustomPacketPayload} es de vanilla desde 1.20.5, asi que este record
  * se comparte entre los dos loaders; lo unico que cambia es el registro.
  */
-public record WallSwitchConfigPayload(BlockPos pos, int channel, int radius,
-                                      int redstoneMode, int sequenceDelay, boolean clearLinks)
+public record WallSwitchConfigPayload(BlockPos pos, int channel, int radius, int redstoneMode,
+                                      int sequenceDelay, int onAt, int offAt, boolean clearLinks)
         implements CustomPacketPayload {
 
     public static final Type<WallSwitchConfigPayload> TYPE =
             new Type<>(NightLights.id("wall_switch_config"));
 
+    /**
+     * Escrito a mano en vez de con StreamCodec.composite: son mas campos de los
+     * que composite acepta, y asi se lee de corrido en que orden van.
+     */
     public static final StreamCodec<FriendlyByteBuf, WallSwitchConfigPayload> CODEC =
-            StreamCodec.composite(
-                    BlockPos.STREAM_CODEC,  WallSwitchConfigPayload::pos,
-                    ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::channel,
-                    ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::radius,
-                    ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::redstoneMode,
-                    ByteBufCodecs.VAR_INT,  WallSwitchConfigPayload::sequenceDelay,
-                    ByteBufCodecs.BOOL,     WallSwitchConfigPayload::clearLinks,
-                    WallSwitchConfigPayload::new);
+            StreamCodec.of(
+                    (buf, payload) -> {
+                        buf.writeBlockPos(payload.pos());
+                        buf.writeVarInt(payload.channel());
+                        buf.writeVarInt(payload.radius());
+                        buf.writeVarInt(payload.redstoneMode());
+                        buf.writeVarInt(payload.sequenceDelay());
+                        buf.writeVarInt(payload.onAt());
+                        buf.writeVarInt(payload.offAt());
+                        buf.writeBoolean(payload.clearLinks());
+                    },
+                    buf -> new WallSwitchConfigPayload(
+                            buf.readBlockPos(),
+                            buf.readVarInt(),
+                            buf.readVarInt(),
+                            buf.readVarInt(),
+                            buf.readVarInt(),
+                            buf.readVarInt(),
+                            buf.readVarInt(),
+                            buf.readBoolean()));
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
@@ -71,7 +91,10 @@ public record WallSwitchConfigPayload(BlockPos pos, int channel, int radius,
         RedstoneMode[] modes = RedstoneMode.values();
         be.setRedstoneMode(modes[Math.clamp(payload.redstoneMode(), 0, modes.length - 1)]);
 
-        be.setSequenceDelay(payload.sequenceDelay());
+        if (be instanceof SmartWallSwitchBlockEntity smart) {
+            smart.setSequenceDelay(payload.sequenceDelay());
+            smart.setSchedule(TimeOfDay.byOrdinal(payload.onAt()), TimeOfDay.byOrdinal(payload.offAt()));
+        }
 
         if (payload.clearLinks()) {
             be.clearLinks();

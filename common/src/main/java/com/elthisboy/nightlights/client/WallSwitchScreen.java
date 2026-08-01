@@ -2,6 +2,8 @@ package com.elthisboy.nightlights.client;
 
 import com.elthisboy.nightlights.blocks.custom.WallSwitch;
 import com.elthisboy.nightlights.blocks.entity.RedstoneMode;
+import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
+import com.elthisboy.nightlights.blocks.entity.TimeOfDay;
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.network.ClientHooks;
 import com.elthisboy.nightlights.network.WallSwitchConfigPayload;
@@ -47,12 +49,19 @@ public class WallSwitchScreen extends Screen {
     private int radius;
     private RedstoneMode redstoneMode;
     private int sequenceDelay;
+    private TimeOfDay onAt  = TimeOfDay.NEVER;
+    private TimeOfDay offAt = TimeOfDay.NEVER;
     private int linkedCount;
     private boolean pendingClear;
+
+    /** El Smart Switch suma secuencia y horario; el comun no muestra nada de eso. */
+    private boolean smart;
 
     private final Button[] channelButtons = new Button[CHANNELS];
     private Button redstoneButton;
     private Button clearButton;
+    private Button onAtButton;
+    private Button offAtButton;
 
     // Calculado en init
     private int panelH;
@@ -80,8 +89,14 @@ public class WallSwitchScreen extends Screen {
         channel      = state != null && state.hasProperty(WallSwitch.CHANNEL) ? state.getValue(WallSwitch.CHANNEL) : 0;
         radius        = be.radius();
         redstoneMode  = be.redstoneMode();
-        sequenceDelay = be.sequenceDelay();
         linkedCount   = be.linkedLights().size();
+
+        smart = be instanceof SmartWallSwitchBlockEntity;
+        if (be instanceof SmartWallSwitchBlockEntity sw) {
+            sequenceDelay = sw.sequenceDelay();
+            onAt  = sw.onAt();
+            offAt = sw.offAt();
+        }
 
         int inner = PANEL_W - PADDING * 2;
         hintLines   = font.split(hintText(), inner);
@@ -94,7 +109,8 @@ public class WallSwitchScreen extends Screen {
         yChannelRow   = y;      y += BUTTON_H + 4;
         yHint         = y;      y += hintLines.size() * LINE_H + 6;
         int yRadius   = y;      y += BUTTON_H + 4;
-        int ySequence = y;      y += BUTTON_H + 4;
+        int ySequence = y;      y += smart ? BUTTON_H + 4 : 0;
+        int ySchedule = y;      y += smart ? BUTTON_H + 6 : 0;
         int yRedstone = y;      y += BUTTON_H + 6;
         yStatus       = y;      y += statusLines.size() * LINE_H + 4;
         int yUnlink   = y;      y += BUTTON_H + 8;
@@ -106,7 +122,8 @@ public class WallSwitchScreen extends Screen {
 
         // Los rows se calcularon relativos al panel: pasarlos a pantalla
         yChannelLabel += top; yChannelRow += top; yHint += top; yStatus += top;
-        yRadius += top; ySequence += top; yRedstone += top; yUnlink += top; yDone += top;
+        yRadius += top; ySequence += top; ySchedule += top;
+        yRedstone += top; yUnlink += top; yDone += top;
 
         int cellW = inner / CHANNELS;
         int rowX  = left + (PANEL_W - cellW * CHANNELS) / 2;
@@ -119,7 +136,19 @@ public class WallSwitchScreen extends Screen {
         }
 
         addRenderableWidget(new RadiusSlider(left + PADDING, yRadius, inner, BUTTON_H));
-        addRenderableWidget(new SequenceSlider(left + PADDING, ySequence, inner, BUTTON_H));
+
+        if (smart) {
+            addRenderableWidget(new SequenceSlider(left + PADDING, ySequence, inner, BUTTON_H));
+
+            // Los dos horarios, uno al lado del otro
+            int half = (inner - 4) / 2;
+            onAtButton = Button.builder(onAtLabel(), b -> cycleOnAt())
+                    .bounds(left + PADDING, ySchedule, half, BUTTON_H).build();
+            offAtButton = Button.builder(offAtLabel(), b -> cycleOffAt())
+                    .bounds(left + PADDING + half + 4, ySchedule, half, BUTTON_H).build();
+            addRenderableWidget(onAtButton);
+            addRenderableWidget(offAtButton);
+        }
 
         redstoneButton = Button.builder(redstoneLabel(), b -> cycleRedstone())
                 .bounds(left + PADDING, yRedstone, inner, BUTTON_H)
@@ -172,6 +201,28 @@ public class WallSwitchScreen extends Screen {
         send();
     }
 
+    private Component onAtLabel() {
+        return Component.translatable("gui.nightlights.wall_switch.on_at",
+                Component.translatable(onAt.translationKey()));
+    }
+
+    private Component offAtLabel() {
+        return Component.translatable("gui.nightlights.wall_switch.off_at",
+                Component.translatable(offAt.translationKey()));
+    }
+
+    private void cycleOnAt() {
+        onAt = onAt.next();
+        onAtButton.setMessage(onAtLabel());
+        send();
+    }
+
+    private void cycleOffAt() {
+        offAt = offAt.next();
+        offAtButton.setMessage(offAtLabel());
+        send();
+    }
+
     private void cycleRedstone() {
         redstoneMode = redstoneMode.next();
         redstoneButton.setMessage(redstoneLabel());
@@ -190,7 +241,8 @@ public class WallSwitchScreen extends Screen {
 
     private void send() {
         ClientHooks.sendToServer.accept(new WallSwitchConfigPayload(
-                pos, channel, radius, redstoneMode.ordinal(), sequenceDelay, pendingClear));
+                pos, channel, radius, redstoneMode.ordinal(),
+                sequenceDelay, onAt.ordinal(), offAt.ordinal(), pendingClear));
     }
 
     private void refreshChannelButtons() {
@@ -220,7 +272,10 @@ public class WallSwitchScreen extends Screen {
     public void render(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
         super.render(gfx, mouseX, mouseY, partialTick);
 
-        gfx.drawCenteredString(font, title, left + PANEL_W / 2, top + PADDING, 0xFFFFFFFF);
+        gfx.drawCenteredString(font, smart
+                        ? Component.translatable("gui.nightlights.wall_switch.title_smart")
+                        : title,
+                left + PANEL_W / 2, top + PADDING, 0xFFFFFFFF);
 
         gfx.drawString(font, Component.translatable("gui.nightlights.wall_switch.channel"),
                 left + PADDING, yChannelLabel, COLOR_LABEL, false);

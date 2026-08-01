@@ -1,6 +1,8 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.blocks.ModBlock;
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
+import com.elthisboy.nightlights.blocks.custom.SmartWallSwitch;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -20,6 +22,9 @@ public final class NightLightsColorsNeoForge {
 
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+        event.register((state, view, pos, tintIndex) -> SmartWallSwitch.TINT,
+                ModBlock.SMART_WALL_SWITCH.get());
+
         for (Block block : DyeableNightLightBlock.allDyeable()) {
             event.register((state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), block);
         }
@@ -27,6 +32,8 @@ public final class NightLightsColorsNeoForge {
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, tintIndex) -> SmartWallSwitch.TINT, ModBlock.SMART_WALL_SWITCH.get());
+
         for (Block block : DyeableNightLightBlock.allDyeable()) {
             event.register((stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack), block);
         }

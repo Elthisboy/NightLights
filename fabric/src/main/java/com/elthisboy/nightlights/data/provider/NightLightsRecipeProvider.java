@@ -306,6 +306,17 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(hasTag(CommonTags.REDSTONE_BLOCKS), has(CommonTags.REDSTONE_BLOCKS))
                 .save(recipeExporter);
 
+        //SMART_WALL_SWITCH — un switch normal con un reloj encima
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BlockInit.SMART_WALL_SWITCH)
+                .define('C', Items.CLOCK)
+                .define('W', BlockInit.WALL_SWITCH)
+                .define('R', CommonTags.REDSTONE_DUSTS)
+                .pattern(" C ")
+                .pattern("RWR")
+                .unlockedBy(getHasName(Items.CLOCK), has(Items.CLOCK))
+                .unlockedBy(getHasName(BlockInit.WALL_SWITCH), has(BlockInit.WALL_SWITCH))
+                .save(recipeExporter);
+
         //medieval_1
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MEDIEVAL_LIGHT_1.block())
                 .define('I', CommonTags.IRON_INGOTS)

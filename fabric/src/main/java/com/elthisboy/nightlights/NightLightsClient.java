@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights;
 
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
+import com.elthisboy.nightlights.blocks.custom.SmartWallSwitch;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.minecraft.world.level.block.Block;
 import com.elthisboy.nightlights.client.BlockInfoOverlay;
@@ -93,6 +94,11 @@ public class NightLightsClient implements ClientModInitializer {
      * que color usar para cada una.
      */
     private static void registerDyeTints() {
+        ColorProviderRegistry.BLOCK.register(
+                (state, view, pos, tintIndex) -> SmartWallSwitch.TINT, BlockInit.SMART_WALL_SWITCH);
+        ColorProviderRegistry.ITEM.register(
+                (stack, tintIndex) -> SmartWallSwitch.TINT, BlockInit.SMART_WALL_SWITCH);
+
         for (Block block : DyeableNightLightBlock.allDyeable()) {
             ColorProviderRegistry.BLOCK.register(
                     (state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), block);
