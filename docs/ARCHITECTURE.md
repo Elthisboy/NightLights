@@ -35,6 +35,47 @@ aparte, asi que el usuario final instala un solo jar.
 | Cliente (linterna) | no | `NightLightsClient` | `NightLightsClientNeoForge` |
 | Datagen | no | `data/provider/` | no |
 
+## Lo que cada loader hace distinto
+
+`common` no puede conocer ningun loader, asi que hay cosas que se resuelven de
+un lado y se guardan en un campo estatico que `common` lee. Los tres casos:
+
+**Registros que `common` necesita usar.** `ModSounds`, `WallSwitchBlockEntity.TYPE`,
+`SmartWallSwitchBlockEntity.TYPE` y los serializers de receta son campos que cada
+loader completa al registrar: Fabric en un bloque `static`, NeoForge en
+`FMLCommonSetupEvent`. `common` los usa sin saber quien los lleno.
+
+**El plugin de Jade se descubre distinto.** En NeoForge alcanza la anotacion
+`@WailaPlugin`, que se escanea. En Fabric hay que declararlo ademas como
+entrypoint `"jade"` en `fabric.mod.json`, o la clase queda escrita sin que nadie
+la llame. Hacen falta las dos cosas, una por lado.
+
+Jade tambien exige una traduccion por cada cosa que el plugin registre
+(`config.jade.plugin_nightlights.*`); si falta, tira un `AssertionError` y el
+juego se queda sin resource packs.
+
+**El brillo (emissive) son dos implementaciones.** NeoForge lo lee del propio
+JSON del modelo, por cara, con `neoforge_data: {block_light: 15, sky_light: 15}`.
+Fabric no tiene equivalente: `EmissiveModel` envuelve el modelo ya horneado y
+vuelve a emitir sus caras con un material emissive de la API de renderizado.
+
+Para que el lado de Fabric sepa que cara brilla se usa el `tintindex`, el unico
+dato por cara que sobrevive al horneado. Por eso significa dos cosas a la vez
+(ver `client/TintIndex`):
+
+| tintindex | significa |
+|---|---|
+| 0 | se tiñe |
+| 1 | brilla |
+| 2 | se tiñe y brilla |
+
+Los providers de color devuelven blanco en el indice 1, o el tinte de la
+carcasa se le subiria encima al panel encendido.
+
+Que caras llevan que marca no se escribe a mano: sale de medir el brillo de la
+textura que muestra cada cara. El panel encendido esta casi en blanco y la
+carcasa es gris.
+
 ## Recursos
 
 - `common/src/main/resources/` — escritos a mano: blockstates, modelos,
@@ -80,6 +121,8 @@ ponerlo en `false` deja la linterna decorativa.
 
 - Siete luces medievales no tienen modelo apagado, asi que se ven encendidas
   aunque esten apagadas. Se arregla con arte (`_off`), no con codigo.
+- El Smart Switch comparte modelo y textura con el Wall Switch a proposito: se
+  distinguen por el color, no por el arte.
 - `EmergencyLight` busca mobs con `getEntitiesOfClass` sobre una AABB de radio
   configurable; corre en `randomTick`, o sea ~1 vez por minuto por bloque.
 - Los ~130 modelos de bloque e item son geometria de Blockbench y se escriben a
