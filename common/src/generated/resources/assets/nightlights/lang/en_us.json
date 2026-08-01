@@ -115,6 +115,7 @@
   "lore.nightlights.channel": "Sneak-click to change its channel",
   "lore.nightlights.dimmable_cycle": "Right-click to step through 4 brightness levels",
   "lore.nightlights.dimmable_off": "Sneak-click to turn it off",
+  "lore.nightlights.dyeable": "Click it with any dye to colour it",
   "lore.nightlights.emergency_auto": "Turns itself on when hostile mobs come near",
   "lore.nightlights.emergency_mode": "Sneak-click to switch to manual",
   "lore.nightlights.light_level": "Light level %s",

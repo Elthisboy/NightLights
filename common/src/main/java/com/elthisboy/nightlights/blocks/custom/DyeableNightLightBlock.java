@@ -1,0 +1,110 @@
+package com.elthisboy.nightlights.blocks.custom;
+
+import com.elthisboy.nightlights.blocks.Placement;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.DyeItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Map;
+
+/**
+ * Luz que se puede teñir con cualquiera de los 16 tintes de vanilla.
+ *
+ * El color vive en el blockstate y se aplica al dibujar multiplicando la
+ * textura, que es blanca, por el color elegido. Por eso solo las luces claras
+ * son teñibles: multiplicar una textura dorada daria un color sucio.
+ *
+ * Es una clase aparte y no un flag en NightLightBlock porque
+ * createBlockStateDefinition corre desde el constructor de Block, antes de que
+ * los campos de la subclase existan; no se puede decidir ahi si agregar la
+ * property o no.
+ */
+public class DyeableNightLightBlock extends NightLightBlock {
+
+    public static final EnumProperty<DyeColor> COLOR = EnumProperty.create("color", DyeColor.class);
+
+    /** Sin teñir. Su textura es blanca, asi que el tinte la deja tal cual. */
+    public static final DyeColor DEFAULT = DyeColor.WHITE;
+
+    public DyeableNightLightBlock(Properties settings, int lightLevel,
+                                  Map<Direction, VoxelShape> shapes, Placement placement) {
+        super(settings, lightLevel, shapes, placement);
+        registerDefaultState(defaultBlockState().setValue(COLOR, DEFAULT));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(COLOR);
+    }
+
+    @Nullable @Override
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        BlockState placed = super.getStateForPlacement(ctx);
+        return placed == null ? null : placed.setValue(COLOR, DEFAULT);
+    }
+
+    /**
+     * Click con un tinte en la mano lo aplica en vez de encender la luz.
+     *
+     * Va en useItemOn, que corre antes que useWithoutItem, asi que el click sin
+     * item sigue prendiendo y apagando como siempre.
+     */
+    @Override
+    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+                                           Player player, InteractionHand hand, BlockHitResult hit) {
+        if (!(stack.getItem() instanceof DyeItem dye)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (state.getValue(COLOR) == dye.getDyeColor()) {
+            return ItemInteractionResult.CONSUME; // ya es de ese color
+        }
+
+        if (!level.isClientSide()) {
+            level.setBlock(pos, state.setValue(COLOR, dye.getDyeColor()), 3);
+            level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (!player.getAbilities().instabuild) {
+                stack.shrink(1);
+            }
+        }
+        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    /** El color que hay que multiplicar por la textura al dibujar el bloque. */
+    public static int tintOf(BlockState state) {
+        DyeColor color = state.hasProperty(COLOR) ? state.getValue(COLOR) : DEFAULT;
+        return color.getTextureDiffuseColor();
+    }
+
+    /**
+     * Lo mismo para el item en el inventario.
+     *
+     * El color viaja en el componente BLOCK_STATE, que es de vanilla: la loot
+     * table lo copia al romper el bloque y BlockItem lo vuelve a aplicar al
+     * colocarlo, asi que romper y poner conserva el color sin codigo extra.
+     */
+    public static int tintOfStack(ItemStack stack) {
+        var props = stack.get(net.minecraft.core.component.DataComponents.BLOCK_STATE);
+        if (props != null) {
+            DyeColor color = props.get(COLOR);
+            if (color != null) return color.getTextureDiffuseColor();
+        }
+        return DEFAULT.getTextureDiffuseColor();
+    }
+}

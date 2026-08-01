@@ -1,7 +1,12 @@
 package com.elthisboy.nightlights.data.provider;
 
-import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.blocks.LightCatalog;
+import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.functions.CopyBlockState;
+import com.elthisboy.nightlights.init.BlockInit;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
 import net.minecraft.core.HolderLookup;
@@ -13,45 +18,43 @@ public class NightLightsBlockTableProvider extends FabricBlockLootTableProvider 
         super(dataOutput, registryLookup);
     }
 
+    /**
+     * Las luces teñibles sueltan un item que recuerda su color.
+     *
+     * copy_state guarda la property en el componente BLOCK_STATE, que es de
+     * vanilla, y BlockItem la vuelve a aplicar al colocarlo. Asi romper y poner
+     * conserva el color sin escribir nada extra.
+     */
+    private void dropKeepingColor(net.minecraft.world.level.block.Block block) {
+        add(block, LootTable.lootTable().withPool(
+                applyExplosionCondition(block, LootPool.lootPool()
+                        .setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(block).apply(
+                                CopyBlockState.copyState(block)
+                                        .copy(DyeableNightLightBlock.COLOR))))));
+    }
+
+
     @Override
     public void generate() {
+        // Todas las luces del catalogo. Las tenibles sueltan su color.
+        for (LightCatalog light : LightCatalog.values()) {
+            if (light.isDyeable()) {
+                dropKeepingColor(light.block());
+            } else {
+                dropSelf(light.block());
+            }
+        }
 
-        dropSelf(LightCatalog.MODERN_LIGHT_1.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_2.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_3.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_4.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_5.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_6.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_7.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_8.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_9.block());
+        // Bloques con clase propia
+        dropSelf(BlockInit.WALL_SWITCH);
         dropSelf(BlockInit.MODERN_LIGHT_10);
-
-        // FIXME: el original repetia MODERN_LIGHT_5_DARK seis veces y nunca
-        // generaba loot para 0/1/2/3/4_DARK. Se conserva tal cual para no
-        // cambiar la salida en esta fase; corregir en la fase de datagen.
-        dropSelf(LightCatalog.MODERN_LIGHT_5_DARK.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_6_DARK.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_8_DARK.block());
-        dropSelf(LightCatalog.MODERN_LIGHT_9_DARK.block());
-
         dropSelf(BlockInit.WOODEN_LAMP_RED);
         dropSelf(BlockInit.WOODEN_LAMP_BLUE);
         dropSelf(BlockInit.WOODEN_LAMP_GREEN);
-
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_1.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_2.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_3.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_4.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_5.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_6.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_7.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_8.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_9.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_10.block());
-        dropSelf(LightCatalog.MEDIEVAL_LIGHT_11.block());
         dropSelf(BlockInit.LIGHT_SENSOR);
         dropSelf(BlockInit.DIMMABLE_LIGHT);
         dropSelf(BlockInit.EMERGENCY_LIGHT);
+        // light_source no dropea: se coloca y se saca solo
     }
 }

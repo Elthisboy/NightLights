@@ -87,6 +87,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("lore.nightlights.toggle",          "Right-click to turn on or off");
         translationBuilder.add("lore.nightlights.switchable",      "Controlled by wall switches");
         translationBuilder.add("lore.nightlights.channel",         "Sneak-click to change its channel");
+        translationBuilder.add("lore.nightlights.dyeable",         "Click it with any dye to colour it");
         translationBuilder.add("lore.nightlights.candle_light",    "Light it with flint and steel");
         translationBuilder.add("lore.nightlights.candle_ignores",  "Switches don't affect it");
         translationBuilder.add("lore.nightlights.switch_toggle",   "Right-click to toggle its lights");

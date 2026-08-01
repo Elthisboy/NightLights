@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights.blocks;
 
 import com.elthisboy.nightlights.blocks.custom.CandleLightBlock;
+import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
 import com.elthisboy.nightlights.blocks.custom.NightLightBlock;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
@@ -122,9 +123,13 @@ public enum LightCatalog {
 
     /** Lineas de descripcion del item, segun sea luz electrica o de fuego. */
     public java.util.List<net.minecraft.network.chat.Component> lore() {
-        return isCandle()
+        var lines = isCandle()
                 ? com.elthisboy.nightlights.items.Lore.candleLight(lightLevel)
                 : com.elthisboy.nightlights.items.Lore.electricLight(lightLevel);
+        if (isDyeable()) {
+            lines.add(com.elthisboy.nightlights.items.Lore.line("dyeable"));
+        }
+        return lines;
     }
 
     /** Como se arma el blockstate. Ver {@link ModelStyle}. */
@@ -185,14 +190,28 @@ public enum LightCatalog {
         };
     }
 
+    /**
+     * Se puede teñir con los 16 tintes de vanilla.
+     *
+     * Solo la familia Modern: su textura es blanca, asi que multiplicarla por
+     * el tinte da un color limpio. Las medievales son doradas o de hierro y el
+     * resultado seria un color sucio.
+     */
+    public boolean isDyeable() {
+        return family == Family.MODERN;
+    }
+
     /** Crea la instancia del bloque. Cada loader la registra a su manera. */
     public Block create() {
         BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
                 .strength(0.75F, 0.75F)
                 .noOcclusion();
-        return flames == null
-                ? new NightLightBlock(props, lightLevel, shapes, placement)
-                : new CandleLightBlock(props, lightLevel, shapes, placement, flames);
+        if (flames != null) {
+            return new CandleLightBlock(props, lightLevel, shapes, placement, flames);
+        }
+        return isDyeable()
+                ? new DyeableNightLightBlock(props, lightLevel, shapes, placement)
+                : new NightLightBlock(props, lightLevel, shapes, placement);
     }
 
     /**

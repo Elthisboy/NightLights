@@ -1,5 +1,9 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.blocks.LightCatalog;
+import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.minecraft.world.level.block.Block;
 import com.elthisboy.nightlights.client.BlockInfoOverlay;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import com.elthisboy.nightlights.client.WallSwitchScreen;
@@ -40,6 +44,8 @@ public class NightLightsClient implements ClientModInitializer {
                 Minecraft.getInstance().setScreen(new WallSwitchScreen(pos));
         ClientHooks.sendToServer = ClientPlayNetworking::send;
 
+        registerDyeTints();
+
         // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
         BlockInfoOverlay.suppressed =
                 FabricLoader.getInstance().isModLoaded("jade")
@@ -79,6 +85,23 @@ public class NightLightsClient implements ClientModInitializer {
                 cleanupLightSource(client.level);
             }
         });
+    }
+
+    /**
+     * Pinta las luces teñibles multiplicando su textura por el color elegido.
+     *
+     * Las caras del modelo llevan tintindex 0, asi que Minecraft pregunta aca
+     * que color usar para cada una.
+     */
+    private static void registerDyeTints() {
+        for (LightCatalog light : LightCatalog.values()) {
+            if (!light.isDyeable()) continue;
+            Block block = light.block();
+            ColorProviderRegistry.BLOCK.register(
+                    (state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), block);
+            ColorProviderRegistry.ITEM.register(
+                    (stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack), block);
+        }
     }
 
     // ── Block-swap fallback (only used without LambDynamicLights) ─────────────────
