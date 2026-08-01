@@ -21,33 +21,35 @@ public interface FlamePattern {
         level.addParticle(ParticleTypes.FLAME, x, y, z, 0, speed, 0);
     }
 
-    /** Candelabro de pared con dos velas, a los costados segun el eje. */
-    FlamePattern WALL_PAIR = (level, pos, state, facing) -> {
-        double x  = pos.getX() + 0.88, y  = pos.getY() + 0.95, z  = pos.getZ() + 0.5;
-        double x2 = pos.getX() + 0.13, y2 = pos.getY() + 0.95, z2 = pos.getZ() + 0.5;
-        double x3 = pos.getX() + 0.5,  y3 = pos.getY() + 0.95, z3 = pos.getZ() + 0.88;
-        double x4 = pos.getX() + 0.5,  y4 = pos.getY() + 0.95, z4 = pos.getZ() + 0.13;
+    /**
+     * Candelabro de tres velas: una alta en el centro y dos mas bajas a los
+     * costados, sobre el eje que corresponda a la orientacion.
+     *
+     * Las alturas salen del modelo: la mecha del centro termina en y=16 y las
+     * laterales en y=14, o sea 1.0 y 0.875 en coordenadas de bloque.
+     */
+    FlamePattern CANDELABRA_3 = (level, pos, state, facing) -> {
+        double x = pos.getX(), y = pos.getY(), z = pos.getZ();
+        flame(level, x + 0.5, y + 1.0, z + 0.5, 0.005); // vela central
         switch (facing) {
             case NORTH, SOUTH -> {
-                flame(level, x,  y,  z,  0.005);
-                flame(level, x2, y2, z2, 0.005);
+                flame(level, x + 0.125, y + 0.875, z + 0.5, 0.005);
+                flame(level, x + 0.875, y + 0.875, z + 0.5, 0.005);
             }
             case EAST, WEST -> {
-                flame(level, x3, y3, z3, 0.005);
-                flame(level, x4, y4, z4, 0.005);
+                flame(level, x + 0.5, y + 0.875, z + 0.125, 0.005);
+                flame(level, x + 0.5, y + 0.875, z + 0.875, 0.005);
             }
             default -> {}
         }
     };
 
-    /** Cuatro velas en cuadrado sobre una mesa baja. */
-    FlamePattern TABLE_QUAD = (level, pos, state, facing) -> {
-        double x = pos.getX() + 0.5, y = pos.getY() + 0.85, z = pos.getZ() + 0.5;
-        flame(level, x - 0.25, y, z - 0.25, 0.005);
-        flame(level, x + 0.25, y, z + 0.25, 0.005);
-        flame(level, x - 0.25, y, z + 0.25, 0.005);
-        flame(level, x + 0.25, y, z - 0.25, 0.005);
-    };
+    /**
+     * Una sola vela centrada. La mecha del modelo termina en y=12, o sea 0.75
+     * en coordenadas de bloque; la llama va justo arriba.
+     */
+    FlamePattern SINGLE_CANDLE = (level, pos, state, facing) ->
+            flame(level, pos.getX() + 0.5, pos.getY() + 0.78, pos.getZ() + 0.5, 0.005);
 
     /** Arana colgante: tres brazos en las caras laterales, cuatro arriba y abajo. */
     FlamePattern CHANDELIER = (level, pos, state, facing) -> {

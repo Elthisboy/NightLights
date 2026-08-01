@@ -82,19 +82,27 @@ public class ModernLight10 extends Block implements SimpleWaterloggedBlock, Togg
         return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
+    // Tiras al ras del piso pegadas a cada borde. Coinciden con el modelo, que
+    // es una sola caja [0,0,0]-[16,1,1] que el blockstate rota en Y.
+    private static final VoxelShape STRIP_NORTH = Block.box(0.0, 0.0,  0.0, 16.0, 1.0,  1.0);
+    private static final VoxelShape STRIP_SOUTH = Block.box(0.0, 0.0, 15.0, 16.0, 1.0, 16.0);
+    private static final VoxelShape STRIP_EAST  = Block.box(15.0, 0.0, 0.0, 16.0, 1.0, 16.0);
+    private static final VoxelShape STRIP_WEST  = Block.box(0.0, 0.0,  0.0,  1.0, 1.0, 16.0);
+
+    /** Sin vecinos solidos el blockstate dibuja las cuatro tiras, asi que el hitbox es el marco. */
+    private static final VoxelShape STRIP_ALL =
+            Shapes.or(STRIP_NORTH, STRIP_SOUTH, STRIP_EAST, STRIP_WEST);
+
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         VoxelShape shape = Shapes.empty();
 
-        if (state.getValue(WEST)) shape = Shapes.or(shape, Block.box(14.0, 0.0, 0.0, 16.0, 16.0, 0.0));
+        if (state.getValue(NORTH)) shape = Shapes.or(shape, STRIP_NORTH);
+        if (state.getValue(SOUTH)) shape = Shapes.or(shape, STRIP_SOUTH);
+        if (state.getValue(EAST))  shape = Shapes.or(shape, STRIP_EAST);
+        if (state.getValue(WEST))  shape = Shapes.or(shape, STRIP_WEST);
 
-        if (state.getValue(NORTH)) shape = Shapes.or(shape, Block.box(0.0, 0.0, 0.0, 16.0, 2.0, 2.0));
-
-        if (state.getValue(SOUTH)) shape = Shapes.or(shape, Block.box(0.0, 0.0, 14.0, 16.0, 2.0, 16.0)); //listo
-
-        if (state.getValue(EAST)) shape = Shapes.or(shape, Block.box(14.0, 0.0, 0.0, 16.0, 2.0, 16.0));
-
-        return shape.isEmpty() ? Block.box(0.0, 0.0, 0.0, 16.0, 1.0, 16.0) : shape;
+        return shape.isEmpty() ? STRIP_ALL : shape;
     }
 
     @Override

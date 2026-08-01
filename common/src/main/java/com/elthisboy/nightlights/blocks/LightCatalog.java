@@ -59,10 +59,10 @@ public enum LightCatalog {
     // ── Medieval de fuego ─────────────────────────────────────────────────────
     // Los pares 5/6, 7/8, 9/10 y 11/12 comparten forma y llamas: cambia solo la
     // textura, que viene del blockstate JSON.
-    MEDIEVAL_LIGHT_5   ("medieval_light_5",  14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.WALL_PAIR),
-    MEDIEVAL_LIGHT_6   ("medieval_light_6",  14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.WALL_PAIR),
-    MEDIEVAL_LIGHT_7   ("medieval_light_7",  14, LightShapes.LOW_TABLE,  Placement.HORIZONTAL,   FlamePattern.TABLE_QUAD),
-    MEDIEVAL_LIGHT_8   ("medieval_light_8",  14, LightShapes.LOW_TABLE,  Placement.HORIZONTAL,   FlamePattern.TABLE_QUAD),
+    MEDIEVAL_LIGHT_5   ("medieval_light_5",  14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.CANDELABRA_3),
+    MEDIEVAL_LIGHT_6   ("medieval_light_6",  14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.CANDELABRA_3),
+    MEDIEVAL_LIGHT_7   ("medieval_light_7",  14, LightShapes.LOW_TABLE,  Placement.HORIZONTAL,   FlamePattern.SINGLE_CANDLE),
+    MEDIEVAL_LIGHT_8   ("medieval_light_8",  14, LightShapes.LOW_TABLE,  Placement.HORIZONTAL,   FlamePattern.SINGLE_CANDLE),
     MEDIEVAL_LIGHT_9   ("medieval_light_9",  14, LightShapes.LANTERN,    Placement.CLICKED_FACE, FlamePattern.CHANDELIER),
     MEDIEVAL_LIGHT_10  ("medieval_light_10", 14, LightShapes.LANTERN,    Placement.CLICKED_FACE, FlamePattern.CHANDELIER),
     MEDIEVAL_LIGHT_11  ("medieval_light_11", 14, LightShapes.FULL_BLOCK, Placement.HORIZONTAL,   FlamePattern.TALL_QUAD),
