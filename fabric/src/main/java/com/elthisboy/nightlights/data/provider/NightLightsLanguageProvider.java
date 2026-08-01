@@ -89,6 +89,14 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         advancement(translationBuilder, "candles",
                 "Old Ways", "Craft a candle light and keep the flint and steel handy");
 
+        // Nombre del apartado del mod en la configuracion de Jade.
+        //
+        // Jade exige una traduccion por cada cosa que un plugin registre y, si
+        // falta, corta la carga de resource packs con un AssertionError. La
+        // clave sale del id del provider: nightlights:block_info.
+        translationBuilder.add("config.jade.plugin_nightlights",            "Night Lights");
+        translationBuilder.add("config.jade.plugin_nightlights.block_info", "Light and switch info");
+
         // Subtitulos de los sonidos, para quien juega con subtitulos activados
         translationBuilder.add("subtitles.nightlights.light_on",   "Light clicks");
         translationBuilder.add("subtitles.nightlights.switch_on",  "Switch flips on");
