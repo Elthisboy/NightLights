@@ -25,3 +25,19 @@ type = "required"
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+# Integraciones opcionales: si estan, muestran el estado de las luces al
+# apuntarlas. Si no, el mod dibuja su propio recuadro.
+[[dependencies.${mod_id}]]
+modId = "jade"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.${mod_id}]]
+modId = "theoneprobe"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

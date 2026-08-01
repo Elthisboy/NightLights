@@ -33,6 +33,7 @@
 		"fabric-api": "*"
 	},
 	"suggests": {
-		"lambdynlights": "*"
+		"lambdynlights": "*",
+		"jade": "*"
 	}
 }
