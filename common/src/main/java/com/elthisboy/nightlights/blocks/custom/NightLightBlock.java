@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.blocks.LightShapes;
 import com.elthisboy.nightlights.blocks.Placement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,11 +26,24 @@ public class NightLightBlock extends AbstractNightLight {
     private final Map<Direction, VoxelShape> shapes;
     private final Placement placement;
 
+    /**
+     * Un tubo va de piso a techo, asi que ya se apoya en los dos extremos y no
+     * necesita que le pidamos nada mas. El resto de las luces son finas y sin un
+     * bloque detras quedan flotando en el aire.
+     */
+    private final boolean selfSupporting;
+
     public NightLightBlock(Properties settings, int lightLevel,
                            Map<Direction, VoxelShape> shapes, Placement placement) {
         super(settings, lightLevel);
         this.shapes = shapes;
         this.placement = placement;
+        this.selfSupporting = shapes == LightShapes.PILLAR;
+    }
+
+    @Nullable @Override
+    protected Direction supportDirection(BlockState state) {
+        return selfSupporting ? null : placement.support(state.getValue(FACING));
     }
 
     @Nullable @Override

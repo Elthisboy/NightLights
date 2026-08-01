@@ -66,6 +66,28 @@ public class WoodenLamp extends Block implements SimpleWaterloggedBlock {
         return SHAPE_UP;
     }
 
+    // ── Sujecion ──────────────────────────────────────────────────────────────
+    // Es una lampara de pie: se apoya en el piso y sin piso no se sostiene.
+
+    @Override
+    public boolean canSurvive(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
+        return com.elthisboy.nightlights.blocks.LightSupport.canSurvive(level, pos, Direction.DOWN);
+    }
+
+    @Override
+    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
+                                  net.minecraft.world.level.LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (state.getValue(WATERLOGGED)) {
+            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+
+        BlockState fallen = com.elthisboy.nightlights.blocks.LightSupport.dropIfUnsupported(
+                state, direction, level, pos, Direction.DOWN);
+        if (fallen != null) return fallen;
+
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide()) {

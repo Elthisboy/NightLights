@@ -123,4 +123,10 @@ public class EmergencyLight extends AbstractNightLight {
     }
 
     @Override public MapCodec<? extends Block> codec() { return CODEC; }
+
+    /** Pegada a la cara donde hiciste click: el apoyo es esa misma cara. */
+    @org.jetbrains.annotations.Nullable @Override
+    protected Direction supportDirection(BlockState state) {
+        return com.elthisboy.nightlights.blocks.Placement.CLICKED_FACE.support(state.getValue(FACING));
+    }
 }

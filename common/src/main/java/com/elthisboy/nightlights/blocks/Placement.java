@@ -23,4 +23,14 @@ public enum Placement {
     };
 
     public abstract Direction facing(BlockPlaceContext ctx);
+
+    /**
+     * Hacia donde queda el bloque que sostiene una luz colocada asi.
+     *
+     * Pegada a una cara, el apoyo es esa misma cara, o sea el lado contrario al
+     * que mira. Apoyada en el piso, el apoyo siempre esta abajo.
+     */
+    public Direction support(Direction facing) {
+        return this == HORIZONTAL ? Direction.DOWN : facing.getOpposite();
+    }
 }

@@ -118,7 +118,22 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
+
+        BlockState fallen = com.elthisboy.nightlights.blocks.LightSupport.dropIfUnsupported(
+                state, direction, level, pos, support(state));
+        if (fallen != null) return fallen;
+
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    /** Es un panel fino pegado a una cara: sin esa cara queda flotando. */
+    private static Direction support(BlockState state) {
+        return com.elthisboy.nightlights.blocks.Placement.CLICKED_FACE.support(state.getValue(FACING));
+    }
+
+    @Override
+    public boolean canSurvive(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
+        return com.elthisboy.nightlights.blocks.LightSupport.canSurvive(level, pos, support(state));
     }
 
     @Override public MapCodec<? extends Block> codec() { return CODEC; }

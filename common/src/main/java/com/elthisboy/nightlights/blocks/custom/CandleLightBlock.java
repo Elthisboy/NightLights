@@ -55,6 +55,12 @@ public class CandleLightBlock extends AbstractCandleLight {
                 .setValue(WATERLOGGED, ctx.getLevel().getFluidState(ctx.getClickedPos()).isSourceOfType(Fluids.WATER));
     }
 
+    /** Una vela siempre esta apoyada en algo: ninguna se sostiene en el aire. */
+    @Nullable @Override
+    protected Direction supportDirection(BlockState state) {
+        return placement.support(state.getValue(FACING));
+    }
+
     @Override
     public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return shapes.get(state.getValue(FACING));
