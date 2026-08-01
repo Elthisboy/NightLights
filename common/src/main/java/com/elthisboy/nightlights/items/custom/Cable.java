@@ -139,16 +139,34 @@ public class Cable extends Item {
      */
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (!selected || !(level instanceof ServerLevel serverLevel)) return;
-        if (serverLevel.getGameTime() % 20 != 0) return;
+        if (!(level instanceof ServerLevel serverLevel)) return;
 
         BlockPos switchPos = getLinkingSwitch(stack);
         if (switchPos == null) return;
+
+        // Guardar el cable corta el modo: si dejo de tenerlo en la mano, se
+        // sale solo en vez de quedar armado para la proxima vez.
+        if (!isHeld(stack, entity, selected)) {
+            clearLinkingSwitch(stack);
+            if (entity instanceof Player player) {
+                player.displayClientMessage(
+                        Component.translatable("item.nightlights.cable.mode_off"), true);
+            }
+            return;
+        }
+
+        if (serverLevel.getGameTime() % 20 != 0) return;
         if (!serverLevel.isLoaded(switchPos)) return;
         if (!(serverLevel.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity be)) return;
 
         showLinked(serverLevel, be);
         burst(serverLevel, switchPos, ParticleTypes.ELECTRIC_SPARK, 3);
+    }
+
+    /** Vale tanto el slot seleccionado de la barra como la mano secundaria. */
+    private static boolean isHeld(ItemStack stack, Entity entity, boolean selected) {
+        if (selected) return true;
+        return entity instanceof Player player && player.getOffhandItem() == stack;
     }
 
     /** Una marca sobre cada luz conectada al switch. */

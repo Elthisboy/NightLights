@@ -1,4 +1,4 @@
-// 1.21.1	2026-07-31T21:12:07.6049329	Night Lights/Recipes
+// 1.21.1	2026-07-31T21:21:52.4349306	Night Lights/Recipes
 3460430202cd3001e67c021223565ff62cf9ba93 data\nightlights\recipe\medieval_light_4.json
 1ae27426bc15a55dd3f8927b8db664e7dd8acb10 data\nightlights\advancement\recipes\decorations\medieval_light_5.json
 0f6c5638ad9e450ad1e56bd392f2807a7db43d60 data\nightlights\advancement\recipes\decorations\modern_light_8.json
@@ -73,6 +73,7 @@ a369bc29e5ff3994ea6fa289f21079cb2915871a data\nightlights\advancement\recipes\de
 c0768332a3723e7282369644038081ccc35da281 data\nightlights\advancement\recipes\decorations\modern_light_1_dark.json
 6a0c9eab4da3ec4e8ad4da4c147ef94c1f4a964d data\nightlights\recipe\medieval_light_11.json
 cfc122945e003ebd834425811755d0b98193927f data\nightlights\recipe\modern_light_10.json
+c6fab7512f59bd9676a93203dd5845ffc964d3a5 data\nightlights\recipe\control_copy.json
 25c66375d8f92e3e5397019990dcedde6c61d6be data\nightlights\recipe\modern_light_8_dark.json
 1c6f9c7bd4504b69459e524f5309a29b54e93049 data\nightlights\advancement\recipes\decorations\wooden_lamp_green.json
 75b6d8327e54faaafd65c76f297cc4a2f0e80957 data\nightlights\recipe\modern_light_8.json

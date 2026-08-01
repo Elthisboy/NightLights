@@ -1,5 +1,11 @@
 package com.elthisboy.nightlights.items;
 
+import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import java.util.function.Supplier;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.items.custom.Cable;
 import com.elthisboy.nightlights.items.custom.Control;
@@ -24,7 +30,20 @@ public class ModItem {
     public static final DeferredItem<Item> LANTERN = ITEMS.register("lantern",
             () -> new PortableLantern(new Item.Properties().stacksTo(1)));
 
+    // ── Recetas especiales ────────────────────────────────────────────────────
+
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
+            DeferredRegister.create(Registries.RECIPE_SERIALIZER, NightLights.MOD_ID);
+
+    public static final Supplier<RecipeSerializer<ControlCopyRecipe>> CONTROL_COPY =
+            RECIPE_SERIALIZERS.register("control_copy",
+                    () -> new SimpleCraftingRecipeSerializer<>(ControlCopyRecipe::new));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
+        RECIPE_SERIALIZERS.register(eventBus);
+        // common no conoce DeferredRegister, se le pasa el serializer ya resuelto
+        eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
+                event -> ControlCopyRecipe.SERIALIZER = CONTROL_COPY.get());
     }
 }

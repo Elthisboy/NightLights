@@ -3,6 +3,8 @@ package com.elthisboy.nightlights.init;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.items.custom.Cable;
 import com.elthisboy.nightlights.items.custom.Control;
+import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import com.elthisboy.nightlights.items.custom.PortableLantern;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +20,13 @@ public class ItemInit {
     // One lantern — main hand = level 15, off hand = level 10
     public static final Item LANTERN = register("lantern",
             new PortableLantern(new Item.Properties().stacksTo(1)));
+
+    static {
+        ControlCopyRecipe.SERIALIZER = Registry.register(
+                BuiltInRegistries.RECIPE_SERIALIZER,
+                NightLights.id("control_copy"),
+                new SimpleCraftingRecipeSerializer<>(ControlCopyRecipe::new));
+    }
 
     public static <T extends Item> T register(String name, T item){
         return Registry.register(BuiltInRegistries.ITEM, NightLights.id(name), item);

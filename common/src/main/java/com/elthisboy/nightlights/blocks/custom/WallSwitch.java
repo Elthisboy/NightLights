@@ -144,11 +144,14 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     private void propagate(ServerLevel level, BlockPos switchPos, boolean activate) {
         WallSwitchBlockEntity be = level.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity w ? w : null;
 
+        int channel = level.getBlockState(switchPos).hasProperty(CHANNEL)
+                ? level.getBlockState(switchPos).getValue(CHANNEL) : 0;
+
         // Con cable propio: solo esas luces, sin importar la distancia
         if (be != null && be.hasLinks()) {
             be.pruneLinks(pos -> level.getBlockState(pos).getBlock() instanceof ToggleableBlock);
             for (BlockPos target : List.copyOf(be.linkedLights())) {
-                apply(level, target, activate);
+                apply(level, target, activate, channel);
             }
             return;
         }
@@ -156,8 +159,6 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
         // Sin cable: barrido por radio, pero respetando lo que ya es de otro.
         // Una luz cableada a otro switch solo responde si comparten canal; asi
         // un switch nuevo no se roba el circuito del de al lado.
-        int channel = level.getBlockState(switchPos).hasProperty(CHANNEL)
-                ? level.getBlockState(switchPos).getValue(CHANNEL) : 0;
         var claimed = SwitchNetwork.claimedLights(level, switchPos, SwitchNetwork.defaultChunkRadius(level));
 
         int radius = be != null ? be.radius() : NightLightsConfig.get().wallSwitchRadius;
@@ -170,16 +171,27 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             var owners = claimed.get(target);
             if (owners != null && !owners.contains(channel)) continue;
 
-            apply(level, target, activate);
+            apply(level, target, activate, channel);
         }
     }
 
-    /** Aplica el cambio a una posicion, si ahi hay una luz que corresponda. */
-    private static void apply(ServerLevel level, BlockPos pos, boolean activate) {
+    /**
+     * Aplica el cambio a una posicion, si ahi hay una luz de este circuito.
+     *
+     * El canal es el circuito: un switch en 1-8 solo toca luces del mismo
+     * numero, y no las que quedaron en 0. El canal 0 del switch significa "sin
+     * circuito" y toca cualquier luz, que es lo que hace util a un switch
+     * recien puesto.
+     */
+    private static void apply(ServerLevel level, BlockPos pos, boolean activate, int switchChannel) {
         BlockState targetState = level.getBlockState(pos);
         if (!(targetState.getBlock() instanceof ToggleableBlock toggleable)) return;
         // Las velas se prenden a mano
         if (targetState.getBlock() instanceof AbstractCandleLight) return;
+
+        if (switchChannel != 0 && targetState.hasProperty(AbstractNightLight.CHANNEL)) {
+            if (targetState.getValue(AbstractNightLight.CHANNEL) != switchChannel) return;
+        }
         toggleable.toggleState(level, pos, targetState, activate);
     }
 

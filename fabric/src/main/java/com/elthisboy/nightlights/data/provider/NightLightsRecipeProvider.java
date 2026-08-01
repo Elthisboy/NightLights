@@ -1,6 +1,9 @@
 package com.elthisboy.nightlights.data.provider;
 
+import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.init.BlockInit;
+import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.init.ItemInit;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -259,6 +262,11 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Items.STONE), has(Items.STONE))
                 .unlockedBy(getHasName(Blocks.REDSTONE_BLOCK), has(Blocks.REDSTONE_BLOCK))
                 .save(recipeExporter);
+
+        // Copiar un control a otro. Es una receta especial: la logica esta en
+        // ControlCopyRecipe, el JSON solo la habilita.
+        SpecialRecipeBuilder.special(ControlCopyRecipe::new)
+                .save(recipeExporter, NightLights.id("control_copy").toString());
 
         //CABLE  (uno solo: guarda a que switch esta conectando, asi que no apila)
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ItemInit.CABLE)
