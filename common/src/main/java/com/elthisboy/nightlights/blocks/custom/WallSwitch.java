@@ -147,11 +147,15 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
         int channel = level.getBlockState(switchPos).hasProperty(CHANNEL)
                 ? level.getBlockState(switchPos).getValue(CHANNEL) : 0;
 
-        // Con cable propio: solo esas luces, sin importar la distancia
+        // El cable manda sobre el canal.
+        //
+        // Si el switch tiene luces cableadas, acciona exactamente esas y ninguna
+        // mas: sin importar su canal ni la distancia. Cablear es decir "estas y
+        // no otras", asi que el canal no vuelve a filtrar despues.
         if (be != null && be.hasLinks()) {
             be.pruneLinks(pos -> level.getBlockState(pos).getBlock() instanceof ToggleableBlock);
             for (BlockPos target : List.copyOf(be.linkedLights())) {
-                apply(level, target, activate, channel);
+                apply(level, target, activate, ANY_CHANNEL);
             }
             return;
         }
@@ -175,13 +179,19 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
         }
     }
 
+    /** Pasado como canal, no filtra: la luz responde sea cual sea el suyo. */
+    private static final int ANY_CHANNEL = 0;
+
     /**
-     * Aplica el cambio a una posicion, si ahi hay una luz de este circuito.
+     * Aplica el cambio a una posicion, si ahi hay una luz que corresponda.
      *
      * El canal es el circuito: un switch en 1-8 solo toca luces del mismo
      * numero, y no las que quedaron en 0. El canal 0 del switch significa "sin
      * circuito" y toca cualquier luz, que es lo que hace util a un switch
      * recien puesto.
+     *
+     * Las luces cableadas llegan aca con {@link #ANY_CHANNEL}: el cable ya dijo
+     * cuales son, el canal no las vuelve a filtrar.
      */
     private static void apply(ServerLevel level, BlockPos pos, boolean activate, int switchChannel) {
         BlockState targetState = level.getBlockState(pos);
@@ -189,7 +199,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
         // Las velas se prenden a mano
         if (targetState.getBlock() instanceof AbstractCandleLight) return;
 
-        if (switchChannel != 0 && targetState.hasProperty(AbstractNightLight.CHANNEL)) {
+        if (switchChannel != ANY_CHANNEL && targetState.hasProperty(AbstractNightLight.CHANNEL)) {
             if (targetState.getValue(AbstractNightLight.CHANNEL) != switchChannel) return;
         }
         toggleable.toggleState(level, pos, targetState, activate);

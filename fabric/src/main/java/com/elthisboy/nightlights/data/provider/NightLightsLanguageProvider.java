@@ -64,12 +64,12 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         // Pantalla del wall switch
         translationBuilder.add("gui.nightlights.wall_switch.title",        "Wall switch");
         translationBuilder.add("gui.nightlights.wall_switch.channel",      "Channel");
-        translationBuilder.add("gui.nightlights.wall_switch.channel_all",  "Controls every light in range");
-        translationBuilder.add("gui.nightlights.wall_switch.channel_only", "Only lights on channel %s or 0");
+        translationBuilder.add("gui.nightlights.wall_switch.channel_all",  "No circuit: any light in range");
+        translationBuilder.add("gui.nightlights.wall_switch.channel_only", "Circuit %s: only lights on that channel");
         translationBuilder.add("gui.nightlights.wall_switch.radius",       "Range: %s blocks");
         translationBuilder.add("gui.nightlights.wall_switch.redstone",     "Redstone");
         translationBuilder.add("gui.nightlights.wall_switch.clear_links",  "Unlink all (%s)");
-        translationBuilder.add("gui.nightlights.wall_switch.linked",       "%s lights linked, range ignored");
+        translationBuilder.add("gui.nightlights.wall_switch.linked",       "%s wired lights: channel and range ignored");
         translationBuilder.add("gui.nightlights.wall_switch.no_links",     "No linked lights, using %s block range");
         translationBuilder.add("gui.nightlights.wall_switch.redstone.follow", "Follow signal");
         translationBuilder.add("gui.nightlights.wall_switch.redstone.invert", "Invert signal");
