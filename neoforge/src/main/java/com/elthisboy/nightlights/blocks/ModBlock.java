@@ -51,7 +51,7 @@ public class ModBlock {
     /** El mismo switch mas secuencia y horario. Ver SmartWallSwitch. */
     public static final DeferredBlock<Block> SMART_WALL_SWITCH = registerWithLore("smart_wall_switch",
             () -> new SmartWallSwitch(light()),
-            () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence", "switch_schedule"));
+            () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence", "switch_schedule", "dyeable", "dyeable_craft"));
 
     public static final DeferredBlock<Block> MODERN_LIGHT_10 = registerWithLore("modern_light_10",
             () -> new ModernLight10(light()), () -> Lore.electricLight(15, true));

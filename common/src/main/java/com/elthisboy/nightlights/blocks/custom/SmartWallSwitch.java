@@ -29,16 +29,47 @@ public class SmartWallSwitch extends WallSwitch {
     public static final MapCodec<SmartWallSwitch> CODEC = simpleCodec(SmartWallSwitch::new);
 
     /**
-     * Color con el que se dibuja, para distinguirlo del switch comun.
+     * Nace celeste, no blanco.
      *
-     * Comparte modelo y textura con el Wall Switch normal, y sus caras llevan
-     * tintindex: en vez de una textura propia se lo tiñe de celeste. Es
-     * provisorio, hasta que tenga arte propio.
+     * Comparte modelo y textura con el Wall Switch comun, asi que sin color se
+     * verian iguales. Con el celeste de fabrica se distingue de un vistazo, y
+     * de ahi se puede teñir de cualquiera de los 16.
      */
-    public static final int TINT = 0x8ADFFF;
+    public static final net.minecraft.world.item.DyeColor DEFAULT_COLOR =
+            net.minecraft.world.item.DyeColor.LIGHT_BLUE;
 
     public SmartWallSwitch(Properties settings) {
         super(settings);
+        registerDefaultState(defaultBlockState().setValue(DyeableNightLightBlock.COLOR, DEFAULT_COLOR));
+    }
+
+    /** Solo se tiñe la placa: la palanca no lleva tintindex en el modelo. */
+    @Override
+    protected void createBlockStateDefinition(
+            net.minecraft.world.level.block.state.StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(DyeableNightLightBlock.COLOR);
+    }
+
+    /**
+     * Click con un tinte lo pinta en vez de accionarlo.
+     *
+     * useItemOn corre antes que useWithoutItem, asi que el click sin tinte
+     * sigue prendiendo y apagando como siempre.
+     */
+    @Override
+    public net.minecraft.world.ItemInteractionResult useItemOn(
+            net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand,
+            net.minecraft.world.phys.BlockHitResult hit) {
+        return DyeableNightLightBlock.tryDye(stack, state, level, pos, player);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+        BlockState placed = super.getStateForPlacement(ctx);
+        return placed == null ? null : placed.setValue(DyeableNightLightBlock.COLOR, DEFAULT_COLOR);
     }
 
     @Nullable @Override

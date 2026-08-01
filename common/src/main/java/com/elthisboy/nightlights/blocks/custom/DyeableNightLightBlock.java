@@ -135,11 +135,29 @@ public class DyeableNightLightBlock extends NightLightBlock {
      * colocarlo, asi que romper y poner conserva el color sin codigo extra.
      */
     public static int tintOfStack(ItemStack stack) {
+        return tintOfStack(stack, DEFAULT);
+    }
+
+    /**
+     * Igual, pero con el color que corresponde cuando el item todavia no fue
+     * teñido.
+     *
+     * No todos los bloques teñibles arrancan en blanco: el Smart Switch nace
+     * celeste para distinguirse del comun, y su item tiene que verse igual que
+     * el bloque recien colocado.
+     */
+    public static int tintOfStack(ItemStack stack, DyeColor fallback) {
         var props = stack.get(net.minecraft.core.component.DataComponents.BLOCK_STATE);
         if (props != null) {
             DyeColor color = props.get(COLOR);
             if (color != null) return color.getTextureDiffuseColor();
         }
-        return DEFAULT.getTextureDiffuseColor();
+        return fallback.getTextureDiffuseColor();
+    }
+
+    /** El color con el que nace un bloque teñible, si no lo pintaron. */
+    public static DyeColor defaultColorOf(Block block) {
+        BlockState state = block.defaultBlockState();
+        return state.hasProperty(COLOR) ? state.getValue(COLOR) : DEFAULT;
     }
 }

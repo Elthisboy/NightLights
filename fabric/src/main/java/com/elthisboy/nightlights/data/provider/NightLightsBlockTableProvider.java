@@ -52,7 +52,7 @@ public class NightLightsBlockTableProvider extends FabricBlockLootTableProvider 
 
         // Bloques con clase propia
         dropSelf(BlockInit.WALL_SWITCH);
-        dropSelf(BlockInit.SMART_WALL_SWITCH);
+        drop(BlockInit.SMART_WALL_SWITCH);
         drop(BlockInit.MODERN_LIGHT_10);
         dropSelf(BlockInit.WOODEN_LAMP_RED);
         dropSelf(BlockInit.WOODEN_LAMP_BLUE);
