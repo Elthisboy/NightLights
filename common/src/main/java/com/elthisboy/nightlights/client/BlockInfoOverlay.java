@@ -31,8 +31,11 @@ public final class BlockInfoOverlay {
 
     private static final int PADDING = 5;
     private static final int LINE_H  = 10;
-    private static final int BG      = 0xD0100010;
-    private static final int BORDER  = 0xFF3A3A5A;
+    // Translucido a proposito: se lee sin tapar lo que hay detras. El fondo usa
+    // la misma opacidad que el chat de vanilla, que es la referencia que el
+    // jugador ya tiene de "algo encima del mundo pero que no molesta".
+    private static final int BG     = 0x80100010;
+    private static final int BORDER = 0x50606090;
 
     private static boolean holdingCable(Minecraft mc) {
         return mc.player.getMainHandItem().getItem() instanceof com.elthisboy.nightlights.items.custom.Cable
@@ -82,9 +85,11 @@ public final class BlockInfoOverlay {
         gfx.fill(x - 1, y - 1, x + boxW + 1, y + boxH + 1, BORDER);
         gfx.fill(x, y, x + boxW, y + boxH, BG);
 
+        // Con sombra: el fondo es translucido, asi que el texto tiene que
+        // aguantar cualquier cosa que quede detras
         for (int i = 0; i < all.size(); i++) {
             gfx.drawString(font, all.get(i), x + PADDING, y + PADDING + i * LINE_H,
-                    i == 0 ? 0xFFFFFFFF : 0xFFBFBFBF, false);
+                    i == 0 ? 0xFFFFFFFF : 0xFFCFCFCF, true);
         }
     }
 }
