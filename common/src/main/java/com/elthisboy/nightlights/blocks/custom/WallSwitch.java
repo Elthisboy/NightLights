@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -15,8 +16,12 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.List;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -29,7 +34,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class WallSwitch extends Block implements SimpleWaterloggedBlock, ToggleableBlockSwitch {
+public class WallSwitch extends Block implements SimpleWaterloggedBlock, ToggleableBlockSwitch, EntityBlock {
     public static final MapCodec<WallSwitch> CODEC = simpleCodec(WallSwitch::new);
     public static final DirectionProperty FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
@@ -108,32 +113,61 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             boolean powered = level.hasNeighborSignal(pos);
             if (powered != state.getValue(POWERED)) {
                 level.setBlock(pos, state.setValue(POWERED, powered), 3);
-                if (powered != state.getValue(ACTIVATED)) {
-                    propagate(serverLevel, pos, powered, state.getValue(CHANNEL));
+
+                // El modo de redstone decide que hacer con la senal
+                var mode = level.getBlockEntity(pos) instanceof WallSwitchBlockEntity be
+                        ? be.redstoneMode()
+                        : com.elthisboy.nightlights.blocks.entity.RedstoneMode.FOLLOW;
+                boolean target = mode.apply(powered, state.getValue(ACTIVATED));
+
+                if (target != state.getValue(ACTIVATED)) {
+                    propagate(serverLevel, pos, target, state.getValue(CHANNEL));
                 }
             }
         }
     }
 
+    /**
+     * Enciende o apaga las luces que controla este switch.
+     *
+     * Si tiene luces vinculadas a mano trabaja solo sobre esa lista, que es una
+     * consulta directa en vez de un barrido. Si no tiene ninguna cae al cubo por
+     * radio de siempre, asi que los switches ya colocados siguen funcionando.
+     */
     private void propagate(ServerLevel level, BlockPos switchPos, boolean activate, int switchChannel) {
-        int radius = NightLightsConfig.get().wallSwitchRadius;
+        WallSwitchBlockEntity be = level.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity w ? w : null;
+
+        if (be != null && be.hasLinks()) {
+            be.pruneLinks(pos -> level.getBlockState(pos).getBlock() instanceof ToggleableBlock);
+            for (BlockPos target : List.copyOf(be.linkedLights())) {
+                apply(level, target, activate, switchChannel);
+            }
+            return;
+        }
+
+        int radius = be != null ? be.radius() : NightLightsConfig.get().wallSwitchRadius;
         for (BlockPos targetPos : BlockPos.betweenClosed(
                 switchPos.offset(-radius, -radius, -radius),
                 switchPos.offset(radius, radius, radius))) {
             if (targetPos.equals(switchPos)) continue;
-            BlockPos immutable = targetPos.immutable();
-            BlockState targetState = level.getBlockState(immutable);
-            if (!(targetState.getBlock() instanceof ToggleableBlock toggleable)) continue;
-            if (targetState.getBlock() instanceof AbstractCandleLight) continue;
-
-            // Channel 0 on switch = affects all lights
-            // Channel 1-8 on switch = only affects lights with same channel OR lights on channel 0
-            if (targetState.hasProperty(AbstractNightLight.CHANNEL)) {
-                int lightChannel = targetState.getValue(AbstractNightLight.CHANNEL);
-                if (switchChannel != 0 && lightChannel != 0 && lightChannel != switchChannel) continue;
-            }
-            toggleable.toggleState(level, immutable, targetState, activate);
+            apply(level, targetPos.immutable(), activate, switchChannel);
         }
+    }
+
+    /** Aplica el cambio a una posicion, si ahi hay una luz que corresponda. */
+    private static void apply(ServerLevel level, BlockPos pos, boolean activate, int switchChannel) {
+        BlockState targetState = level.getBlockState(pos);
+        if (!(targetState.getBlock() instanceof ToggleableBlock toggleable)) return;
+        // Las velas no responden a controles
+        if (targetState.getBlock() instanceof AbstractCandleLight) return;
+
+        // Canal 0 en el switch: controla todas las luces
+        // Canal 1-8: solo las del mismo canal, y las que estan en canal 0
+        if (targetState.hasProperty(AbstractNightLight.CHANNEL)) {
+            int lightChannel = targetState.getValue(AbstractNightLight.CHANNEL);
+            if (switchChannel != 0 && lightChannel != 0 && lightChannel != switchChannel) return;
+        }
+        toggleable.toggleState(level, pos, targetState, activate);
     }
 
     @Override
@@ -150,6 +184,11 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+    }
+
+    @Nullable @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new WallSwitchBlockEntity(pos, state);
     }
 
     @Override public MapCodec<? extends Block> codec() { return CODEC; }

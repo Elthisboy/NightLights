@@ -31,9 +31,24 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
         addText(translationBuilder, ItemGroupInit.NIGHT_LIGHTS_TEXT, "Night Lights Mod");
 
-        // Mensaje del Control cuando se usa
-        translationBuilder.add("item.nightlights.control.activated", "You have turned on the blocks!");
-        translationBuilder.add("item.nightlights.control.deactivated", "You have turned off the blocks!");
+        // Control: encender y apagar el area
+        translationBuilder.add("item.nightlights.control.activated", "Lights on");
+        translationBuilder.add("item.nightlights.control.deactivated", "Lights off");
+
+        // Control: vincular luces a un switch
+        translationBuilder.add("item.nightlights.control.switch_selected", "Switch selected at %s, %s, %s");
+        translationBuilder.add("item.nightlights.control.no_switch",      "Select a wall switch first");
+        translationBuilder.add("item.nightlights.control.switch_gone",    "That switch is gone");
+        translationBuilder.add("item.nightlights.control.linked",         "Light linked (%s total)");
+        translationBuilder.add("item.nightlights.control.unlinked",       "Light unlinked (%s left)");
+        translationBuilder.add("item.nightlights.control.tip.use",       "Right-click air: toggle nearby lights");
+        translationBuilder.add("item.nightlights.control.tip.link",      "Right-click a switch, then lights, to link them");
+        translationBuilder.add("item.nightlights.control.tip.selected",  "Selected switch: %s, %s, %s");
+
+        // Wall switch: modos de redstone
+        translationBuilder.add("gui.nightlights.wall_switch.redstone.follow", "Follow signal");
+        translationBuilder.add("gui.nightlights.wall_switch.redstone.invert", "Invert signal");
+        translationBuilder.add("gui.nightlights.wall_switch.redstone.ignore", "Ignore redstone");
 
         //.................................................ITEMS................................................
         translationBuilder.add(ItemInit.CONTROL, "Control");

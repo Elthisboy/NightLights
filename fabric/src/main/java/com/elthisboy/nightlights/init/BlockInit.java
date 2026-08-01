@@ -3,11 +3,13 @@ package com.elthisboy.nightlights.init;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.blocks.custom.*;
+import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class BlockInit {
@@ -58,6 +60,15 @@ public class BlockInit {
                     .noCollission()
                     .strength(0)
                     .noLootTable()));
+
+    // ── Block entities ────────────────────────────────────────────────────────
+
+    static {
+        WallSwitchBlockEntity.TYPE = Registry.register(
+                BuiltInRegistries.BLOCK_ENTITY_TYPE,
+                NightLights.id("wall_switch"),
+                BlockEntityType.Builder.of(WallSwitchBlockEntity::new, WALL_SWITCH).build(null));
+    }
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 

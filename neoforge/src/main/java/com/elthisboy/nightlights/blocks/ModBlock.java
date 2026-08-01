@@ -2,8 +2,11 @@ package com.elthisboy.nightlights.blocks;
 
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.custom.*;
+import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.items.ModItem;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -64,6 +67,15 @@ public class ModBlock {
                     .strength(0)
                     .noLootTable()));
 
+    // ── Block entities ────────────────────────────────────────────────────────
+
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, NightLights.MOD_ID);
+
+    public static final Supplier<BlockEntityType<WallSwitchBlockEntity>> WALL_SWITCH_ENTITY =
+            BLOCK_ENTITIES.register("wall_switch", () ->
+                    BlockEntityType.Builder.of(WallSwitchBlockEntity::new, WALL_SWITCH.get()).build(null));
+
     // ── Helpers ───────────────────────────────────────────────────────────────
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
@@ -74,5 +86,9 @@ public class ModBlock {
 
     public static void register(IEventBus eventBus) {
         BLOCKS.register(eventBus);
+        BLOCK_ENTITIES.register(eventBus);
+        // common no conoce DeferredRegister, asi que se le pasa el tipo ya resuelto
+        eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
+                event -> WallSwitchBlockEntity.TYPE = WALL_SWITCH_ENTITY.get());
     }
 }
