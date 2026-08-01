@@ -1,8 +1,8 @@
-// 1.21.1	2026-08-01T03:48:24.6457059	Night Lights/Block Loot Tables
+// 1.21.1	2026-08-01T04:08:27.9547018	Night Lights/Block Loot Tables
 6b6654a8b45699ed77d99f46bd911b16a139290a data\nightlights\loot_table\blocks\modern_light_4_dark.json
 c47ed28079204004ee692656eb308adc994a936a data\nightlights\loot_table\blocks\modern_light_1.json
-8ffba47c0d18796833002df64361364e19259fa1 data\nightlights\loot_table\blocks\medieval_light_12.json
 8993a8400309595ff6e1fe0bfd87ff095f77b30d data\nightlights\loot_table\blocks\wall_switch.json
+8ffba47c0d18796833002df64361364e19259fa1 data\nightlights\loot_table\blocks\medieval_light_12.json
 7693c53244e9f4169d8deb46dc202e52f2745273 data\nightlights\loot_table\blocks\light_sensor.json
 6e5e4d437af5edf74e5fd4289c521e34aafd68f8 data\nightlights\loot_table\blocks\dimmable_light.json
 8ead5d47dc1b2121818f63728dee0ca1878860d9 data\nightlights\loot_table\blocks\medieval_light_4.json
@@ -28,7 +28,7 @@ a40be8a37daa6006962f1ae745e1f3dcb5a63987 data\nightlights\loot_table\blocks\medi
 6b56a900ad6d734afd9145c0cb61743e8b01a388 data\nightlights\loot_table\blocks\modern_light_2.json
 0c6f5d00d722aa4f47799c2e512bfeab16b6b670 data\nightlights\loot_table\blocks\medieval_light_9.json
 12d32f226ede62e17699a97732a221c2f0dd0c72 data\nightlights\loot_table\blocks\emergency_light.json
-fedcbc8367505adff920dc76d60f6cc0e3da6553 data\nightlights\loot_table\blocks\modern_light_10.json
+cb17cbd501077dd4e8e9aa2e190dc3d913687a6c data\nightlights\loot_table\blocks\modern_light_10.json
 630b77805cd4baa2d82d91889e3578778f81c54b data\nightlights\loot_table\blocks\modern_light_1_dark.json
 6566fc31449143cd6d079cb78674dbb600676eb2 data\nightlights\loot_table\blocks\medieval_light_8.json
 7c638d395c7b576f1b06df46ccc52472fd08799c data\nightlights\loot_table\blocks\modern_light_9_dark.json

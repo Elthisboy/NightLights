@@ -119,6 +119,7 @@
   "lore.nightlights.dimmable_cycle": "Right-click to step through 4 brightness levels",
   "lore.nightlights.dimmable_off": "Sneak-click to turn it off",
   "lore.nightlights.dyeable": "Click it with any dye to colour it",
+  "lore.nightlights.dyeable_craft": "Or dye it with any dye on a crafting table",
   "lore.nightlights.emergency_auto": "Turns itself on when hostile mobs come near",
   "lore.nightlights.emergency_mode": "Sneak-click to switch to manual",
   "lore.nightlights.light_level": "Light level %s",

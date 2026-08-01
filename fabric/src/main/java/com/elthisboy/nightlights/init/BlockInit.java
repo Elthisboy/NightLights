@@ -36,7 +36,7 @@ public class BlockInit {
 
     public static final Block MODERN_LIGHT_10 = registerWithLore("modern_light_10",
             new ModernLight10(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),
-            Lore.electricLight(15));
+            Lore.electricLight(15, true));
 
     public static final Block WOODEN_LAMP_GREEN = registerWithLore("wooden_lamp_green",
             new WoodenLamp(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion()),

@@ -69,6 +69,17 @@ public class DyeableNightLightBlock extends NightLightBlock {
     @Override
     public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                            Player player, InteractionHand hand, BlockHitResult hit) {
+        return tryDye(stack, state, level, pos, player);
+    }
+
+    /**
+     * Aplica el tinte que el jugador tiene en la mano, si es que trae uno.
+     *
+     * Esta suelto para que lo puedan usar bloques que no heredan de aca, como
+     * el tubo de neon, que tiene su propia clase por las tiras del borde.
+     */
+    public static ItemInteractionResult tryDye(ItemStack stack, BlockState state, Level level,
+                                               BlockPos pos, Player player) {
         if (!(stack.getItem() instanceof DyeItem dye)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
@@ -84,6 +95,30 @@ public class DyeableNightLightBlock extends NightLightBlock {
             }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    /**
+     * Si un bloque se puede teñir.
+     *
+     * Se pregunta por la property y no por la clase: asi cualquier bloque que
+     * la lleve entra solo en el registro de colores, en las loot tables y en la
+     * receta de teñido, sin tener que anotarlo en tres listas.
+     */
+    public static boolean isDyeable(Block block) {
+        return block.defaultBlockState().hasProperty(COLOR);
+    }
+
+    /**
+     * Todos los bloques teñibles que hay registrados.
+     *
+     * Recorre el registro entero, pero la comparacion es por identidad del
+     * objeto Property, asi que un "color" de otro mod no entra por accidente.
+     * Se llama una vez al arrancar.
+     */
+    public static java.util.List<Block> allDyeable() {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.stream()
+                .filter(DyeableNightLightBlock::isDyeable)
+                .toList();
     }
 
     /** El color que hay que multiplicar por la textura al dibujar el bloque. */

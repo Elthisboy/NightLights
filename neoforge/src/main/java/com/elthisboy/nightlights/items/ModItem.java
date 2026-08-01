@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights.items;
 
 import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
+import com.elthisboy.nightlights.recipe.LightDyeRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
@@ -39,11 +40,17 @@ public class ModItem {
             RECIPE_SERIALIZERS.register("control_copy",
                     () -> new SimpleCraftingRecipeSerializer<>(ControlCopyRecipe::new));
 
+    public static final Supplier<RecipeSerializer<LightDyeRecipe>> LIGHT_DYE =
+            RECIPE_SERIALIZERS.register("light_dye",
+                    () -> new SimpleCraftingRecipeSerializer<>(LightDyeRecipe::new));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
         RECIPE_SERIALIZERS.register(eventBus);
-        // common no conoce DeferredRegister, se le pasa el serializer ya resuelto
-        eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
-                event -> ControlCopyRecipe.SERIALIZER = CONTROL_COPY.get());
+        // common no conoce DeferredRegister, se le pasan los serializers ya resueltos
+        eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class, event -> {
+            ControlCopyRecipe.SERIALIZER = CONTROL_COPY.get();
+            LightDyeRecipe.SERIALIZER = LIGHT_DYE.get();
+        });
     }
 }

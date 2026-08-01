@@ -42,12 +42,28 @@ public class ModernLight10 extends Block implements SimpleWaterloggedBlock, Togg
                 .setValue(NORTH, false)
                 .setValue(SOUTH, false)
                 .setValue(EAST, false)
-                .setValue(WEST, false));
+                .setValue(WEST, false)
+                .setValue(DyeableNightLightBlock.COLOR, DyeableNightLightBlock.DEFAULT));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ACTIVATED, WATERLOGGED, NORTH, SOUTH, EAST, WEST);
+        builder.add(FACING, ACTIVATED, WATERLOGGED, NORTH, SOUTH, EAST, WEST,
+                DyeableNightLightBlock.COLOR);
+    }
+
+    /**
+     * Click con un tinte en la mano lo pinta en vez de encenderlo.
+     *
+     * El blockstate de este bloque es multipart, asi que sumar el color no
+     * obliga a escribir una variante por tinte: el modelo se sigue eligiendo
+     * por los bordes y el color lo pone el tintindex al dibujar.
+     */
+    @Override
+    public net.minecraft.world.ItemInteractionResult useItemOn(
+            net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
+            Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        return DyeableNightLightBlock.tryDye(stack, state, level, pos, player);
     }
 
     @Override

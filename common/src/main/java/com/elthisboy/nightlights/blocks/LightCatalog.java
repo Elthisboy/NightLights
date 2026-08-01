@@ -128,6 +128,7 @@ public enum LightCatalog {
                 : com.elthisboy.nightlights.items.Lore.electricLight(lightLevel);
         if (isDyeable()) {
             lines.add(com.elthisboy.nightlights.items.Lore.line("dyeable"));
+            lines.add(com.elthisboy.nightlights.items.Lore.line("dyeable_craft"));
         }
         return lines;
     }

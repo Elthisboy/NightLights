@@ -1,7 +1,7 @@
 package com.elthisboy.nightlights;
 
-import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -20,17 +20,15 @@ public final class NightLightsColorsNeoForge {
 
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        for (LightCatalog light : LightCatalog.values()) {
-            if (!light.isDyeable()) continue;
-            event.register((state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), light.block());
+        for (Block block : DyeableNightLightBlock.allDyeable()) {
+            event.register((state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), block);
         }
     }
 
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        for (LightCatalog light : LightCatalog.values()) {
-            if (!light.isDyeable()) continue;
-            event.register((stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack), light.block());
+        for (Block block : DyeableNightLightBlock.allDyeable()) {
+            event.register((stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack), block);
         }
     }
 }

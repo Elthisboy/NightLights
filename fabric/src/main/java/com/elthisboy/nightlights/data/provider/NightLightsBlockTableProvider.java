@@ -35,20 +35,24 @@ public class NightLightsBlockTableProvider extends FabricBlockLootTableProvider 
     }
 
 
+    /** Suelta el bloque, y si es teñible tambien su color. */
+    private void drop(net.minecraft.world.level.block.Block block) {
+        if (DyeableNightLightBlock.isDyeable(block)) {
+            dropKeepingColor(block);
+        } else {
+            dropSelf(block);
+        }
+    }
+
     @Override
     public void generate() {
-        // Todas las luces del catalogo. Las tenibles sueltan su color.
         for (LightCatalog light : LightCatalog.values()) {
-            if (light.isDyeable()) {
-                dropKeepingColor(light.block());
-            } else {
-                dropSelf(light.block());
-            }
+            drop(light.block());
         }
 
         // Bloques con clase propia
         dropSelf(BlockInit.WALL_SWITCH);
-        dropSelf(BlockInit.MODERN_LIGHT_10);
+        drop(BlockInit.MODERN_LIGHT_10);
         dropSelf(BlockInit.WOODEN_LAMP_RED);
         dropSelf(BlockInit.WOODEN_LAMP_BLUE);
         dropSelf(BlockInit.WOODEN_LAMP_GREEN);

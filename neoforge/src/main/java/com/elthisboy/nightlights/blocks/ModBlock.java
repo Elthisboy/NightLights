@@ -48,7 +48,7 @@ public class ModBlock {
             () -> new WallSwitch(light()), () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence"));
 
     public static final DeferredBlock<Block> MODERN_LIGHT_10 = registerWithLore("modern_light_10",
-            () -> new ModernLight10(light()), () -> Lore.electricLight(15));
+            () -> new ModernLight10(light()), () -> Lore.electricLight(15, true));
 
     public static final DeferredBlock<Block> WOODEN_LAMP_GREEN = registerWithLore("wooden_lamp_green", () -> new WoodenLamp(light()), () -> Lore.of("toggle"));
     public static final DeferredBlock<Block> WOODEN_LAMP_RED   = registerWithLore("wooden_lamp_red",   () -> new WoodenLamp(light()), () -> Lore.of("toggle"));

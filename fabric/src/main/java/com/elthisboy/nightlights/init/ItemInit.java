@@ -4,6 +4,7 @@ import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.items.custom.Cable;
 import com.elthisboy.nightlights.items.custom.Control;
 import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
+import com.elthisboy.nightlights.recipe.LightDyeRecipe;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import com.elthisboy.nightlights.items.custom.PortableLantern;
 import net.minecraft.core.Registry;
@@ -26,6 +27,11 @@ public class ItemInit {
                 BuiltInRegistries.RECIPE_SERIALIZER,
                 NightLights.id("control_copy"),
                 new SimpleCraftingRecipeSerializer<>(ControlCopyRecipe::new));
+
+        LightDyeRecipe.SERIALIZER = Registry.register(
+                BuiltInRegistries.RECIPE_SERIALIZER,
+                NightLights.id("light_dye"),
+                new SimpleCraftingRecipeSerializer<>(LightDyeRecipe::new));
     }
 
     public static <T extends Item> T register(String name, T item){

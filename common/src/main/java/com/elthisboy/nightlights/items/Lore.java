@@ -26,11 +26,19 @@ public final class Lore {
 
     /** Descripcion de una luz electrica: se prende, la manejan los switches y tiene canal. */
     public static List<Component> electricLight(int lightLevel) {
+        return electricLight(lightLevel, false);
+    }
+
+    public static List<Component> electricLight(int lightLevel, boolean dyeable) {
         List<Component> lines = new ArrayList<>();
         lines.add(accent("light_level", lightLevel));
         lines.add(line("toggle"));
         lines.add(line("switchable"));
         lines.add(line("channel"));
+        if (dyeable) {
+            lines.add(line("dyeable"));
+            lines.add(line("dyeable_craft"));
+        }
         return lines;
     }
 

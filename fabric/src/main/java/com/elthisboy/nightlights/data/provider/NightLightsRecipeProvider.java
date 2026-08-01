@@ -4,6 +4,7 @@ import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.data.CommonTags;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
+import com.elthisboy.nightlights.recipe.LightDyeRecipe;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.init.ItemInit;
@@ -278,6 +279,10 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
         // ControlCopyRecipe, el JSON solo la habilita.
         SpecialRecipeBuilder.special(ControlCopyRecipe::new)
                 .save(recipeExporter, NightLights.id("control_copy").toString());
+
+        // Teñir una luz sin colocarla: luz teñible + tinte en la mesa.
+        SpecialRecipeBuilder.special(LightDyeRecipe::new)
+                .save(recipeExporter, NightLights.id("light_dye").toString());
 
         //CABLE  (uno solo: guarda a que switch esta conectando, asi que no apila)
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ItemInit.CABLE)

@@ -1,6 +1,5 @@
 package com.elthisboy.nightlights;
 
-import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.minecraft.world.level.block.Block;
@@ -94,9 +93,7 @@ public class NightLightsClient implements ClientModInitializer {
      * que color usar para cada una.
      */
     private static void registerDyeTints() {
-        for (LightCatalog light : LightCatalog.values()) {
-            if (!light.isDyeable()) continue;
-            Block block = light.block();
+        for (Block block : DyeableNightLightBlock.allDyeable()) {
             ColorProviderRegistry.BLOCK.register(
                     (state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), block);
             ColorProviderRegistry.ITEM.register(

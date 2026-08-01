@@ -1,4 +1,4 @@
-// 1.21.1	2026-08-01T03:48:24.6427009	Night Lights/Recipes
+// 1.21.1	2026-08-01T04:08:27.9505293	Night Lights/Recipes
 3460430202cd3001e67c021223565ff62cf9ba93 data\nightlights\recipe\medieval_light_4.json
 f4abd8ff64b3c44841e603c979dcd66076c75040 data\nightlights\advancement\recipes\decorations\medieval_light_5.json
 e0122ec9936ae59098da63f08ec94415442be462 data\nightlights\advancement\recipes\decorations\modern_light_8.json
@@ -39,8 +39,8 @@ af141be2d12a53a8acb93b757c4d23098f753add data\nightlights\advancement\recipes\de
 2ecfc3d22209e41e4ecc8055c7035d74a6a0cceb data\nightlights\advancement\recipes\decorations\modern_light_9_dark.json
 d0527ae03c17fb6c56f4123feca74527f2272778 data\nightlights\recipe\medieval_light_3.json
 1be7ed14c37763d701fff7b298bed01cfcfe32ac data\nightlights\recipe\modern_light_1.json
-954c0a3b3e78dc4676dd1ac80e19d1ffbfad5500 data\nightlights\recipe\modern_light_6_dark.json
 1c2404eae123d6e9085ec228a4ededa742763c3e data\nightlights\advancement\recipes\decorations\modern_light_6.json
+954c0a3b3e78dc4676dd1ac80e19d1ffbfad5500 data\nightlights\recipe\modern_light_6_dark.json
 dc7db134c800f02d5279d2a19792029994394f07 data\nightlights\recipe\light_sensor.json
 5c244fa1681471f9e4b93885c132fdec4c8c0ab2 data\nightlights\recipe\medieval_light_7.json
 6a2d6e11b6ca5dcbd80023150fe74b5f06417af4 data\nightlights\advancement\recipes\decorations\modern_light_4_dark.json
@@ -49,6 +49,7 @@ dc7db134c800f02d5279d2a19792029994394f07 data\nightlights\recipe\light_sensor.js
 c5bb06d229ed790fe3a06a890eb0c1a0de345d3e data\nightlights\advancement\recipes\decorations\modern_light_5.json
 2606c4056db7908da6a2c9c41312711da3acca58 data\nightlights\recipe\modern_light_7.json
 cc5a322d8a14be3450c438df1a750eae1bf58433 data\nightlights\recipe\wall_switch.json
+005133ca2cdcc2d9ce2286c7c0f21ea6b1ef1060 data\nightlights\recipe\light_dye.json
 a763efad97b7d926c56248cb82e05bff5c99368b data\nightlights\recipe\modern_light_2.json
 8c9e45e600abd7099aa3973d9322c9914bcc9cd0 data\nightlights\recipe\medieval_light_1.json
 b173fc1a0fcd369d7d601a7e683aa83a36dc388c data\nightlights\recipe\modern_light_9_dark.json
