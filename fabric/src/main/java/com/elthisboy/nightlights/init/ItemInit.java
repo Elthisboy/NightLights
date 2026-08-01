@@ -1,6 +1,7 @@
 package com.elthisboy.nightlights.init;
 
 import com.elthisboy.nightlights.NightLights;
+import com.elthisboy.nightlights.items.custom.Cable;
 import com.elthisboy.nightlights.items.custom.Control;
 import com.elthisboy.nightlights.items.custom.PortableLantern;
 import net.minecraft.core.Registry;
@@ -10,6 +11,9 @@ import net.minecraft.world.item.Item;
 public class ItemInit {
 
     public static final Item CONTROL = register("control", new Control(new Item.Properties().stacksTo(1)));
+
+    /** La herramienta para conectar luces a un Wall Switch. */
+    public static final Item CABLE = register("cable", new Cable(new Item.Properties().stacksTo(1)));
 
     // One lantern — main hand = level 15, off hand = level 10
     public static final Item LANTERN = register("lantern",

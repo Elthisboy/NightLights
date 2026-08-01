@@ -1,0 +1,59 @@
+package com.elthisboy.nightlights.blocks.entity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
+
+import java.util.function.BiConsumer;
+
+/**
+ * Utilidades para recorrer los Wall Switch de los chunks cargados.
+ *
+ * Recorrer block entities es barato: cada chunk guarda su mapa, asi que no hay
+ * que mirar bloques. Por eso tanto el interruptor maestro como el Control
+ * pasan por aca en vez de barrer posiciones.
+ */
+public final class SwitchNetwork {
+
+    private SwitchNetwork() {}
+
+    /** Cuantos chunks alrededor se consideran. Se acota a lo que el servidor tiene cargado. */
+    public static int defaultChunkRadius(ServerLevel level) {
+        return level.getServer().getPlayerList().getViewDistance();
+    }
+
+    /** Corre la accion sobre cada Wall Switch de los chunks cargados alrededor. */
+    public static void forEachSwitch(ServerLevel level, BlockPos center, int chunkRadius,
+                                     BiConsumer<BlockPos, WallSwitchBlockEntity> action) {
+        ChunkPos origin = new ChunkPos(center);
+        for (int cx = origin.x - chunkRadius; cx <= origin.x + chunkRadius; cx++) {
+            for (int cz = origin.z - chunkRadius; cz <= origin.z + chunkRadius; cz++) {
+                LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
+                if (chunk == null) continue;
+                // Copia: la accion puede modificar el mundo
+                for (var entry : java.util.List.copyOf(chunk.getBlockEntities().entrySet())) {
+                    if (entry.getValue() instanceof WallSwitchBlockEntity be) {
+                        action.accept(entry.getKey(), be);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Corre la accion sobre cada luz vinculada a algun switch de los chunks
+     * cargados. Una luz vinculada a dos switches se visita una sola vez.
+     */
+    public static void forEachLinkedLight(ServerLevel level, BlockPos center, int chunkRadius,
+                                          java.util.function.Consumer<BlockPos> action) {
+        java.util.Set<BlockPos> seen = new java.util.HashSet<>();
+        forEachSwitch(level, center, chunkRadius, (pos, be) -> {
+            for (BlockPos light : be.linkedLights()) {
+                if (seen.add(light)) {
+                    action.accept(light);
+                }
+            }
+        });
+    }
+}

@@ -31,19 +31,12 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
     public void generateTranslations(HolderLookup.Provider registryLookup, TranslationBuilder translationBuilder) {
         addText(translationBuilder, ItemGroupInit.NIGHT_LIGHTS_TEXT, "Night Lights Mod");
 
-        // Control: encender y apagar el area
-        translationBuilder.add("item.nightlights.control.activated", "Lights on");
-        translationBuilder.add("item.nightlights.control.deactivated", "Lights off");
-
-        // Control: vincular luces a un switch
-        translationBuilder.add("item.nightlights.control.switch_selected", "Switch selected at %s, %s, %s");
-        translationBuilder.add("item.nightlights.control.no_switch",      "Select a wall switch first");
-        translationBuilder.add("item.nightlights.control.switch_gone",    "That switch is gone");
-        translationBuilder.add("item.nightlights.control.linked",         "Light linked (%s total)");
-        translationBuilder.add("item.nightlights.control.unlinked",       "Light unlinked (%s left)");
-        translationBuilder.add("item.nightlights.control.tip.use",       "Right-click air: toggle nearby lights");
-        translationBuilder.add("item.nightlights.control.tip.link",      "Right-click a switch, then lights, to link them");
-        translationBuilder.add("item.nightlights.control.tip.selected",  "Selected switch: %s, %s, %s");
+        // Control: prender y apagar a distancia
+        translationBuilder.add("item.nightlights.control.activated",       "%s lights on");
+        translationBuilder.add("item.nightlights.control.deactivated",     "%s lights off");
+        translationBuilder.add("item.nightlights.control.nothing_linked",  "No wired lights nearby");
+        translationBuilder.add("item.nightlights.control.tip.use",         "Right-click to turn wired lights on or off");
+        translationBuilder.add("item.nightlights.control.tip.linked_only", "Only affects lights wired to a switch");
 
         // Lineas de descripcion de los items
         translationBuilder.add("lore.nightlights.light_level",     "Light level %s");
@@ -78,6 +71,20 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
 
         //.................................................ITEMS................................................
         translationBuilder.add(ItemInit.CONTROL, "Control");
+        translationBuilder.add(ItemInit.CABLE, "Wiring Cable");
+
+        // Cable: conectar luces a un switch
+        translationBuilder.add("item.nightlights.cable.mode_on",    "Wiring mode on: %s linked, reach %s blocks");
+        translationBuilder.add("item.nightlights.cable.mode_off",   "Wiring mode off");
+        translationBuilder.add("item.nightlights.cable.no_switch",  "Sneak-click a wall switch first");
+        translationBuilder.add("item.nightlights.cable.switch_gone","That switch is gone");
+        translationBuilder.add("item.nightlights.cable.too_far",    "Out of reach, the switch reaches %s blocks");
+        translationBuilder.add("item.nightlights.cable.linked",     "Light wired (%s total)");
+        translationBuilder.add("item.nightlights.cable.unlinked",   "Light unwired (%s left)");
+        translationBuilder.add("item.nightlights.cable.tip.start",  "Sneak-click a wall switch to start wiring");
+        translationBuilder.add("item.nightlights.cable.tip.active", "Wiring to the switch at %s, %s, %s");
+        translationBuilder.add("item.nightlights.cable.tip.exit",   "Sneak-click the air to stop");
+        translationBuilder.add("item.nightlights.cable.tip.reach",  "Reach comes from the switch's own range");
 
         //.................................................BLOCKS................................................
         translationBuilder.add(BlockInit.WALL_SWITCH, "Wall Switch");

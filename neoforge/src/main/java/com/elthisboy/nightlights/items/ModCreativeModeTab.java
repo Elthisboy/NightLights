@@ -23,6 +23,7 @@ public class ModCreativeModeTab {
                     .displayItems((params, output) -> {
                         // Items
                         output.accept(ModItem.CONTROL.get());
+                        output.accept(ModItem.CABLE.get());
                         output.accept(ModItem.LANTERN.get());
 
                         // Switch y sensores

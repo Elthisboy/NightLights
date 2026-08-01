@@ -260,6 +260,15 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(Blocks.REDSTONE_BLOCK), has(Blocks.REDSTONE_BLOCK))
                 .save(recipeExporter);
 
+        //CABLE  (uno solo: guarda a que switch esta conectando, asi que no apila)
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ItemInit.CABLE)
+                .define('R', Items.REDSTONE)
+                .define('C', Items.COPPER_INGOT)
+                .pattern("RCR")
+                .unlockedBy(getHasName(Items.REDSTONE), has(Items.REDSTONE))
+                .unlockedBy(getHasName(Items.COPPER_INGOT), has(Items.COPPER_INGOT))
+                .save(recipeExporter);
+
         //WALL_SWITCH
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, BlockInit.WALL_SWITCH)
                 .define('L', Items.LEVER)

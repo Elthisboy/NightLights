@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.blocks.entity.SwitchNetwork;
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.network.ClientHooks;
@@ -98,13 +99,15 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
             return InteractionResult.SUCCESS;
         }
 
-        // Click normal: prende o apaga y propaga
+        // Click normal: prende o apaga, propaga y arrastra a su grupo
         if (level instanceof ServerLevel serverLevel) {
             BlockState newState = state.cycle(ACTIVATED);
+            boolean on = newState.getValue(ACTIVATED);
             level.setBlock(pos, newState, 3);
             level.playSound(null, pos, SoundEvents.LEVER_CLICK,
-                    SoundSource.BLOCKS, 0.3F, newState.getValue(ACTIVATED) ? 0.6F : 0.5F);
-            propagate(serverLevel, pos, newState.getValue(ACTIVATED), state.getValue(CHANNEL));
+                    SoundSource.BLOCKS, 0.3F, on ? 0.6F : 0.5F);
+            propagate(serverLevel, pos, on);
+            mirrorToGroup(serverLevel, pos, state.getValue(CHANNEL), on);
         }
         return InteractionResult.SUCCESS;
     }
@@ -123,7 +126,9 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
                 boolean target = mode.apply(powered, state.getValue(ACTIVATED));
 
                 if (target != state.getValue(ACTIVATED)) {
-                    propagate(serverLevel, pos, target, state.getValue(CHANNEL));
+                    level.setBlock(pos, level.getBlockState(pos).setValue(ACTIVATED, target), 3);
+                    propagate(serverLevel, pos, target);
+                    mirrorToGroup(serverLevel, pos, state.getValue(CHANNEL), target);
                 }
             }
         }
@@ -132,17 +137,17 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     /**
      * Enciende o apaga las luces que controla este switch.
      *
-     * Si tiene luces vinculadas a mano trabaja solo sobre esa lista, que es una
-     * consulta directa en vez de un barrido. Si no tiene ninguna cae al cubo por
-     * radio de siempre, asi que los switches ya colocados siguen funcionando.
+     * Si tiene luces conectadas con el cable trabaja solo sobre esa lista, que
+     * es una consulta directa en vez de un barrido. Si no tiene ninguna cae al
+     * cubo por radio, asi que un switch recien puesto ya hace algo.
      */
-    private void propagate(ServerLevel level, BlockPos switchPos, boolean activate, int switchChannel) {
+    private void propagate(ServerLevel level, BlockPos switchPos, boolean activate) {
         WallSwitchBlockEntity be = level.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity w ? w : null;
 
         if (be != null && be.hasLinks()) {
             be.pruneLinks(pos -> level.getBlockState(pos).getBlock() instanceof ToggleableBlock);
             for (BlockPos target : List.copyOf(be.linkedLights())) {
-                apply(level, target, activate, switchChannel);
+                apply(level, target, activate);
             }
             return;
         }
@@ -152,24 +157,42 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
                 switchPos.offset(-radius, -radius, -radius),
                 switchPos.offset(radius, radius, radius))) {
             if (targetPos.equals(switchPos)) continue;
-            apply(level, targetPos.immutable(), activate, switchChannel);
+            apply(level, targetPos.immutable(), activate);
         }
     }
 
     /** Aplica el cambio a una posicion, si ahi hay una luz que corresponda. */
-    private static void apply(ServerLevel level, BlockPos pos, boolean activate, int switchChannel) {
+    private static void apply(ServerLevel level, BlockPos pos, boolean activate) {
         BlockState targetState = level.getBlockState(pos);
         if (!(targetState.getBlock() instanceof ToggleableBlock toggleable)) return;
-        // Las velas no responden a controles
+        // Las velas se prenden a mano
         if (targetState.getBlock() instanceof AbstractCandleLight) return;
-
-        // Canal 0 en el switch: controla todas las luces
-        // Canal 1-8: solo las del mismo canal, y las que estan en canal 0
-        if (targetState.hasProperty(AbstractNightLight.CHANNEL)) {
-            int lightChannel = targetState.getValue(AbstractNightLight.CHANNEL);
-            if (switchChannel != 0 && lightChannel != 0 && lightChannel != switchChannel) return;
-        }
         toggleable.toggleState(level, pos, targetState, activate);
+    }
+
+    /**
+     * Arrastra al resto del grupo.
+     *
+     * El canal agrupa switches: los que comparten canal 1-8 se espejan, asi que
+     * accionar uno mueve todos y cada uno acciona sus propias luces. Es como
+     * tener el mismo circuito con varios interruptores, igual que en una casa.
+     *
+     * El canal 0 significa "sin grupo" y no arrastra a nadie.
+     */
+    private static void mirrorToGroup(ServerLevel level, BlockPos origin, int channel, boolean activate) {
+        if (channel == 0) return;
+
+        SwitchNetwork.forEachSwitch(level, origin, SwitchNetwork.defaultChunkRadius(level), (pos, be) -> {
+            if (pos.equals(origin)) return;
+            BlockState state = level.getBlockState(pos);
+            if (!(state.getBlock() instanceof WallSwitch other)) return;
+            if (!state.hasProperty(CHANNEL) || state.getValue(CHANNEL) != channel) return;
+            if (state.getValue(ACTIVATED) == activate) return;
+
+            level.setBlock(pos, state.setValue(ACTIVATED, activate), 3);
+            // Sin volver a espejar: ya estamos recorriendo todo el grupo
+            other.propagate(level, pos, activate);
+        });
     }
 
     @Override

@@ -21,6 +21,7 @@ public class ItemGroupInit {
                     .displayItems((displayContext, entries) -> {
                         // Items
                         entries.accept(ItemInit.CONTROL);
+                        entries.accept(ItemInit.CABLE);
                         entries.accept(ItemInit.LANTERN);
 
                         // Switch y sensores
