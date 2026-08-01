@@ -31,11 +31,15 @@ import java.util.List;
 /**
  * El cable: la herramienta para conectar luces a un Wall Switch.
  *
- * Shift+click en un switch entra en modo vinculacion y ahi se queda: podes
- * conectar todas las luces que quieras, una por click, mientras esten dentro
- * del alcance que el switch tiene configurado en su menu.
+ * Con el cable en la mano alcanza con hacer click normal: click en un switch
+ * entra en modo vinculacion y ahi se queda, y despues cada click en una luz la
+ * conecta o la desconecta, mientras este dentro del alcance que el switch tiene
+ * configurado en su menu.
  *
- * Shift+click al aire sale del modo.
+ * Shift+click sale del modo, apuntando a donde sea.
+ *
+ * Mientras el cable esta en la mano principal, las luces y los switches no
+ * responden al click normal: se entiende que estas cableando, no encendiendo.
  *
  * Una vez conectada, la distancia deja de importar: el alcance solo limita
  * hasta donde llega el cable al momento de conectar.
@@ -46,6 +50,17 @@ public class Cable extends Item {
 
     public Cable(Properties settings) {
         super(settings);
+    }
+
+    /**
+     * Si el jugador esta cableando ahora mismo.
+     *
+     * Lo miran las luces y los switches para dejar pasar el click en vez de
+     * encenderse. Solo cuenta la mano principal: con el cable guardado en la
+     * secundaria todo se sigue usando normal.
+     */
+    public static boolean isHolding(Player player) {
+        return player.getMainHandItem().getItem() instanceof Cable;
     }
 
     // ── Entrar y salir del modo ───────────────────────────────────────────────
@@ -77,8 +92,17 @@ public class Cable extends Item {
         ItemStack stack = ctx.getItemInHand();
         BlockState state = serverLevel.getBlockState(pos);
 
-        // Shift+click en un switch: entrar en modo vinculacion con ese switch
-        if (player.isShiftKeyDown() && state.getBlock() instanceof WallSwitch) {
+        // Shift+click apuntando a lo que sea: salir del modo
+        if (player.isShiftKeyDown()) {
+            if (getLinkingSwitch(stack) == null) return InteractionResult.PASS;
+            clearLinkingSwitch(stack);
+            player.displayClientMessage(
+                    Component.translatable("item.nightlights.cable.mode_off"), true);
+            return InteractionResult.SUCCESS;
+        }
+
+        // Click en un switch: entrar en modo vinculacion con ese switch
+        if (state.getBlock() instanceof WallSwitch) {
             if (!(serverLevel.getBlockEntity(pos) instanceof WallSwitchBlockEntity be)) {
                 return InteractionResult.PASS;
             }

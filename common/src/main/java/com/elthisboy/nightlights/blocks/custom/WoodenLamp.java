@@ -90,6 +90,12 @@ public class WoodenLamp extends Block implements SimpleWaterloggedBlock {
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // Con el cable en la mano el click es para cablear, no para accionar:
+        // dejarlo pasar hace que lo atienda el item.
+        if (com.elthisboy.nightlights.items.custom.Cable.isHolding(player)) {
+            return InteractionResult.PASS;
+        }
+
         if (!level.isClientSide()) {
             BlockState newState = state.cycle(ACTIVATED);  // Cambia el estado de "ACTIVATED"
             level.setBlock(pos, newState, 3);              // Actualiza el bloque en el mundo

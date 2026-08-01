@@ -84,6 +84,12 @@ public class LightSensor extends AbstractNightLight {
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // Con el cable en la mano el click es para cablear, no para accionar:
+        // dejarlo pasar hace que lo atienda el item.
+        if (com.elthisboy.nightlights.items.custom.Cable.isHolding(player)) {
+            return InteractionResult.PASS;
+        }
+
         if (!level.isClientSide() && player.isShiftKeyDown()) {
             boolean newMode = !state.getValue(DARK_MODE);
             level.setBlock(pos, state.setValue(DARK_MODE, newMode), 3);

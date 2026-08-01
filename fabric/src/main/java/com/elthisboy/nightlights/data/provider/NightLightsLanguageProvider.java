@@ -94,7 +94,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("lore.nightlights.candle_ignores",  "Switches don't affect it");
         translationBuilder.add("lore.nightlights.switch_toggle",   "Right-click to toggle its lights");
         translationBuilder.add("lore.nightlights.switch_menu",     "Sneak-click to open its settings");
-        translationBuilder.add("lore.nightlights.switch_link",     "Link lights to it with the Control");
+        translationBuilder.add("lore.nightlights.switch_link",     "Right-click it with a Cable to pick its lights");
         translationBuilder.add("lore.nightlights.switch_sequence", "Set a delay to light them one by one");
         translationBuilder.add("lore.nightlights.dimmable_cycle",  "Right-click to step through 4 brightness levels");
         translationBuilder.add("lore.nightlights.dimmable_off",    "Sneak-click to turn it off");
@@ -126,14 +126,14 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         // Cable: conectar luces a un switch
         translationBuilder.add("item.nightlights.cable.mode_on",    "Wiring mode on: %s linked, reach %s blocks");
         translationBuilder.add("item.nightlights.cable.mode_off",   "Wiring mode off");
-        translationBuilder.add("item.nightlights.cable.no_switch",  "Sneak-click a wall switch first");
+        translationBuilder.add("item.nightlights.cable.no_switch",  "Right-click a wall switch first");
         translationBuilder.add("item.nightlights.cable.switch_gone","That switch is gone");
         translationBuilder.add("item.nightlights.cable.too_far",    "Out of reach, the switch reaches %s blocks");
         translationBuilder.add("item.nightlights.cable.linked",     "Light wired (%s total)");
         translationBuilder.add("item.nightlights.cable.unlinked",   "Light unwired (%s left)");
-        translationBuilder.add("item.nightlights.cable.tip.start",  "Sneak-click a wall switch to start wiring");
+        translationBuilder.add("item.nightlights.cable.tip.start",  "Right-click a wall switch to start wiring");
         translationBuilder.add("item.nightlights.cable.tip.active", "Wiring to the switch at %s, %s, %s");
-        translationBuilder.add("item.nightlights.cable.tip.exit",   "Sneak-click the air to stop");
+        translationBuilder.add("item.nightlights.cable.tip.exit",   "Sneak-click to stop wiring");
         translationBuilder.add("item.nightlights.cable.tip.reach",  "Reach comes from the switch's own range");
 
         //.................................................BLOCKS................................................

@@ -81,6 +81,12 @@ public class EmergencyLight extends AbstractNightLight {
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // Con el cable en la mano el click es para cablear, no para accionar:
+        // dejarlo pasar hace que lo atienda el item.
+        if (com.elthisboy.nightlights.items.custom.Cable.isHolding(player)) {
+            return InteractionResult.PASS;
+        }
+
         if (!level.isClientSide()) {
             if (player.isShiftKeyDown()) {
                 // Shift+click: alternar modo automatico / manual

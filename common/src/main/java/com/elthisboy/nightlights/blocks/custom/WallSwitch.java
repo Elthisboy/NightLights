@@ -89,6 +89,12 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        // Con el cable en la mano el click es para cablear, no para accionar:
+        // dejarlo pasar hace que lo atienda el item.
+        if (com.elthisboy.nightlights.items.custom.Cable.isHolding(player)) {
+            return InteractionResult.PASS;
+        }
+
         // Agachado abre la pantalla de configuracion. Solo en el cliente: la
         // pantalla se pide por ClientHooks, que en un servidor dedicado es un
         // no-op y no carga ninguna clase de render.
