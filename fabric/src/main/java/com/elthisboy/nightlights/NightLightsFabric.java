@@ -17,6 +17,7 @@ public class NightLightsFabric implements ModInitializer {
     public void onInitialize() {
         NightLights.LOGGER.info("Loading...");
         NightLightsConfig.load(FabricLoader.getInstance().getConfigDir());
+        NightLightsNetworkFabric.register();
         ItemInit.load();
         BlockInit.load();
         ItemGroupInit.load();

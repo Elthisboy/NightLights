@@ -2,6 +2,7 @@ package com.elthisboy.nightlights.blocks.custom;
 
 import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.config.NightLightsConfig;
+import com.elthisboy.nightlights.network.ClientHooks;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -87,22 +88,23 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
 
     @Override
     public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel serverLevel) {
-            if (player.isShiftKeyDown()) {
-                // Shift+Click: cycle channel
-                int next = (state.getValue(CHANNEL) + 1) % 9;
-                level.setBlock(pos, state.setValue(CHANNEL, next), 3);
-                player.displayClientMessage(Component.translatable(next == 0
-                    ? "block.nightlights.channel.none"
-                    : "block.nightlights.channel.set", next), true);
-            } else {
-                // Normal click: toggle and propagate
-                BlockState newState = state.cycle(ACTIVATED);
-                level.setBlock(pos, newState, 3);
-                level.playSound(null, pos, SoundEvents.LEVER_CLICK,
-                        SoundSource.BLOCKS, 0.3F, newState.getValue(ACTIVATED) ? 0.6F : 0.5F);
-                propagate(serverLevel, pos, newState.getValue(ACTIVATED), state.getValue(CHANNEL));
+        // Agachado abre la pantalla de configuracion. Solo en el cliente: la
+        // pantalla se pide por ClientHooks, que en un servidor dedicado es un
+        // no-op y no carga ninguna clase de render.
+        if (player.isShiftKeyDown()) {
+            if (level.isClientSide()) {
+                ClientHooks.openWallSwitchScreen.accept(pos.immutable());
             }
+            return InteractionResult.SUCCESS;
+        }
+
+        // Click normal: prende o apaga y propaga
+        if (level instanceof ServerLevel serverLevel) {
+            BlockState newState = state.cycle(ACTIVATED);
+            level.setBlock(pos, newState, 3);
+            level.playSound(null, pos, SoundEvents.LEVER_CLICK,
+                    SoundSource.BLOCKS, 0.3F, newState.getValue(ACTIVATED) ? 0.6F : 0.5F);
+            propagate(serverLevel, pos, newState.getValue(ACTIVATED), state.getValue(CHANNEL));
         }
         return InteractionResult.SUCCESS;
     }

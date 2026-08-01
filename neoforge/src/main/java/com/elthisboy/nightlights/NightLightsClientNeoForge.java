@@ -2,7 +2,10 @@ package com.elthisboy.nightlights;
 
 import com.elthisboy.nightlights.blocks.ModBlock;
 import com.elthisboy.nightlights.blocks.custom.LightSource;
+import com.elthisboy.nightlights.client.WallSwitchScreen;
 import com.elthisboy.nightlights.config.NightLightsConfig;
+import com.elthisboy.nightlights.network.ClientHooks;
+import net.neoforged.neoforge.network.PacketDistributor;
 import com.elthisboy.nightlights.items.custom.PortableLantern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -39,6 +42,11 @@ public class NightLightsClientNeoForge {
     private static boolean  initialized      = false;
 
     private static void init() {
+        // Enganches que common usa sin conocer clases de cliente
+        ClientHooks.openWallSwitchScreen = pos ->
+                Minecraft.getInstance().setScreen(new WallSwitchScreen(pos));
+        ClientHooks.sendToServer = payload -> PacketDistributor.sendToServer(payload);
+
         hasDynamicLights = ModList.get().isLoaded("lambdynlights");
         if (hasDynamicLights) {
             NightLights.LOGGER.info("[NightLights] LambDynamicLights detected - using dynamic lighting for lantern.");

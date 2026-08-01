@@ -62,7 +62,16 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("lore.nightlights.sensor_auto",     "Turns nearby lights on by itself");
         translationBuilder.add("lore.nightlights.sensor_mode",     "Sneak-click to switch between night and darkness");
 
-        // Wall switch: modos de redstone
+        // Pantalla del wall switch
+        translationBuilder.add("gui.nightlights.wall_switch.title",        "Wall switch");
+        translationBuilder.add("gui.nightlights.wall_switch.channel",      "Channel");
+        translationBuilder.add("gui.nightlights.wall_switch.channel_all",  "Controls every light in range");
+        translationBuilder.add("gui.nightlights.wall_switch.channel_only", "Only lights on channel %s or 0");
+        translationBuilder.add("gui.nightlights.wall_switch.radius",       "Range: %s blocks");
+        translationBuilder.add("gui.nightlights.wall_switch.redstone",     "Redstone");
+        translationBuilder.add("gui.nightlights.wall_switch.clear_links",  "Unlink all (%s)");
+        translationBuilder.add("gui.nightlights.wall_switch.linked",       "%s lights linked, range ignored");
+        translationBuilder.add("gui.nightlights.wall_switch.no_links",     "No linked lights, using %s block range");
         translationBuilder.add("gui.nightlights.wall_switch.redstone.follow", "Follow signal");
         translationBuilder.add("gui.nightlights.wall_switch.redstone.invert", "Invert signal");
         translationBuilder.add("gui.nightlights.wall_switch.redstone.ignore", "Ignore redstone");

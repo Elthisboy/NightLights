@@ -1,5 +1,8 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.client.WallSwitchScreen;
+import com.elthisboy.nightlights.network.ClientHooks;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import com.elthisboy.nightlights.blocks.custom.LightSource;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.elthisboy.nightlights.init.BlockInit;
@@ -30,6 +33,11 @@ public class NightLightsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        // Enganches que common usa sin conocer clases de cliente
+        ClientHooks.openWallSwitchScreen = pos ->
+                Minecraft.getInstance().setScreen(new WallSwitchScreen(pos));
+        ClientHooks.sendToServer = ClientPlayNetworking::send;
+
         hasDynamicLights = FabricLoader.getInstance().isModLoaded("lambdynlights");
 
         if (hasDynamicLights) {
