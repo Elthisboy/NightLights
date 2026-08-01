@@ -22,7 +22,10 @@ public class ItemGroupInit {
                         // Items
                         entries.accept(ItemInit.CONTROL);
                         entries.accept(ItemInit.CABLE);
-                        entries.accept(ItemInit.LANTERN);
+                        // El Portable Lantern queda fuera del creativo: no tiene
+                        // textura propia ni receta, y su iluminacion depende de un
+                        // truco que escribe bloques en el mundo del cliente. Sigue
+                        // registrado para no romper mundos donde ya exista uno.
 
                         // Switch y sensores
                         entries.accept(BlockInit.WALL_SWITCH);

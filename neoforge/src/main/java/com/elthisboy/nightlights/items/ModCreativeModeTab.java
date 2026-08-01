@@ -24,7 +24,10 @@ public class ModCreativeModeTab {
                         // Items
                         output.accept(ModItem.CONTROL.get());
                         output.accept(ModItem.CABLE.get());
-                        output.accept(ModItem.LANTERN.get());
+                        // El Portable Lantern queda fuera del creativo: no tiene
+                        // textura propia ni receta, y su iluminacion depende de un
+                        // truco que escribe bloques en el mundo del cliente. Sigue
+                        // registrado para no romper mundos donde ya exista uno.
 
                         // Switch y sensores
                         output.accept(ModBlock.WALL_SWITCH.get());
