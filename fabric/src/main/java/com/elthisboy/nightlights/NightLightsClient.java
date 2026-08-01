@@ -4,6 +4,8 @@ import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.minecraft.world.level.block.Block;
 import com.elthisboy.nightlights.client.BlockInfoOverlay;
+import com.elthisboy.nightlights.client.EmissiveModel;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import com.elthisboy.nightlights.client.WallSwitchScreen;
 import com.elthisboy.nightlights.network.ClientHooks;
@@ -44,6 +46,7 @@ public class NightLightsClient implements ClientModInitializer {
         ClientHooks.sendToServer = ClientPlayNetworking::send;
 
         registerDyeTints();
+        registerEmissiveModels();
 
         // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
         BlockInfoOverlay.suppressed =
@@ -96,10 +99,38 @@ public class NightLightsClient implements ClientModInitializer {
         for (Block block : DyeableNightLightBlock.allDyeable()) {
             var fallback = DyeableNightLightBlock.defaultColorOf(block);
             ColorProviderRegistry.BLOCK.register(
-                    (state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), block);
+                    (state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state, tintIndex), block);
             ColorProviderRegistry.ITEM.register(
-                    (stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack, fallback), block);
+                    (stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack, fallback, tintIndex), block);
         }
+    }
+
+    /**
+     * Envuelve los modelos del mod para que su parte encendida brille.
+     *
+     * Se envuelven todos los del namespace y no solo los encendidos: la
+     * transformacion solo toca las caras marcadas, asi que envolver de mas no
+     * cambia nada de lo que se ve, y evita mantener una lista de nombres al dia.
+     */
+    private static void registerEmissiveModels() {
+        if (!EmissiveModel.prepare()) {
+            NightLights.LOGGER.info("[NightLights] No renderer available — lights will render without glow.");
+            return;
+        }
+
+        ModelLoadingPlugin.register(plugin -> plugin.modifyModelAfterBake().register((model, context) -> {
+            if (model == null) return null;
+
+            // Segun de donde venga el modelo llega uno de los dos ids, nunca ambos:
+            // resourceId si salio de un JSON suelto, topLevelId si salio de un blockstate
+            var resourceId = context.resourceId();
+            var topLevelId = context.topLevelId();
+            String namespace = resourceId != null ? resourceId.getNamespace()
+                    : topLevelId != null ? topLevelId.id().getNamespace()
+                    : null;
+
+            return NightLights.MOD_ID.equals(namespace) ? new EmissiveModel(model) : model;
+        }));
     }
 
     // ── Block-swap fallback (only used without LambDynamicLights) ─────────────────

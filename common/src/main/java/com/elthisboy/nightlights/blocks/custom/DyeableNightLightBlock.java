@@ -128,6 +128,23 @@ public class DyeableNightLightBlock extends NightLightBlock {
     }
 
     /**
+     * Igual, pero respetando que la cara pida no ser teñida.
+     *
+     * Las caras del panel encendido llevan tintindex propio para marcarse como
+     * emissive; ahi hay que devolver blanco, o el tinte de la carcasa se les
+     * subiria encima y el panel dejaria de verse limpio.
+     */
+    public static int tintOf(BlockState state, int tintIndex) {
+        return com.elthisboy.nightlights.client.TintIndex.isDyed(tintIndex) ? tintOf(state) : -1;
+    }
+
+    /** Lo mismo para el item. */
+    public static int tintOfStack(ItemStack stack, DyeColor fallback, int tintIndex) {
+        return com.elthisboy.nightlights.client.TintIndex.isDyed(tintIndex)
+                ? tintOfStack(stack, fallback) : -1;
+    }
+
+    /**
      * Lo mismo para el item en el inventario.
      *
      * El color viaja en el componente BLOCK_STATE, que es de vanilla: la loot

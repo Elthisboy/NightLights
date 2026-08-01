@@ -21,7 +21,7 @@ public final class NightLightsColorsNeoForge {
     @SubscribeEvent
     public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         for (Block block : DyeableNightLightBlock.allDyeable()) {
-            event.register((state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state), block);
+            event.register((state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state, tintIndex), block);
         }
     }
 
@@ -29,7 +29,7 @@ public final class NightLightsColorsNeoForge {
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         for (Block block : DyeableNightLightBlock.allDyeable()) {
             var fallback = DyeableNightLightBlock.defaultColorOf(block);
-            event.register((stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack, fallback), block);
+            event.register((stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack, fallback, tintIndex), block);
         }
     }
 }
