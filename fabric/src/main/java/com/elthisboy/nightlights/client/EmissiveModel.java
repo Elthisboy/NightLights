@@ -29,12 +29,15 @@ import java.util.function.Supplier;
  */
 public class EmissiveModel extends ForwardingBakedModel {
 
-    /** null si el renderer de turno no ofrece materiales. */
-    private static RenderMaterial emissiveMaterial;
+    /** Se resuelve al primer dibujado, no al arrancar. */
+    private static volatile RenderMaterial emissiveMaterial;
 
     private static final RenderContext.QuadTransform GLOW = quad -> {
-        if (emissiveMaterial != null && TintIndex.isEmissive(quad.colorIndex())) {
-            quad.material(emissiveMaterial);
+        if (!TintIndex.isEmissive(quad.colorIndex())) return true;
+
+        RenderMaterial material = material();
+        if (material != null) {
+            quad.material(material);
         }
         return true;
     };
@@ -44,14 +47,23 @@ public class EmissiveModel extends ForwardingBakedModel {
     }
 
     /**
-     * Prepara el material una sola vez. Devuelve false si no hay renderer, para
-     * que ni valga la pena envolver los modelos.
+     * El material emissive, o null si este renderer no ofrece ninguno.
+     *
+     * Se pide tarde a proposito: cuando corre el inicializador del cliente el
+     * renderer todavia no esta puesto, asi que preguntarle ahi devuelve null
+     * siempre. Recien al dibujar el primer bloque hay uno.
+     *
+     * Si dos hilos entran a la vez, los dos calculan lo mismo y da igual cual
+     * gana.
      */
-    public static boolean prepare() {
+    private static RenderMaterial material() {
+        RenderMaterial cached = emissiveMaterial;
+        if (cached != null) return cached;
+
         Renderer renderer = RendererAccess.INSTANCE.getRenderer();
-        if (renderer == null) return false;
-        emissiveMaterial = renderer.materialFinder().emissive(true).find();
-        return true;
+        if (renderer == null) return null;
+
+        return emissiveMaterial = renderer.materialFinder().emissive(true).find();
     }
 
     @Override

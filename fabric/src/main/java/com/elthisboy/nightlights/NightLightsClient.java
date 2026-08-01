@@ -113,11 +113,6 @@ public class NightLightsClient implements ClientModInitializer {
      * cambia nada de lo que se ve, y evita mantener una lista de nombres al dia.
      */
     private static void registerEmissiveModels() {
-        if (!EmissiveModel.prepare()) {
-            NightLights.LOGGER.info("[NightLights] No renderer available — lights will render without glow.");
-            return;
-        }
-
         ModelLoadingPlugin.register(plugin -> plugin.modifyModelAfterBake().register((model, context) -> {
             if (model == null) return null;
 
