@@ -16,5 +16,6 @@ public class NightLightsDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(NightLightsItemTagProvider::new);
 		pack.addProvider(NightLightsProvider::new);
 		pack.addProvider(NightLightsRecipeProvider::new);
+		pack.addProvider(NightLightsAdvancementProvider::new);
 	}
 }

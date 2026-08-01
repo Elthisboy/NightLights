@@ -19,6 +19,13 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         super(dataOutput, "en_us", registryLookup);
     }
 
+    /** Titulo y descripcion de un logro, que siempre van en par. */
+    private static void advancement(@NotNull TranslationBuilder builder, @NotNull String name,
+                                    @NotNull String title, @NotNull String description) {
+        builder.add("advancements.nightlights." + name + ".title", title);
+        builder.add("advancements.nightlights." + name + ".description", description);
+    }
+
     private static void addText(@NotNull TranslationBuilder builder, @NotNull Component text, @NotNull String value){
         if (text.getContents() instanceof TranslatableContents translatableContents){
             builder.add(translatableContents.getKey(), value);
@@ -43,6 +50,22 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.nightlights.control.tip.use",        "Right-click to turn them on or off");
         translationBuilder.add("item.nightlights.control.tip.link",       "Sneak-click a light to add or remove it");
         translationBuilder.add("item.nightlights.control.tip.clear",      "Sneak-click the air to empty it");
+
+        // Logros
+        advancement(translationBuilder, "root",
+                "Night Lights", "Get your hands on a light that isn't a torch");
+        advancement(translationBuilder, "wall_switch",
+                "Flip the Switch", "Craft a wall switch and stop punching your lamps");
+        advancement(translationBuilder, "cable",
+                "Wire It Up", "Craft a wiring cable and pick exactly which lights a switch controls");
+        advancement(translationBuilder, "control",
+                "Remote Control", "Craft a control and run your lights from across the room");
+        advancement(translationBuilder, "light_sensor",
+                "Sunset Duty", "Craft a light sensor and let it handle the night shift");
+        advancement(translationBuilder, "emergency_light",
+                "Something's Out There", "Craft an emergency light that reacts to hostile mobs");
+        advancement(translationBuilder, "candles",
+                "Old Ways", "Craft a candle light and keep the flint and steel handy");
 
         // Mensajes sueltos
         translationBuilder.add("message.nightlights.dynamic_lights_found",

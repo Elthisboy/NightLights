@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "has_light": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:modern_light_0"
+          },
+          {
+            "items": "nightlights:medieval_light_1"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "description": {
+      "translate": "advancements.nightlights.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "nightlights:modern_light_0"
+    },
+    "title": {
+      "translate": "advancements.nightlights.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_light"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
