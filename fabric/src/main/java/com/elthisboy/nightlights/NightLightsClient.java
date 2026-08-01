@@ -53,7 +53,7 @@ public class NightLightsClient implements ClientModInitializer {
                 client.execute(() -> {
                     if (client.player != null) {
                         client.player.displayClientMessage(
-                            Component.literal("§a[Night Lights] §fLambDynamicLights detected ✔ — lantern emits dynamic light."),
+                            Component.translatable("message.nightlights.dynamic_lights_found"),
                             false
                         );
                     }

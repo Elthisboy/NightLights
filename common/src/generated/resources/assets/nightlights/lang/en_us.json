@@ -56,7 +56,7 @@
   "gui.nightlights.wall_switch.linked": "%s wired lights: channel and range ignored",
   "gui.nightlights.wall_switch.no_links": "No linked lights, using %s block range",
   "gui.nightlights.wall_switch.radius": "Range: %s blocks",
-  "gui.nightlights.wall_switch.redstone": "Redstone",
+  "gui.nightlights.wall_switch.redstone": "Redstone: %s",
   "gui.nightlights.wall_switch.redstone.follow": "Follow signal",
   "gui.nightlights.wall_switch.redstone.ignore": "Ignore redstone",
   "gui.nightlights.wall_switch.redstone.invert": "Invert signal",
@@ -101,5 +101,6 @@
   "lore.nightlights.switch_menu": "Sneak-click to open its settings",
   "lore.nightlights.switch_toggle": "Right-click to toggle its lights",
   "lore.nightlights.switchable": "Controlled by wall switches",
-  "lore.nightlights.toggle": "Right-click to turn on or off"
+  "lore.nightlights.toggle": "Right-click to turn on or off",
+  "message.nightlights.dynamic_lights_found": "§a[Night Lights] §fLambDynamicLights detected — the lantern emits dynamic light."
 }

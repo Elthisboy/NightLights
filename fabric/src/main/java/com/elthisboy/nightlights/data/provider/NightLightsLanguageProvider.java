@@ -44,6 +44,10 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("item.nightlights.control.tip.link",       "Sneak-click a light to add or remove it");
         translationBuilder.add("item.nightlights.control.tip.clear",      "Sneak-click the air to empty it");
 
+        // Mensajes sueltos
+        translationBuilder.add("message.nightlights.dynamic_lights_found",
+                "§a[Night Lights] §fLambDynamicLights detected — the lantern emits dynamic light.");
+
         // Lineas de descripcion de los items
         translationBuilder.add("lore.nightlights.light_level",     "Light level %s");
         translationBuilder.add("lore.nightlights.toggle",          "Right-click to turn on or off");
@@ -67,7 +71,7 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("gui.nightlights.wall_switch.channel_all",  "No circuit: any light in range");
         translationBuilder.add("gui.nightlights.wall_switch.channel_only", "Circuit %s: only lights on that channel");
         translationBuilder.add("gui.nightlights.wall_switch.radius",       "Range: %s blocks");
-        translationBuilder.add("gui.nightlights.wall_switch.redstone",     "Redstone");
+        translationBuilder.add("gui.nightlights.wall_switch.redstone",     "Redstone: %s");
         translationBuilder.add("gui.nightlights.wall_switch.clear_links",  "Unlink all (%s)");
         translationBuilder.add("gui.nightlights.wall_switch.linked",       "%s wired lights: channel and range ignored");
         translationBuilder.add("gui.nightlights.wall_switch.no_links",     "No linked lights, using %s block range");

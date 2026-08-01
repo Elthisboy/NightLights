@@ -13,28 +13,27 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+
+import java.util.List;
 
 /**
  * Pantalla de configuracion del Wall Switch.
  *
  * Lee el estado del BlockEntity, que ya llega sincronizado al cliente, y manda
- * un solo paquete con todo cuando se cierra o cuando se toca algo.
+ * un solo paquete con todo cuando se toca algo.
+ *
+ * El alto del panel se calcula en init a partir de cuantas lineas ocupan los
+ * textos ya traducidos: asi un idioma con frases mas largas no se sale del
+ * recuadro.
  */
 public class WallSwitchScreen extends Screen {
 
-    private static final int PANEL_W = 208;
-    private static final int PANEL_H = 200;
+    private static final int PANEL_W  = 224;
+    private static final int PADDING  = 10;
+    private static final int LINE_H   = 10;
+    private static final int BUTTON_H = 20;
     private static final int CHANNELS = 9;
-
-    // Filas del panel, medidas desde su borde superior
-    private static final int ROW_CHANNEL_LABEL = 26;
-    private static final int ROW_CHANNEL       = 38;
-    private static final int ROW_CHANNEL_HINT  = 62;
-    private static final int ROW_RADIUS        = 78;
-    private static final int ROW_REDSTONE      = 104;
-    private static final int ROW_LINK_STATUS   = 132;
-    private static final int ROW_UNLINK        = 146;
-    private static final int ROW_DONE          = 172;
 
     private static final int COLOR_BORDER = 0xFF000000;
     private static final int COLOR_PANEL  = 0xFF2B2B2B;
@@ -53,6 +52,14 @@ public class WallSwitchScreen extends Screen {
     private final Button[] channelButtons = new Button[CHANNELS];
     private Button redstoneButton;
     private Button clearButton;
+
+    // Calculado en init
+    private int panelH;
+    private int left;
+    private int top;
+    private int yChannelLabel, yChannelRow, yHint, yStatus;
+    private List<FormattedCharSequence> hintLines = List.of();
+    private List<FormattedCharSequence> statusLines = List.of();
 
     public WallSwitchScreen(BlockPos pos) {
         super(Component.translatable("gui.nightlights.wall_switch.title"));
@@ -74,47 +81,89 @@ public class WallSwitchScreen extends Screen {
         redstoneMode = be.redstoneMode();
         linkedCount  = be.linkedLights().size();
 
-        int left = (width - PANEL_W) / 2;
-        int top  = (height - PANEL_H) / 2;
+        int inner = PANEL_W - PADDING * 2;
+        hintLines   = font.split(hintText(), inner);
+        statusLines = font.split(statusText(), inner);
 
-        int inner = PANEL_W - 16;
+        // Alto total a partir del contenido real
+        int y = PADDING;
+        y += LINE_H + 4;                          // titulo
+        yChannelLabel = y;      y += LINE_H + 2;
+        yChannelRow   = y;      y += BUTTON_H + 4;
+        yHint         = y;      y += hintLines.size() * LINE_H + 6;
+        int yRadius   = y;      y += BUTTON_H + 4;
+        int yRedstone = y;      y += BUTTON_H + 6;
+        yStatus       = y;      y += statusLines.size() * LINE_H + 4;
+        int yUnlink   = y;      y += BUTTON_H + 8;
+        int yDone     = y;      y += BUTTON_H + PADDING;
+        panelH = y;
 
-        // Canales 0-8 en una fila
+        left = (width - PANEL_W) / 2;
+        top  = (height - panelH) / 2;
+
+        // Los rows se calcularon relativos al panel: pasarlos a pantalla
+        yChannelLabel += top; yChannelRow += top; yHint += top; yStatus += top;
+        yRadius += top; yRedstone += top; yUnlink += top; yDone += top;
+
         int cellW = inner / CHANNELS;
-        int rowW = cellW * CHANNELS;
-        int rowX = left + (PANEL_W - rowW) / 2;
+        int rowX  = left + (PANEL_W - cellW * CHANNELS) / 2;
         for (int i = 0; i < CHANNELS; i++) {
             int value = i;
             channelButtons[i] = Button.builder(Component.literal(String.valueOf(i)), b -> selectChannel(value))
-                    .bounds(rowX + i * cellW, top + ROW_CHANNEL, cellW - 2, 20)
+                    .bounds(rowX + i * cellW, yChannelRow, cellW - 2, BUTTON_H)
                     .build();
             addRenderableWidget(channelButtons[i]);
         }
 
-        addRenderableWidget(new RadiusSlider(left + 8, top + ROW_RADIUS, inner, 20));
+        addRenderableWidget(new RadiusSlider(left + PADDING, yRadius, inner, BUTTON_H));
 
         redstoneButton = Button.builder(redstoneLabel(), b -> cycleRedstone())
-                .bounds(left + 8, top + ROW_REDSTONE, inner, 20)
+                .bounds(left + PADDING, yRedstone, inner, BUTTON_H)
                 .build();
         addRenderableWidget(redstoneButton);
 
         clearButton = Button.builder(clearLabel(), b -> clearLinks())
-                .bounds(left + 8, top + ROW_UNLINK, inner, 20)
+                .bounds(left + PADDING, yUnlink, inner, BUTTON_H)
                 .build();
         clearButton.active = linkedCount > 0;
         addRenderableWidget(clearButton);
 
         addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> onClose())
-                .bounds(left + PANEL_W / 2 - 40, top + ROW_DONE, 80, 20)
+                .bounds(left + PANEL_W / 2 - 40, yDone, 80, BUTTON_H)
                 .build());
 
         refreshChannelButtons();
+    }
+
+    // ── Textos ────────────────────────────────────────────────────────────────
+
+    private Component hintText() {
+        return channel == 0
+                ? Component.translatable("gui.nightlights.wall_switch.channel_all")
+                : Component.translatable("gui.nightlights.wall_switch.channel_only", channel);
+    }
+
+    private Component statusText() {
+        return linkedCount > 0
+                ? Component.translatable("gui.nightlights.wall_switch.linked", linkedCount)
+                : Component.translatable("gui.nightlights.wall_switch.no_links", radius);
+    }
+
+    /** Una sola clave con marcador, para que el traductor decida el formato. */
+    private Component redstoneLabel() {
+        return Component.translatable("gui.nightlights.wall_switch.redstone",
+                Component.translatable(redstoneMode.translationKey()));
+    }
+
+    private Component clearLabel() {
+        return Component.translatable("gui.nightlights.wall_switch.clear_links", linkedCount);
     }
 
     // ── Acciones ──────────────────────────────────────────────────────────────
 
     private void selectChannel(int value) {
         channel = value;
+        hintLines = font.split(hintText(), PANEL_W - PADDING * 2);
         refreshChannelButtons();
         send();
     }
@@ -130,6 +179,7 @@ public class WallSwitchScreen extends Screen {
         linkedCount = 0;
         clearButton.active = false;
         clearButton.setMessage(clearLabel());
+        statusLines = font.split(statusText(), PANEL_W - PADDING * 2);
         send();
         pendingClear = false;
     }
@@ -145,16 +195,6 @@ public class WallSwitchScreen extends Screen {
         }
     }
 
-    private Component redstoneLabel() {
-        return Component.translatable("gui.nightlights.wall_switch.redstone")
-                .append(": ")
-                .append(Component.translatable(redstoneMode.translationKey()));
-    }
-
-    private Component clearLabel() {
-        return Component.translatable("gui.nightlights.wall_switch.clear_links", linkedCount);
-    }
-
     private WallSwitchBlockEntity blockEntity() {
         var level = Minecraft.getInstance().level;
         return level != null && level.getBlockEntity(pos) instanceof WallSwitchBlockEntity be ? be : null;
@@ -166,38 +206,29 @@ public class WallSwitchScreen extends Screen {
     public void renderBackground(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(gfx, mouseX, mouseY, partialTick);
 
-        int left = (width - PANEL_W) / 2;
-        int top  = (height - PANEL_H) / 2;
-
         // Panel opaco: sin esto el mundo se ve detras y no se lee nada
-        gfx.fill(left - 2, top - 2, left + PANEL_W + 2, top + PANEL_H + 2, COLOR_BORDER);
-        gfx.fill(left - 1, top - 1, left + PANEL_W + 1, top + PANEL_H + 1, COLOR_EDGE);
-        gfx.fill(left, top, left + PANEL_W, top + PANEL_H, COLOR_PANEL);
+        gfx.fill(left - 2, top - 2, left + PANEL_W + 2, top + panelH + 2, COLOR_BORDER);
+        gfx.fill(left - 1, top - 1, left + PANEL_W + 1, top + panelH + 1, COLOR_EDGE);
+        gfx.fill(left, top, left + PANEL_W, top + panelH, COLOR_PANEL);
     }
 
     @Override
     public void render(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
         super.render(gfx, mouseX, mouseY, partialTick);
 
-        int left = (width - PANEL_W) / 2;
-        int top  = (height - PANEL_H) / 2;
-
-        gfx.drawCenteredString(font, title, width / 2, top + 8, 0xFFFFFFFF);
+        gfx.drawCenteredString(font, title, left + PANEL_W / 2, top + PADDING, 0xFFFFFFFF);
 
         gfx.drawString(font, Component.translatable("gui.nightlights.wall_switch.channel"),
-                left + 8, top + ROW_CHANNEL_LABEL, COLOR_LABEL, false);
+                left + PADDING, yChannelLabel, COLOR_LABEL, false);
 
-        // Que hace el canal elegido
-        Component hint = channel == 0
-                ? Component.translatable("gui.nightlights.wall_switch.channel_all")
-                : Component.translatable("gui.nightlights.wall_switch.channel_only", channel);
-        gfx.drawString(font, hint, left + 8, top + ROW_CHANNEL_HINT, COLOR_HINT, false);
+        drawLines(gfx, hintLines, yHint, COLOR_HINT);
+        drawLines(gfx, statusLines, yStatus, COLOR_LABEL);
+    }
 
-        // Estado de las luces vinculadas, en su propia fila
-        Component links = linkedCount > 0
-                ? Component.translatable("gui.nightlights.wall_switch.linked", linkedCount)
-                : Component.translatable("gui.nightlights.wall_switch.no_links", radius);
-        gfx.drawString(font, links, left + 8, top + ROW_LINK_STATUS, COLOR_LABEL, false);
+    private void drawLines(GuiGraphics gfx, List<FormattedCharSequence> lines, int y, int color) {
+        for (int i = 0; i < lines.size(); i++) {
+            gfx.drawString(font, lines.get(i), left + PADDING, y + i * LINE_H, color, false);
+        }
     }
 
     @Override
@@ -205,7 +236,7 @@ public class WallSwitchScreen extends Screen {
         return false;
     }
 
-    /** Slider del alcance. Solo importa cuando el switch no tiene luces vinculadas. */
+    /** Slider del alcance. Solo importa cuando el switch no tiene luces cableadas. */
     private class RadiusSlider extends AbstractSliderButton {
 
         private static final int MIN = 1;
@@ -224,6 +255,7 @@ public class WallSwitchScreen extends Screen {
         @Override
         protected void applyValue() {
             radius = MIN + (int) Math.round(value * (MAX - MIN));
+            statusLines = font.split(statusText(), PANEL_W - PADDING * 2);
         }
 
         @Override

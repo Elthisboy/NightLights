@@ -1,5 +1,4 @@
 {
-  "_comment": "Placeholder: reusa la textura del Control hasta que el cable tenga la suya",
   "parent": "minecraft:item/generated",
-  "textures": { "layer0": "nightlights:item/control" }
+  "textures": { "layer0": "nightlights:item/cable" }
 }
