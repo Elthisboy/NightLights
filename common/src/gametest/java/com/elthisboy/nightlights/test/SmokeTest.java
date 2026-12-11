@@ -103,9 +103,18 @@ public final class SmokeTest {
             case 300 -> viewerCheck();
             case 320 -> Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_day.png",
                     mc.getMainRenderTarget(), msg -> {});
-            case 330 -> server.execute(() -> run(server, "item replace entity @p weapon.mainhand with nightlights:lantern"));
+            case 330 -> {
+                server.execute(() -> {
+                    run(server, "item replace entity @p weapon.mainhand with nightlights:lantern");
+                    run(server, "time set midnight");
+                });
+                mc.player.setXRot(25);
+            }
             case 350 -> lanternCheck(mc);
-            case 360 -> finish(mc);
+            case 352 -> mc.setScreen(null);
+            case 355 -> Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_lantern.png",
+                    mc.getMainRenderTarget(), msg -> {});
+            case 370 -> finish(mc);
             default -> { }
         }
     }

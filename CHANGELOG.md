@@ -4,6 +4,12 @@ Todas las versiones para Minecraft 1.21.1, en Fabric y NeoForge.
 
 ## 1.5.0
 
+### Linterna portátil con modelo propio
+
+La Portable Lantern ya no usa una textura prestada: ahora es una linterna de
+camping en 3D, con base de metal, vidrio que brilla, postes en las esquinas y
+asa. Se ve en la mano, en el inventario y tirada en el suelo.
+
 ### Tres luces modernas nuevas
 
 - **Modern Light 11, tira LED:** larga y fina, para bordes, escalones y
