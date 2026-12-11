@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_smart_wall_switch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:smart_wall_switch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "nightlights:dye/smart_wall_switch/yellow"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_smart_wall_switch"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nightlights:dye/smart_wall_switch/yellow"
+    ]
+  }
+}

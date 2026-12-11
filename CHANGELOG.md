@@ -6,8 +6,25 @@ Fabric y NeoForge. Hasta la 1.4.0, solo Minecraft 1.21.1.
 
 ### Minecraft 1.21.11
 
-Night Lights llega a Minecraft 1.21.11, en Fabric y en NeoForge, con el mismo
-contenido que la 1.4.0.
+Night Lights llega a Minecraft 1.21.11, en Fabric y en NeoForge, con todo lo
+que ya tenía la 1.4.0.
+
+### Tres luces modernas nuevas
+
+- **Modern Light 11, tira LED:** larga y fina, para bordes, escalones y
+  muebles. Al teñirla cambia el color de la luz entera, no solo la carcasa.
+- **Modern Light 12, foco:** una lata chica con la lente arriba.
+- **Modern Light 13, aro:** un cuadrado de luz para techos y pisos.
+
+Las tres se tiñen como las demás modernas y tienen su variante oscura.
+Recetas: la tira sale de 3 polvos de glowstone sobre 3 cuarzos (6 tiras), el
+foco de pepitas de hierro con un polvo de glowstone (2 focos) y el aro de 4
+Modern Light 0 en rombo (2 aros).
+
+### Recetas de teñido a la vista
+
+Teñir una luz en la mesa de trabajo ahora también es una receta común por
+cada luz y color, así que aparece en JEI, REI, EMI y en el libro de recetas.
 
 ### Las medievales se apagan de verdad
 

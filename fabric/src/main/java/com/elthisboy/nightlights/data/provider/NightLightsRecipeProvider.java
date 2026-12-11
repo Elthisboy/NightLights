@@ -231,6 +231,84 @@ public class NightLightsRecipeProvider extends CompatRecipeProvider {
                 .unlockedBy(Recipes.hasName(LightCatalog.MODERN_LIGHT_9.block()), p.hasAny(LightCatalog.MODERN_LIGHT_9.block()))
                 .save(recipeExporter);
 
+        //MODERN_LIGHT_11: tira LED
+        p.shapedOf(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_11.block(), 6)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
+                .pattern("GGG")
+                .pattern("QQQ")
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), p.hasAny(CommonTags.GLOWSTONE_DUSTS))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_12: foco
+        p.shapedOf(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_12.block(), 2)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('N', Items.IRON_NUGGET)
+                .pattern("NGN")
+                .pattern("NNN")
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), p.hasAny(CommonTags.GLOWSTONE_DUSTS))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_13: aro
+        p.shapedOf(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_13.block(), 2)
+                .define('L', LightCatalog.MODERN_LIGHT_0.block())
+                .pattern(" L ")
+                .pattern("L L")
+                .pattern(" L ")
+                .unlockedBy(Recipes.hasName(LightCatalog.MODERN_LIGHT_0.block()), p.hasAny(LightCatalog.MODERN_LIGHT_0.block()))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_11_DARK
+        p.shapedOf(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_11_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_11.block())
+                .define('Q', CommonTags.BLACK_DYES)
+                .pattern(" Q ")
+                .pattern("QGQ")
+                .pattern(" Q ")
+                .unlockedBy(Recipes.hasName(LightCatalog.MODERN_LIGHT_11.block()), p.hasAny(LightCatalog.MODERN_LIGHT_11.block()))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_12_DARK
+        p.shapedOf(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_12_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_12.block())
+                .define('Q', CommonTags.BLACK_DYES)
+                .pattern(" Q ")
+                .pattern("QGQ")
+                .pattern(" Q ")
+                .unlockedBy(Recipes.hasName(LightCatalog.MODERN_LIGHT_12.block()), p.hasAny(LightCatalog.MODERN_LIGHT_12.block()))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_13_DARK
+        p.shapedOf(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_13_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_13.block())
+                .define('Q', CommonTags.BLACK_DYES)
+                .pattern(" Q ")
+                .pattern("QGQ")
+                .pattern(" Q ")
+                .unlockedBy(Recipes.hasName(LightCatalog.MODERN_LIGHT_13.block()), p.hasAny(LightCatalog.MODERN_LIGHT_13.block()))
+                .save(recipeExporter);
+
+        // Teñido: una receta comun por luz y color, ademas de la especial (light_dye).
+        // Asi JEI, EMI, REI y el libro de recetas la muestran sin plugin propio.
+        for (net.minecraft.world.level.block.Block block :
+                com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock.allDyeable()) {
+            String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(block).getPath();
+            for (net.minecraft.world.item.DyeColor color : net.minecraft.world.item.DyeColor.values()) {
+                if (color == com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock.DEFAULT) continue;
+                var components = net.minecraft.core.component.DataComponentPatch.builder()
+                        .set(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                                net.minecraft.world.item.component.BlockItemStateProperties.EMPTY
+                                        .with(com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock.COLOR, color))
+                        .build();
+                p.shapelessOf(RecipeCategory.DECORATIONS, block, components)
+                        .requires(block)
+                        .requires(vanilla(color.getSerializedName() + "_dye"))
+                        .group("nightlights_dye")
+                        .unlockedBy(Recipes.hasName(block), p.hasAny(block))
+                        .save(recipeExporter, NightLights.id("dye/" + path + "/" + color.getSerializedName()).toString());
+            }
+        }
+
         //MODERN_LIGHT_10
         p.shapedOf(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_10, 2)
                 .define('G', CommonTags.GLOWSTONE_DUSTS)

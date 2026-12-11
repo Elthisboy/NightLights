@@ -138,6 +138,11 @@ public final class NightLightsNeoForgeSmokeTest {
         long recipes = server.getRecipeManager().getRecipes().stream()
                 .filter(r -> r.id().identifier().getNamespace().equals(NightLights.MOD_ID)).count();
         check("recipes loaded", recipes >= 40, recipes + " recipes");
+        // Recetas de teñido comunes (visibles en JEI/EMI/REI): 15 colores por luz teñible
+        long dyes = server.getRecipeManager().getRecipes().stream()
+                .filter(r -> r.id().identifier().getNamespace().equals(NightLights.MOD_ID)
+                        && r.id().identifier().getPath().startsWith("dye/")).count();
+        check("dye recipes for viewers", dyes >= 200, dyes + " recipes");
 
         // Ninguna luz nace inundada: el estado por defecto es el que usan /setblock y las estructuras
         List<String> wet = new java.util.ArrayList<>();

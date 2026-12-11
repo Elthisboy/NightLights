@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "nightlights_dye",
+  "ingredients": [
+    "nightlights:modern_light_0",
+    "minecraft:lime_dye"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "color": "lime"
+      }
+    },
+    "count": 1,
+    "id": "nightlights:modern_light_0"
+  }
+}
