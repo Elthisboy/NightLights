@@ -13,21 +13,30 @@ repositories {
 
 dependencies {
     // Solo para compilar contra sus APIs. El mod funciona sin ellos instalados.
-    compileOnly "maven.modrinth:jade:${jade_version}+neoforge"
-    compileOnly "maven.modrinth:the-one-probe:${top_version}"
+    compileOnly "maven.modrinth:jade:${jade_neoforge_version}+neoforge"
+    // The One Probe no tiene build para 26.x. Ver gradle.properties.
+
+}
+
+// Prueba en el juego, solo desarrollo (studio mod_update): ./gradlew :neoforge:runClientTest
+// entra con quick play al mundo runs/clientTest/saves/NightLightsTest, coloca las luces,
+// comprueba, saca capturas y cierra. El jar publicado no incluye nada de esto.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
 }
 
 neoForge {
     version = neoforge_version
+    addModdingDependenciesTo(sourceSets.gametest)
 
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
         accessTransformers.from(at.absolutePath)
     }
-    parchment {
-        minecraftVersion = parchment_minecraft
-        mappingsVersion = parchment_version
-    }
+    // Sin bloque parchment: todavia no hay datos para 26.x. Ver gradle.properties.
     runs {
         configureEach {
             systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
@@ -46,12 +55,33 @@ neoForge {
         server {
             server()
         }
+        clientTest {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('runs/clientTest')
+            programArguments.addAll '--quickPlaySingleplayer', 'NightLightsTest'
+        }
     }
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
         }
+        nightlights_test {
+            sourceSet sourceSets.gametest
+        }
     }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+// La primera vez Minecraft muestra la bienvenida de accesibilidad y el quick play no entra al mundo.
+tasks.matching { it.name == 'prepareClientTestRun' }.configureEach {
+    outputs.upToDateWhen { false }
+    doLast {
+        def options = file('runs/clientTest/options.txt')
+        options.parentFile.mkdirs()
+        def fixed = [onboardAccessibility: 'false', joinedFirstServer: 'true', tutorialStep: 'none']
+        def lines = options.exists() ? options.readLines().findAll { l -> !fixed.keySet().any { l.startsWith(it + ':') } } : []
+        options.text = (lines + fixed.collect { k, v -> "${k}:${v}" }).join('\n') + '\n'
+    }
+}

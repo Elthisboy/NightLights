@@ -1,7 +1,7 @@
 package com.elthisboy.nightlights.data;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
@@ -40,6 +40,6 @@ public final class CommonTags {
     public static final TagKey<Item> QUARTZ_BLOCKS   = of("storage_blocks/quartz");
 
     private static TagKey<Item> of(String path) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", path));
     }
 }

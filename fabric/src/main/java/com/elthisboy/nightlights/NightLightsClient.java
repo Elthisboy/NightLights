@@ -1,12 +1,10 @@
 package com.elthisboy.nightlights;
 
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
-import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.world.level.block.Block;
 import com.elthisboy.nightlights.client.BlockInfoOverlay;
-import com.elthisboy.nightlights.client.EmissiveModel;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import com.elthisboy.nightlights.client.WallSwitchScreen;
 import com.elthisboy.nightlights.network.ClientHooks;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
@@ -42,17 +40,15 @@ public class NightLightsClient implements ClientModInitializer {
     public void onInitializeClient() {
         // Enganches que common usa sin conocer clases de cliente
         ClientHooks.openWallSwitchScreen = pos ->
-                Minecraft.getInstance().setScreen(new WallSwitchScreen(pos));
+                Minecraft.getInstance().gui.setScreen(new WallSwitchScreen(pos));
         ClientHooks.sendToServer = ClientPlayNetworking::send;
 
         registerDyeTints();
-        registerEmissiveModels();
 
         // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
         BlockInfoOverlay.suppressed =
-                FabricLoader.getInstance().isModLoaded("jade")
-                        || FabricLoader.getInstance().isModLoaded("theoneprobe");
-        HudRenderCallback.EVENT.register((gfx, tickDelta) -> BlockInfoOverlay.render(gfx));
+                FabricLoader.getInstance().isModLoaded("jade");
+        HudElementRegistry.addLast(NightLights.id("block_info"), (gfx, tickDelta) -> BlockInfoOverlay.render(gfx));
 
         hasDynamicLights = FabricLoader.getInstance().isModLoaded("lambdynlights");
 
@@ -68,10 +64,7 @@ public class NightLightsClient implements ClientModInitializer {
             if (hasDynamicLights && NightLightsConfig.get().showJoinMessage) {
                 client.execute(() -> {
                     if (client.player != null) {
-                        client.player.displayClientMessage(
-                            Component.translatable("message.nightlights.dynamic_lights_found"),
-                            false
-                        );
+                        client.player.sendSystemMessage(Component.translatable("message.nightlights.dynamic_lights_found"));
                     }
                 });
             }
@@ -96,37 +89,12 @@ public class NightLightsClient implements ClientModInitializer {
      * que color usar para cada una.
      */
     private static void registerDyeTints() {
-        for (Block block : DyeableNightLightBlock.allDyeable()) {
-            var fallback = DyeableNightLightBlock.defaultColorOf(block);
-            ColorProviderRegistry.BLOCK.register(
-                    (state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state, tintIndex), block);
-            ColorProviderRegistry.ITEM.register(
-                    (stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack, fallback, tintIndex), block);
-        }
+        // Una fuente por tintindex (0 tiñe, 1 brilla en blanco, 2 ambas). Los
+        // items eligen su color en items/*.json, sin codigo.
+        BlockColorRegistry.register(com.elthisboy.nightlights.client.LightTints.sources(),
+                DyeableNightLightBlock.allDyeable().toArray(Block[]::new));
     }
 
-    /**
-     * Envuelve los modelos del mod para que su parte encendida brille.
-     *
-     * Se envuelven todos los del namespace y no solo los encendidos: la
-     * transformacion solo toca las caras marcadas, asi que envolver de mas no
-     * cambia nada de lo que se ve, y evita mantener una lista de nombres al dia.
-     */
-    private static void registerEmissiveModels() {
-        ModelLoadingPlugin.register(plugin -> plugin.modifyModelAfterBake().register((model, context) -> {
-            if (model == null) return null;
-
-            // Segun de donde venga el modelo llega uno de los dos ids, nunca ambos:
-            // resourceId si salio de un JSON suelto, topLevelId si salio de un blockstate
-            var resourceId = context.resourceId();
-            var topLevelId = context.topLevelId();
-            String namespace = resourceId != null ? resourceId.getNamespace()
-                    : topLevelId != null ? topLevelId.id().getNamespace()
-                    : null;
-
-            return NightLights.MOD_ID.equals(namespace) ? new EmissiveModel(model) : model;
-        }));
-    }
 
     // ── Block-swap fallback (only used without LambDynamicLights) ─────────────────
 

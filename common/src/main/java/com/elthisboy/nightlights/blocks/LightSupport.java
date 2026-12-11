@@ -2,7 +2,6 @@ package com.elthisboy.nightlights.blocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -39,7 +38,7 @@ public final class LightSupport {
      * updateShape normal.
      */
     @Nullable
-    public static BlockState dropIfUnsupported(BlockState state, Direction changed, LevelAccessor level,
+    public static BlockState dropIfUnsupported(BlockState state, Direction changed, LevelReader level,
                                                BlockPos pos, @Nullable Direction support) {
         if (support == null || changed != support) return null;
         return canSurvive(level, pos, support) ? null : Blocks.AIR.defaultBlockState();

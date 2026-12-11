@@ -1,10 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
-    "G": {
-      "item": "nightlights:modern_light_0"
-    }
+    "G": "nightlights:modern_light_0"
   },
   "pattern": [
     "GG"

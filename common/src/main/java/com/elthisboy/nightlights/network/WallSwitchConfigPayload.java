@@ -70,7 +70,7 @@ public record WallSwitchConfigPayload(BlockPos pos, int channel, int radius, int
      * confia ni en la posicion, ni en que ahi haya un switch, ni en los rangos.
      */
     public static void handle(ServerPlayer player, WallSwitchConfigPayload payload) {
-        var level = player.serverLevel();
+        var level = player.level();
         BlockPos pos = payload.pos();
 
         // Solo chunks cargados y a distancia de alcance razonable

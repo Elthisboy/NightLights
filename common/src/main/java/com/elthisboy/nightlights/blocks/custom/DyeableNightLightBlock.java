@@ -1,12 +1,12 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import net.minecraft.world.InteractionResult;
 import com.elthisboy.nightlights.blocks.Placement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
@@ -67,7 +67,7 @@ public class DyeableNightLightBlock extends NightLightBlock {
      * item sigue prendiendo y apagando como siempre.
      */
     @Override
-    public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+    public InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                            Player player, InteractionHand hand, BlockHitResult hit) {
         return tryDye(stack, state, level, pos, player);
     }
@@ -78,23 +78,24 @@ public class DyeableNightLightBlock extends NightLightBlock {
      * Esta suelto para que lo puedan usar bloques que no heredan de aca, como
      * el tubo de neon, que tiene su propia clase por las tiras del borde.
      */
-    public static ItemInteractionResult tryDye(ItemStack stack, BlockState state, Level level,
+    public static InteractionResult tryDye(ItemStack stack, BlockState state, Level level,
                                                BlockPos pos, Player player) {
-        if (!(stack.getItem() instanceof DyeItem dye)) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        net.minecraft.world.item.DyeColor dyeColor = stack.get(net.minecraft.core.component.DataComponents.DYE);
+        if (!(stack.getItem() instanceof DyeItem) || dyeColor == null) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
-        if (state.getValue(COLOR) == dye.getDyeColor()) {
-            return ItemInteractionResult.CONSUME; // ya es de ese color
+        if (state.getValue(COLOR) == dyeColor) {
+            return InteractionResult.CONSUME; // ya es de ese color
         }
 
         if (!level.isClientSide()) {
-            level.setBlock(pos, state.setValue(COLOR, dye.getDyeColor()), 3);
+            level.setBlock(pos, state.setValue(COLOR, dyeColor), 3);
             level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }
         }
-        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     /**

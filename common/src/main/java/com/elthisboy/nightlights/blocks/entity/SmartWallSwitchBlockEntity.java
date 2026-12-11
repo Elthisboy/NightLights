@@ -1,8 +1,8 @@
 package com.elthisboy.nightlights.blocks.entity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
@@ -145,18 +145,18 @@ public class SmartWallSwitchBlockEntity extends WallSwitchBlockEntity {
     // ── Guardado ──────────────────────────────────────────────────────────────
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput tag) {
+        super.saveAdditional(tag);
         tag.putInt(KEY_SEQUENCE, sequenceDelay);
         tag.putString(KEY_ON_AT, onAt.id());
         tag.putString(KEY_OFF_AT, offAt.id());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        sequenceDelay = tag.getInt(KEY_SEQUENCE);
-        onAt  = TimeOfDay.byId(tag.getString(KEY_ON_AT));
-        offAt = TimeOfDay.byId(tag.getString(KEY_OFF_AT));
+    protected void loadAdditional(ValueInput tag) {
+        super.loadAdditional(tag);
+        sequenceDelay = tag.getIntOr(KEY_SEQUENCE, 0);
+        onAt  = TimeOfDay.byId(tag.getStringOr(KEY_ON_AT, ""));
+        offAt = TimeOfDay.byId(tag.getStringOr(KEY_OFF_AT, ""));
     }
 }

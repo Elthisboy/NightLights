@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -24,7 +24,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class ModernLight10 extends Block implements SimpleWaterloggedBlock, ToggleableBlock {
-    public static final DirectionProperty FACING      = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
     public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -60,7 +60,7 @@ public class ModernLight10 extends Block implements SimpleWaterloggedBlock, Togg
      * por los bordes y el color lo pone el tintindex al dibujar.
      */
     @Override
-    public net.minecraft.world.ItemInteractionResult useItemOn(
+    public net.minecraft.world.InteractionResult useItemOn(
             net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
         return DyeableNightLightBlock.tryDye(stack, state, level, pos, player);
@@ -90,7 +90,7 @@ public class ModernLight10 extends Block implements SimpleWaterloggedBlock, Togg
     }
 
     private boolean hasSolidSide(Level level, BlockPos pos) {
-        return level.getBlockState(pos).isSolidRender(level, pos);
+        return level.getBlockState(pos).isSolidRender();
     }
 
     @Override

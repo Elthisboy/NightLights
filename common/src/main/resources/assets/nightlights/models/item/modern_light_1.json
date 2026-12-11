@@ -1,7 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"2": "nightlights:block/modern_light_1_on"
+		"2": "nightlights:block/modern_light_1_on",
+		"particle": "nightlights:block/modern_light_1_on"
 	},
 	"elements": [
 		{

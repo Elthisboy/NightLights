@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks;
 
+import com.elthisboy.nightlights.registry.Keys;
 import com.elthisboy.nightlights.items.Lore;
 import com.elthisboy.nightlights.items.LoreBlockItem;
 import net.minecraft.network.chat.Component;
@@ -33,7 +34,7 @@ public class ModBlock {
         for (LightCatalog light : LightCatalog.values()) {
             DeferredBlock<Block> registered = BLOCKS.register(light.id(), light::create);
             ModItem.ITEMS.register(light.id(),
-                    () -> new LoreBlockItem(registered.get(), new Item.Properties(), light.lore()));
+                    () -> new LoreBlockItem(registered.get(), Keys.blockItem(light.id()), light.lore()));
             // DeferredBlock ya es un Supplier<Block>: resuelve despues del registro
             light.bind(registered);
         }
@@ -41,41 +42,41 @@ public class ModBlock {
 
     // ── Bloques con logica propia ─────────────────────────────────────────────
 
-    private static BlockBehaviour.Properties light() {
-        return BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion();
+    private static BlockBehaviour.Properties light(String name) {
+        return Keys.block(name).strength(0.75F, 0.75F).noOcclusion();
     }
 
     public static final DeferredBlock<Block> WALL_SWITCH = registerWithLore("wall_switch",
-            () -> new WallSwitch(light()), () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence"));
+            () -> new WallSwitch(light("wall_switch")), () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence"));
 
     /** El mismo switch mas secuencia y horario. Ver SmartWallSwitch. */
     public static final DeferredBlock<Block> SMART_WALL_SWITCH = registerWithLore("smart_wall_switch",
-            () -> new SmartWallSwitch(light()),
+            () -> new SmartWallSwitch(light("smart_wall_switch")),
             () -> Lore.of("switch_toggle", "switch_menu", "switch_link", "switch_sequence", "switch_schedule", "dyeable", "dyeable_craft"));
 
     public static final DeferredBlock<Block> MODERN_LIGHT_10 = registerWithLore("modern_light_10",
-            () -> new ModernLight10(light()), () -> Lore.electricLight(15, true));
+            () -> new ModernLight10(light("modern_light_10")), () -> Lore.electricLight(15, true));
 
-    public static final DeferredBlock<Block> WOODEN_LAMP_GREEN = registerWithLore("wooden_lamp_green", () -> new WoodenLamp(light()), () -> Lore.of("toggle"));
-    public static final DeferredBlock<Block> WOODEN_LAMP_RED   = registerWithLore("wooden_lamp_red",   () -> new WoodenLamp(light()), () -> Lore.of("toggle"));
-    public static final DeferredBlock<Block> WOODEN_LAMP_BLUE  = registerWithLore("wooden_lamp_blue",  () -> new WoodenLamp(light()), () -> Lore.of("toggle"));
+    public static final DeferredBlock<Block> WOODEN_LAMP_GREEN = registerWithLore("wooden_lamp_green", () -> new WoodenLamp(light("wooden_lamp_green")), () -> Lore.of("toggle"));
+    public static final DeferredBlock<Block> WOODEN_LAMP_RED   = registerWithLore("wooden_lamp_red",   () -> new WoodenLamp(light("wooden_lamp_red")), () -> Lore.of("toggle"));
+    public static final DeferredBlock<Block> WOODEN_LAMP_BLUE  = registerWithLore("wooden_lamp_blue",  () -> new WoodenLamp(light("wooden_lamp_blue")), () -> Lore.of("toggle"));
 
     public static final DeferredBlock<Block> DIMMABLE_LIGHT = registerWithLore("dimmable_light",
-            () -> new DimmableLight(light()), () -> Lore.of("dimmable_cycle", "dimmable_off"));
+            () -> new DimmableLight(light("dimmable_light")), () -> Lore.of("dimmable_cycle", "dimmable_off"));
 
     /** randomTicks activo: la deteccion de mobs corre en randomTick. */
     public static final DeferredBlock<Block> EMERGENCY_LIGHT = registerWithLore("emergency_light",
-            () -> new EmergencyLight(BlockBehaviour.Properties.of().strength(0.75F, 0.75F).noOcclusion().randomTicks()), () -> Lore.of("emergency_auto", "emergency_mode"));
+            () -> new EmergencyLight(Keys.block("emergency_light").strength(0.75F, 0.75F).noOcclusion().randomTicks()), () -> Lore.of("emergency_auto", "emergency_mode"));
 
     /** Sin randomTicks: el sensor se reprograma solo con scheduleTick cada 40 ticks. */
     public static final DeferredBlock<Block> LIGHT_SENSOR = registerWithLore("light_sensor",
-            () -> new LightSensor(BlockBehaviour.Properties.of().strength(0.5F).noOcclusion()), () -> Lore.of("sensor_auto", "sensor_mode"));
+            () -> new LightSensor(Keys.block("light_sensor").strength(0.5F).noOcclusion()), () -> Lore.of("sensor_auto", "sensor_mode"));
 
     /** Bloque de luz invisible del Portable Lantern. Sin item: nunca va al inventario. */
     public static final DeferredBlock<Block> LIGHT_SOURCE = BLOCKS.register("light_source",
-            () -> new LightSource(BlockBehaviour.Properties.of()
+            () -> new LightSource(Keys.block("light_source")
                     .replaceable()
-                    .noCollission()
+                    .noCollision()
                     .strength(0)
                     .noLootTable()));
 
@@ -86,17 +87,17 @@ public class ModBlock {
 
     public static final Supplier<BlockEntityType<WallSwitchBlockEntity>> WALL_SWITCH_ENTITY =
             BLOCK_ENTITIES.register("wall_switch", () ->
-                    BlockEntityType.Builder.of(WallSwitchBlockEntity::new, WALL_SWITCH.get()).build(null));
+                    new BlockEntityType<>(WallSwitchBlockEntity::new, java.util.Set.of(WALL_SWITCH.get())));
 
     public static final Supplier<BlockEntityType<SmartWallSwitchBlockEntity>> SMART_WALL_SWITCH_ENTITY =
             BLOCK_ENTITIES.register("smart_wall_switch", () ->
-                    BlockEntityType.Builder.of(SmartWallSwitchBlockEntity::new, SMART_WALL_SWITCH.get()).build(null));
+                    new BlockEntityType<>(SmartWallSwitchBlockEntity::new, java.util.Set.of(SMART_WALL_SWITCH.get())));
 
     // ── Helpers ───────────────────────────────────────────────────────────────
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
-        ModItem.ITEMS.register(name, () -> new BlockItem(toReturn.get(), new Item.Properties()));
+        ModItem.ITEMS.register(name, () -> new BlockItem(toReturn.get(), Keys.blockItem(name)));
         return toReturn;
     }
 
@@ -104,7 +105,7 @@ public class ModBlock {
     private static <T extends Block> DeferredBlock<T> registerWithLore(String name, Supplier<T> block,
                                                                       java.util.function.Supplier<List<Component>> lore) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
-        ModItem.ITEMS.register(name, () -> new LoreBlockItem(toReturn.get(), new Item.Properties(), lore.get()));
+        ModItem.ITEMS.register(name, () -> new LoreBlockItem(toReturn.get(), Keys.blockItem(name), lore.get()));
         return toReturn;
     }
 

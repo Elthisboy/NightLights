@@ -17,7 +17,6 @@
       "translate": "advancements.nightlights.light_sensor.description"
     },
     "icon": {
-      "count": 1,
       "id": "nightlights:light_sensor"
     },
     "title": {

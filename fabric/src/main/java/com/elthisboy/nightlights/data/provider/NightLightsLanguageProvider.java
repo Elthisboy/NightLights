@@ -5,7 +5,7 @@ import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.init.ItemGroupInit;
 import com.elthisboy.nightlights.init.ItemInit;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -15,7 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.concurrent.CompletableFuture;
 
 public class NightLightsLanguageProvider extends FabricLanguageProvider {
-    public NightLightsLanguageProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
+    public NightLightsLanguageProvider(FabricPackOutput dataOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(dataOutput, "en_us", registryLookup);
     }
 

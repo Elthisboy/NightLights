@@ -13,23 +13,15 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
  * Las caras del modelo llevan tintindex 0, asi que Minecraft pregunta aca que
  * color usar para cada una.
  */
-@EventBusSubscriber(modid = NightLights.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = NightLights.MOD_ID, value = Dist.CLIENT)
 public final class NightLightsColorsNeoForge {
 
     private NightLightsColorsNeoForge() {}
 
     @SubscribeEvent
-    public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
-        for (Block block : DyeableNightLightBlock.allDyeable()) {
-            event.register((state, view, pos, tintIndex) -> DyeableNightLightBlock.tintOf(state, tintIndex), block);
-        }
-    }
-
-    @SubscribeEvent
-    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
-        for (Block block : DyeableNightLightBlock.allDyeable()) {
-            var fallback = DyeableNightLightBlock.defaultColorOf(block);
-            event.register((stack, tintIndex) -> DyeableNightLightBlock.tintOfStack(stack, fallback, tintIndex), block);
-        }
+    public static void registerBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
+        // Una fuente por tintindex: 0 se tiñe, 1 brilla en blanco, 2 las dos cosas
+        event.register(com.elthisboy.nightlights.client.LightTints.sources(),
+                DyeableNightLightBlock.allDyeable().toArray(Block[]::new));
     }
 }

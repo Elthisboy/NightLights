@@ -2,7 +2,7 @@ package com.elthisboy.nightlights.init;
 
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.LightCatalog;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -15,7 +15,7 @@ public class ItemGroupInit {
             Component.translatable("itemGroup." + NightLights.MOD_ID + ".titleGroup");
 
     public static final CreativeModeTab NIGHT_LIGHTS_GROUP = register("night_lights_group",
-            FabricItemGroup.builder()
+            FabricCreativeModeTab.builder()
                     .title(NIGHT_LIGHTS_TEXT)
                     .icon(() -> new ItemStack(ItemInit.CONTROL))
                     .displayItems((displayContext, entries) -> {

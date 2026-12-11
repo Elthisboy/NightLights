@@ -10,7 +10,7 @@ public final class NightLightsNetworkFabric {
     private NightLightsNetworkFabric() {}
 
     public static void register() {
-        PayloadTypeRegistry.playC2S().register(WallSwitchConfigPayload.TYPE, WallSwitchConfigPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(WallSwitchConfigPayload.TYPE, WallSwitchConfigPayload.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(WallSwitchConfigPayload.TYPE,
                 (payload, context) -> context.server().execute(

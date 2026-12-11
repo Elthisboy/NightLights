@@ -7,7 +7,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.minecraft.server.level.ServerPlayer;
 
 /** Registro de los paquetes del mod en NeoForge. */
-@EventBusSubscriber(modid = NightLights.MOD_ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = NightLights.MOD_ID)
 public final class NightLightsNetworkNeoForge {
 
     private NightLightsNetworkNeoForge() {}

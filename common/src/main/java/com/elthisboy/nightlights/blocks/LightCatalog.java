@@ -140,7 +140,7 @@ public enum LightCatalog {
             case MEDIEVAL_LIGHT_5, MEDIEVAL_LIGHT_6, MEDIEVAL_LIGHT_7,
                  MEDIEVAL_LIGHT_8, MEDIEVAL_LIGHT_11, MEDIEVAL_LIGHT_12 -> ModelStyle.HORIZONTAL;
             // 1, 9 y 10 usan un modelo distinto por cara (floor/roof/wall);
-            // 4 solo tiene modelo encendido y su JSON ya cubre las seis caras
+            // 4 tiene blockstate escrito a mano (on/off) que cubre las seis caras
             case MEDIEVAL_LIGHT_1, MEDIEVAL_LIGHT_4,
                  MEDIEVAL_LIGHT_9, MEDIEVAL_LIGHT_10 -> ModelStyle.HANDWRITTEN;
             default -> switch (family) {
@@ -160,15 +160,15 @@ public enum LightCatalog {
      * - Las variantes oscuras se registran como {@code modern_light_0_dark}
      *   pero sus modelos son {@code modern_light_0_off_dark}, con el sufijo
      *   al final.
-     * - Las velas de piso no tienen modelo apagado, asi que usan el mismo para
-     *   los dos estados y se ven encendidas siempre. Eso se arregla dibujando
-     *   el modelo apagado, no tocando codigo.
+     * - Las velas 5 a 8 usan el mismo modelo en los dos estados: la llama es
+     *   una particula que solo sale encendida. 11 y 12 tienen {@code <id>_off}
+     *   (mismo modelo sin brillo) y su modelo encendido se llama {@code <id>}.
      */
     public String model(boolean lit) {
         return switch (this) {
             case MEDIEVAL_LIGHT_5, MEDIEVAL_LIGHT_6,
                  MEDIEVAL_LIGHT_7, MEDIEVAL_LIGHT_8   -> id + "_on";
-            case MEDIEVAL_LIGHT_11, MEDIEVAL_LIGHT_12 -> id;
+            case MEDIEVAL_LIGHT_11, MEDIEVAL_LIGHT_12 -> lit ? id : id + "_off";
             default -> modelStyle() == ModelStyle.FACE_MOUNTED_DARK
                     ? id.replace("_dark", "") + (lit ? "_on" : "_off") + "_dark"
                     : id + (lit ? "_on" : "_off");
@@ -204,7 +204,7 @@ public enum LightCatalog {
 
     /** Crea la instancia del bloque. Cada loader la registra a su manera. */
     public Block create() {
-        BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
+        BlockBehaviour.Properties props = com.elthisboy.nightlights.registry.Keys.block(id)
                 .strength(0.75F, 0.75F)
                 .noOcclusion();
         if (flames != null) {

@@ -16,7 +16,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -66,19 +65,19 @@ public class Cable extends Item {
     // ── Entrar y salir del modo ───────────────────────────────────────────────
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
         // Shift+click al aire: salir del modo
         if (player.isShiftKeyDown() && getLinkingSwitch(stack) != null) {
             if (!level.isClientSide()) {
                 clearLinkingSwitch(stack);
-                player.displayClientMessage(
-                        Component.translatable("item.nightlights.cable.mode_off"), true);
+                player.sendOverlayMessage(
+                        Component.translatable("item.nightlights.cable.mode_off"));
             }
-            return InteractionResultHolder.success(stack);
+            return InteractionResult.SUCCESS;
         }
-        return InteractionResultHolder.pass(stack);
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -87,7 +86,7 @@ public class Cable extends Item {
         BlockPos pos = ctx.getClickedPos();
         Player player = ctx.getPlayer();
         if (player == null) return InteractionResult.PASS;
-        if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.sidedSuccess(true);
+        if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.SUCCESS;
 
         ItemStack stack = ctx.getItemInHand();
         BlockState state = serverLevel.getBlockState(pos);
@@ -96,8 +95,8 @@ public class Cable extends Item {
         if (player.isShiftKeyDown()) {
             if (getLinkingSwitch(stack) == null) return InteractionResult.PASS;
             clearLinkingSwitch(stack);
-            player.displayClientMessage(
-                    Component.translatable("item.nightlights.cable.mode_off"), true);
+            player.sendOverlayMessage(
+                    Component.translatable("item.nightlights.cable.mode_off"));
             return InteractionResult.SUCCESS;
         }
 
@@ -107,8 +106,8 @@ public class Cable extends Item {
                 return InteractionResult.PASS;
             }
             setLinkingSwitch(stack, pos);
-            player.displayClientMessage(Component.translatable(
-                    "item.nightlights.cable.mode_on", be.linkedLights().size(), be.radius()), true);
+            player.sendOverlayMessage(Component.translatable(
+                    "item.nightlights.cable.mode_on", be.linkedLights().size(), be.radius()));
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.5F, 1.2F);
             // Marca de una lo que ya esta cableado, para no adivinar
             showLinked(serverLevel, be);
@@ -119,31 +118,31 @@ public class Cable extends Item {
         if (isLinkable(state)) {
             BlockPos switchPos = getLinkingSwitch(stack);
             if (switchPos == null) {
-                player.displayClientMessage(Component.translatable("item.nightlights.cable.no_switch")
-                        .withStyle(ChatFormatting.RED), true);
+                player.sendOverlayMessage(Component.translatable("item.nightlights.cable.no_switch")
+                        .withStyle(ChatFormatting.RED));
                 return InteractionResult.SUCCESS;
             }
             if (!(serverLevel.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity be)) {
                 clearLinkingSwitch(stack);
-                player.displayClientMessage(Component.translatable("item.nightlights.cable.switch_gone")
-                        .withStyle(ChatFormatting.RED), true);
+                player.sendOverlayMessage(Component.translatable("item.nightlights.cable.switch_gone")
+                        .withStyle(ChatFormatting.RED));
                 return InteractionResult.SUCCESS;
             }
 
             // El alcance del switch limita hasta donde llega el cable
             int reach = be.radius();
             if (!withinReach(switchPos, pos, reach)) {
-                player.displayClientMessage(Component.translatable(
-                        "item.nightlights.cable.too_far", reach).withStyle(ChatFormatting.RED), true);
+                player.sendOverlayMessage(Component.translatable(
+                        "item.nightlights.cable.too_far", reach).withStyle(ChatFormatting.RED));
                 serverLevel.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASS.value(),
                         SoundSource.BLOCKS, 0.4F, 0.8F);
                 return InteractionResult.SUCCESS;
             }
 
             boolean linked = be.toggleLink(pos);
-            player.displayClientMessage(Component.translatable(linked
+            player.sendOverlayMessage(Component.translatable(linked
                     ? "item.nightlights.cable.linked"
-                    : "item.nightlights.cable.unlinked", be.linkedLights().size()), true);
+                    : "item.nightlights.cable.unlinked", be.linkedLights().size()));
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
                     0.5F, linked ? 1.8F : 1.0F);
             burst(serverLevel, pos, linked ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.SMOKE, 10);
@@ -162,7 +161,9 @@ public class Cable extends Item {
      * Es lo que evita tener que adivinar que quedo cableado: se ve en el mundo.
      */
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity,
+                              net.minecraft.world.entity.EquipmentSlot slot) {
+        boolean selected = slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND;
         if (!(level instanceof ServerLevel serverLevel)) return;
 
         BlockPos switchPos = getLinkingSwitch(stack);
@@ -173,8 +174,8 @@ public class Cable extends Item {
         if (!isHeld(stack, entity, selected)) {
             clearLinkingSwitch(stack);
             if (entity instanceof Player player) {
-                player.displayClientMessage(
-                        Component.translatable("item.nightlights.cable.mode_off"), true);
+                player.sendOverlayMessage(
+                        Component.translatable("item.nightlights.cable.mode_off"));
             }
             return;
         }
@@ -223,16 +224,18 @@ public class Cable extends Item {
     // ── Tooltip ───────────────────────────────────────────────────────────────
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+            net.minecraft.world.item.component.TooltipDisplay display,
+            java.util.function.Consumer<Component> lines, TooltipFlag flag) {
         BlockPos linking = getLinkingSwitch(stack);
         if (linking != null) {
-            lines.add(Component.translatable("item.nightlights.cable.tip.active",
+            lines.accept(Component.translatable("item.nightlights.cable.tip.active",
                     linking.getX(), linking.getY(), linking.getZ()).withStyle(ChatFormatting.AQUA));
-            lines.add(Component.translatable("item.nightlights.cable.tip.exit").withStyle(ChatFormatting.GRAY));
+            lines.accept(Component.translatable("item.nightlights.cable.tip.exit").withStyle(ChatFormatting.GRAY));
         } else {
-            lines.add(Component.translatable("item.nightlights.cable.tip.start").withStyle(ChatFormatting.GRAY));
+            lines.accept(Component.translatable("item.nightlights.cable.tip.start").withStyle(ChatFormatting.GRAY));
         }
-        lines.add(Component.translatable("item.nightlights.cable.tip.reach").withStyle(ChatFormatting.DARK_GRAY));
+        lines.accept(Component.translatable("item.nightlights.cable.tip.reach").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     @Override
@@ -245,7 +248,7 @@ public class Cable extends Item {
 
     public static BlockPos getLinkingSwitch(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
-        return tag.contains(KEY_SWITCH) ? BlockPos.of(tag.getLong(KEY_SWITCH)) : null;
+        return tag.getLong(KEY_SWITCH).map(BlockPos::of).orElse(null);
     }
 
     private static void setLinkingSwitch(ItemStack stack, BlockPos pos) {

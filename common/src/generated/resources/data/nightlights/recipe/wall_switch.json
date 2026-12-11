@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "L": {
-      "item": "minecraft:lever"
-    },
-    "Q": {
-      "tag": "c:gems/quartz"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    }
+    "L": "minecraft:lever",
+    "Q": "#c:gems/quartz",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     " R ",
@@ -18,7 +12,6 @@
     "QQQ"
   ],
   "result": {
-    "count": 1,
     "id": "nightlights:wall_switch"
   }
 }

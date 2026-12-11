@@ -10,7 +10,9 @@ pluginManagement {
                 }
             }
             filter {
-                includeGroup('net.fabricmc')
+                // Subgroups, no includeGroup: loom 1.17 arrastra net.fabricmc.unpick,
+                // que solo vive aca y que includeGroup('net.fabricmc') no alcanza.
+                includeGroupAndSubgroups('net.fabricmc')
                 includeGroup('fabric-loom')
             }
         }
@@ -29,7 +31,7 @@ pluginManagement {
 }
 
 plugins {
-    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
 // Debe coincidir con el nombre de la carpeta del proyecto o IDEA se queja
@@ -38,3 +40,19 @@ rootProject.name = 'NightLights'
 include('common')
 include('fabric')
 include('neoforge')
+
+// Una rama, varias versiones de 26.x: ./gradlew build -Pmc=26.4 toma
+// versions/26.4.properties por encima de gradle.properties. Sin -Pmc se usa
+// la version de gradle.properties.
+def mcTarget = startParameter.projectProperties.get('mc')
+if (mcTarget != null) {
+    def file = new File(settingsDir, "versions/${mcTarget}.properties")
+    if (!file.exists()) {
+        throw new GradleException("No hay versions/${mcTarget}.properties")
+    }
+    def overrides = new Properties()
+    file.withInputStream { overrides.load(it) }
+    gradle.beforeProject { p ->
+        overrides.each { k, v -> p.ext.set(k as String, v as String) }
+    }
+}

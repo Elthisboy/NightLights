@@ -3,7 +3,7 @@ package com.elthisboy.nightlights.client;
 import com.elthisboy.nightlights.blocks.BlockInfo;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -48,12 +48,12 @@ public final class BlockInfoOverlay {
     /** Lo pone en true el inicializador de cliente si detecta Jade o TOP. */
     public static boolean suppressed = false;
 
-    public static void render(GuiGraphics gfx) {
+    public static void render(GuiGraphicsExtractor gfx) {
         if (suppressed || !NightLightsConfig.get().showBlockInfo) return;
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
-        if (mc.options.hideGui || mc.screen != null) return;
+        if (mc.gui.hud.isHidden() || mc.gui.screen() != null) return;
         if (mc.getDebugOverlay().showDebugScreen()) return; // el F3 ya ocupa la pantalla
 
         // Solo con el cable en la mano: es cuando esta informacion sirve, y asi
@@ -88,7 +88,7 @@ public final class BlockInfoOverlay {
         // Con sombra: el fondo es translucido, asi que el texto tiene que
         // aguantar cualquier cosa que quede detras
         for (int i = 0; i < all.size(); i++) {
-            gfx.drawString(font, all.get(i), x + PADDING, y + PADDING + i * LINE_H,
+            gfx.text(font, all.get(i), x + PADDING, y + PADDING + i * LINE_H,
                     i == 0 ? 0xFFFFFFFF : 0xFFCFCFCF, true);
         }
     }

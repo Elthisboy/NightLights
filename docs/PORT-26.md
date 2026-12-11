@@ -60,6 +60,61 @@ El lado de NeoForge deberia aguantar, porque el brillo sale de `neoforge_data`
 en el propio modelo. **Suposicion, hay que confirmarla**: verificar que NeoForge
 para 26.x siga leyendo `neoforge_data` con `block_light` / `sky_light`.
 
+## Correcciones al plan, salidas de hacer el paso 1
+
+Esta seccion se escribio **despues** de subir las versiones. Todo lo de aca esta
+verificado contra el manifest de Mojang, los maven de cada loader o el jar.
+
+### 26.x viene sin ofuscar
+
+Es el cambio de fondo, y no estaba en el plan. Tres comprobaciones que coinciden:
+
+- El manifest de 26.2 ya no trae `client_mappings` ni `server_mappings`. 1.21.1 si.
+- El `config.json` de NeoForm `26.2-2` perdio los pasos `downloadMappings`,
+  `mergeMappings` y `rename`: va de descargar a decompilar y parchear.
+- En el jar de 26.2 hay 10888 entradas bajo `net/minecraft/` con nombres reales
+  (`AbstractBannerBlock.class`) y ninguna clase suelta en la raiz.
+
+Para el mod es buena noticia: lo que ARCHITECTURE.md explica como una decision
+del proyecto ("los dos loaders usan Mojang mappings") ahora es simplemente como
+es Minecraft. Pero rompe el build de Fabric, porque `officialMojangMappings()`
+falla con `Failed to find official mojang mappings for 26.2`.
+
+La forma correcta salio del `fabric-example-mod` oficial, que ya esta en 26.2:
+sin bloque `mappings`, y `implementation` en vez de `modImplementation`. Si no
+hay ofuscacion, no hay nada que remapear. El plugin tambien cambio de id, de
+`fabric-loom` a `net.fabricmc.fabric-loom`.
+
+### Java 25 y el daemon de Gradle
+
+El manifest de 26.2 pide Java 25 (`javaVersion.majorVersion`), contra 21 en
+1.21.1. Loom exige ademas que el **daemon** de Gradle corra en 25, no solo el
+toolchain de compilacion, asi que hace falta `gradle/gradle-daemon-jvm.properties`
+y el wrapper en Gradle 9.6.1 (8.11.1 no maneja toolchains de 25).
+
+### Dos integraciones opcionales no sobreviven igual
+
+- **The One Probe no tiene build para 26.x.** Lo ultimo publicado es
+  `1.21_neo-12.0.8`, para 1.21.1. No hay forma de compilar contra el. Queda
+  fuera del port: `neoforge/compat/TopPlugin.java` y sus usos en
+  `NightLightsClientNeoForge.java`. Es una perdida real de funcionalidad
+  respecto de la lista de "Estado de partida"; Jade si sobrevive, asi que el
+  tooltip no queda en cero.
+- **Jade dejo de publicar igual por loader**: para 26.2, fabric va por `26.2.10`
+  y neoforge se quedo en `26.2.8`. Por eso ahora son dos propiedades.
+
+### Lo demas
+
+- **Parchment no publico nada para 26.x** (el maven se corta en
+  `parchment-1.21.11`). Se saco de los tres modulos. Se pierden nombres de
+  parametros en el entorno de desarrollo, nada del mod.
+- **NeoForge para 26.2 esta en beta**: `26.2.0.41-beta`. Su pom confirma
+  FancyModLoader 11.x, asi que `neoforge_loader_version_range` pasa de `[4,)`
+  a `[11,)`.
+- Loom 1.17 arrastra `net.fabricmc.unpick`, que es un **subgrupo**: el filtro
+  `includeGroup('net.fabricmc')` de `settings.gradle` no lo cubria y habia que
+  pasarlo a `includeGroupAndSubgroups`.
+
 ## Orden sugerido
 
 1. **Que compile el andamio.** Subir `minecraft_version`, `neo_form_version`,

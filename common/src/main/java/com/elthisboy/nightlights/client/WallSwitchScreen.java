@@ -8,7 +8,7 @@ import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.network.ClientHooks;
 import com.elthisboy.nightlights.network.WallSwitchConfigPayload;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -259,8 +259,8 @@ public class WallSwitchScreen extends Screen {
     // ── Dibujo ────────────────────────────────────────────────────────────────
 
     @Override
-    public void renderBackground(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(gfx, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
+        super.extractBackground(gfx, mouseX, mouseY, partialTick);
 
         // Panel opaco: sin esto el mundo se ve detras y no se lee nada
         gfx.fill(left - 2, top - 2, left + PANEL_W + 2, top + panelH + 2, COLOR_BORDER);
@@ -269,24 +269,24 @@ public class WallSwitchScreen extends Screen {
     }
 
     @Override
-    public void render(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
-        super.render(gfx, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
+        super.extractRenderState(gfx, mouseX, mouseY, partialTick);
 
-        gfx.drawCenteredString(font, smart
+        gfx.centeredText(font, smart
                         ? Component.translatable("gui.nightlights.wall_switch.title_smart")
                         : title,
                 left + PANEL_W / 2, top + PADDING, 0xFFFFFFFF);
 
-        gfx.drawString(font, Component.translatable("gui.nightlights.wall_switch.channel"),
+        gfx.text(font, Component.translatable("gui.nightlights.wall_switch.channel"),
                 left + PADDING, yChannelLabel, COLOR_LABEL, false);
 
         drawLines(gfx, hintLines, yHint, COLOR_HINT);
         drawLines(gfx, statusLines, yStatus, COLOR_LABEL);
     }
 
-    private void drawLines(GuiGraphics gfx, List<FormattedCharSequence> lines, int y, int color) {
+    private void drawLines(GuiGraphicsExtractor gfx, List<FormattedCharSequence> lines, int y, int color) {
         for (int i = 0; i < lines.size(); i++) {
-            gfx.drawString(font, lines.get(i), left + PADDING, y + i * LINE_H, color, false);
+            gfx.text(font, lines.get(i), left + PADDING, y + i * LINE_H, color, false);
         }
     }
 
@@ -318,8 +318,8 @@ public class WallSwitchScreen extends Screen {
         }
 
         @Override
-        public void onRelease(double mouseX, double mouseY) {
-            super.onRelease(mouseX, mouseY);
+        public void onRelease(net.minecraft.client.input.MouseButtonEvent event) {
+            super.onRelease(event);
             send();
         }
     }
@@ -351,8 +351,8 @@ public class WallSwitchScreen extends Screen {
         }
 
         @Override
-        public void onRelease(double mouseX, double mouseY) {
-            super.onRelease(mouseX, mouseY);
+        public void onRelease(net.minecraft.client.input.MouseButtonEvent event) {
+            super.onRelease(event);
             send();
         }
     }

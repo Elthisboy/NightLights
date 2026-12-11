@@ -15,7 +15,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -55,31 +54,31 @@ public class Control extends Item {
     // ── Prender y apagar ──────────────────────────────────────────────────────
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!(level instanceof ServerLevel serverLevel)) {
-            return InteractionResultHolder.success(stack);
+            return InteractionResult.SUCCESS;
         }
 
         // Shift al aire: vaciar la lista
         if (player.isShiftKeyDown()) {
             if (!getLights(stack).isEmpty()) {
                 setLights(stack, new LinkedHashSet<>());
-                player.displayClientMessage(
-                        Component.translatable("item.nightlights.control.cleared"), true);
+                player.sendOverlayMessage(
+                        Component.translatable("item.nightlights.control.cleared"));
             }
-            return InteractionResultHolder.success(stack);
+            return InteractionResult.SUCCESS;
         }
 
         trigger(serverLevel, player, stack);
-        return InteractionResultHolder.success(stack);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         Player player = ctx.getPlayer();
         if (player == null) return InteractionResult.PASS;
-        if (!(ctx.getLevel() instanceof ServerLevel level)) return InteractionResult.sidedSuccess(true);
+        if (!(ctx.getLevel() instanceof ServerLevel level)) return InteractionResult.SUCCESS;
 
         ItemStack stack = ctx.getItemInHand();
         BlockPos pos = ctx.getClickedPos();
@@ -92,9 +91,9 @@ public class Control extends Item {
             if (!added) lights.remove(pos.immutable());
             setLights(stack, lights);
 
-            player.displayClientMessage(Component.translatable(added
+            player.sendOverlayMessage(Component.translatable(added
                     ? "item.nightlights.control.linked"
-                    : "item.nightlights.control.unlinked", lights.size()), true);
+                    : "item.nightlights.control.unlinked", lights.size()));
             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
                     0.5F, added ? 1.8F : 1.0F);
             burst(level, pos, added ? ParticleTypes.HAPPY_VILLAGER : ParticleTypes.SMOKE, 10);
@@ -109,8 +108,8 @@ public class Control extends Item {
     private static void trigger(ServerLevel level, Player player, ItemStack stack) {
         Set<BlockPos> lights = getLights(stack);
         if (lights.isEmpty()) {
-            player.displayClientMessage(Component.translatable("item.nightlights.control.nothing_linked")
-                    .withStyle(ChatFormatting.RED), true);
+            player.sendOverlayMessage(Component.translatable("item.nightlights.control.nothing_linked")
+                    .withStyle(ChatFormatting.RED));
             return;
         }
 
@@ -136,15 +135,15 @@ public class Control extends Item {
         }
 
         if (changed == 0) {
-            player.displayClientMessage(Component.translatable("item.nightlights.control.none_loaded")
-                    .withStyle(ChatFormatting.RED), true);
+            player.sendOverlayMessage(Component.translatable("item.nightlights.control.none_loaded")
+                    .withStyle(ChatFormatting.RED));
             return;
         }
 
         setLastOn(stack, turnOn);
-        player.displayClientMessage(Component.translatable(turnOn
+        player.sendOverlayMessage(Component.translatable(turnOn
                 ? "item.nightlights.control.activated"
-                : "item.nightlights.control.deactivated", changed), true);
+                : "item.nightlights.control.deactivated", changed));
         level.playSound(null, player.blockPosition(),
                 turnOn ? ModSounds.switchOn : ModSounds.switchOff,
                 SoundSource.PLAYERS, 0.5F, 1.0F);
@@ -160,7 +159,9 @@ public class Control extends Item {
 
     /** Con el control en la mano y agachado, marca sus luces cada segundo. */
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
+    public void inventoryTick(ItemStack stack, ServerLevel level, Entity entity,
+                              net.minecraft.world.entity.EquipmentSlot slot) {
+        boolean selected = slot == net.minecraft.world.entity.EquipmentSlot.MAINHAND;
         if (!selected || !(level instanceof ServerLevel serverLevel)) return;
         if (!(entity instanceof Player player) || !player.isShiftKeyDown()) return;
         if (serverLevel.getGameTime() % 20 != 0) return;
@@ -181,14 +182,16 @@ public class Control extends Item {
     // ── Tooltip ───────────────────────────────────────────────────────────────
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+            net.minecraft.world.item.component.TooltipDisplay display,
+            java.util.function.Consumer<Component> lines, TooltipFlag flag) {
         int count = getLights(stack).size();
-        lines.add(Component.translatable("item.nightlights.control.tip.count", count)
+        lines.accept(Component.translatable("item.nightlights.control.tip.count", count)
                 .withStyle(count > 0 ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
-        lines.add(Component.translatable("item.nightlights.control.tip.use").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.translatable("item.nightlights.control.tip.link").withStyle(ChatFormatting.GRAY));
+        lines.accept(Component.translatable("item.nightlights.control.tip.use").withStyle(ChatFormatting.GRAY));
+        lines.accept(Component.translatable("item.nightlights.control.tip.link").withStyle(ChatFormatting.GRAY));
         if (count > 0) {
-            lines.add(Component.translatable("item.nightlights.control.tip.clear").withStyle(ChatFormatting.DARK_GRAY));
+            lines.accept(Component.translatable("item.nightlights.control.tip.clear").withStyle(ChatFormatting.DARK_GRAY));
         }
     }
 
@@ -197,7 +200,7 @@ public class Control extends Item {
     public static Set<BlockPos> getLights(ItemStack stack) {
         CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
         Set<BlockPos> lights = new LinkedHashSet<>();
-        for (long packed : tag.getLongArray(KEY_LIGHTS)) {
+        for (long packed : tag.getLongArray(KEY_LIGHTS).orElse(new long[0])) {
             lights.add(BlockPos.of(packed));
         }
         return lights;
@@ -209,7 +212,7 @@ public class Control extends Item {
     }
 
     private static boolean wasLastOn(ItemStack stack) {
-        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBoolean(KEY_LAST_ON);
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getBooleanOr(KEY_LAST_ON, false);
     }
 
     private static void setLastOn(ItemStack stack, boolean on) {

@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 public class DimmableLight extends Block implements SimpleWaterloggedBlock, ToggleableBlock {
     public static final MapCodec<DimmableLight> CODEC = simpleCodec(DimmableLight::new);
 
-    public static final DirectionProperty FACING      = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
     // 0 = apagado, 1 = tenue (5), 2 = medio (10), 3 = máximo (15)
     public static final IntegerProperty LIGHT_LEVEL = IntegerProperty.create("light_level", 0, 3);
@@ -92,7 +92,7 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
             if (player.isShiftKeyDown()) {
                 // Shift+click: apagar
                 level.setBlock(pos, state.setValue(LIGHT_LEVEL, 0), 3);
-                player.displayClientMessage(Component.translatable("block.nightlights.dimmable_light.off"), true);
+                player.sendOverlayMessage(Component.translatable("block.nightlights.dimmable_light.off"));
             } else {
                 // Click: subir nivel (cicla 0→1→2→3→0)
                 int next = (state.getValue(LIGHT_LEVEL) + 1) % 4;
@@ -103,7 +103,7 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
                     "block.nightlights.dimmable_light.level_2",
                     "block.nightlights.dimmable_light.level_3"
                 };
-                player.displayClientMessage(Component.translatable(keys[next]), true);
+                player.sendOverlayMessage(Component.translatable(keys[next]));
             }
         }
         return InteractionResult.SUCCESS;
@@ -119,17 +119,19 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+                                     net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos,
+                                     Direction direction, BlockPos neighborPos, BlockState neighborState,
+                                     net.minecraft.util.RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
         BlockState fallen = com.elthisboy.nightlights.blocks.LightSupport.dropIfUnsupported(
                 state, direction, level, pos, support(state));
         if (fallen != null) return fallen;
 
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }
 
     /** Es un panel fino pegado a una cara: sin esa cara queda flotando. */

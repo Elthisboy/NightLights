@@ -1,16 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:dusts/glowstone"
-    },
-    "Q": {
-      "tag": "c:storage_blocks/quartz"
-    },
-    "R": {
-      "tag": "c:dusts/redstone"
-    }
+    "G": "#c:dusts/glowstone",
+    "Q": "#c:storage_blocks/quartz",
+    "R": "#c:dusts/redstone"
   },
   "pattern": [
     "QQQ",

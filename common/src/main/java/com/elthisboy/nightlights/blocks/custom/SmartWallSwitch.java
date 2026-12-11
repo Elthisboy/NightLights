@@ -59,7 +59,7 @@ public class SmartWallSwitch extends WallSwitch {
      * sigue prendiendo y apagando como siempre.
      */
     @Override
-    public net.minecraft.world.ItemInteractionResult useItemOn(
+    public net.minecraft.world.InteractionResult useItemOn(
             net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
             net.minecraft.world.entity.player.Player player,
             net.minecraft.world.InteractionHand hand,
@@ -99,7 +99,7 @@ public class SmartWallSwitch extends WallSwitch {
             // BlockEntity cubre lo que paso en el medio, asi que no se pierde
             // ningun horario por no mirar cada tick.
             if (smart.hasSchedule() && server.getGameTime() % 20 == 0) {
-                Boolean action = smart.dueAction(server.getDayTime());
+                Boolean action = smart.dueAction(server.getOverworldClockTime());
                 if (action != null) {
                     fire(server, pos, st, action);
                 }

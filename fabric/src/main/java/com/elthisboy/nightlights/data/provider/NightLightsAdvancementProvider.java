@@ -4,16 +4,16 @@ import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.elthisboy.nightlights.init.ItemInit;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.InventoryChangeTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
@@ -27,7 +27,7 @@ import java.util.function.Consumer;
  */
 public class NightLightsAdvancementProvider extends FabricAdvancementProvider {
 
-    public NightLightsAdvancementProvider(FabricDataOutput output,
+    public NightLightsAdvancementProvider(FabricPackOutput output,
                                           CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(output, registryLookup);
     }
@@ -39,7 +39,7 @@ public class NightLightsAdvancementProvider extends FabricAdvancementProvider {
                 .display(
                         LightCatalog.MODERN_LIGHT_0.block(),
                         title("root"), description("root"),
-                        ResourceLocation.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
+                        Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
                         AdvancementType.TASK, true, true, false)
                 .addCriterion("has_light", hasAny(
                         LightCatalog.MODERN_LIGHT_0.block(),

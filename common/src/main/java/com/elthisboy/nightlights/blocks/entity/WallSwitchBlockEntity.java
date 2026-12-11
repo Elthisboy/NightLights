@@ -4,8 +4,10 @@ import com.elthisboy.nightlights.config.NightLightsConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.LongArrayTag;
-import net.minecraft.nbt.Tag;
+import com.mojang.serialization.Codec;
+import java.util.stream.LongStream;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -125,23 +127,22 @@ public class WallSwitchBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
+    protected void saveAdditional(ValueOutput tag) {
+        super.saveAdditional(tag);
         long[] packed = linkedLights.stream().mapToLong(BlockPos::asLong).toArray();
-        tag.put(KEY_LINKED, new LongArrayTag(packed));
+        tag.store(KEY_LINKED, Codec.LONG_STREAM, LongStream.of(packed));
         tag.putInt(KEY_RADIUS, radius);
         tag.putString(KEY_MODE, redstoneMode.id());
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
+    protected void loadAdditional(ValueInput tag) {
+        super.loadAdditional(tag);
         linkedLights.clear();
-        for (long packed : tag.getLongArray(KEY_LINKED)) {
-            linkedLights.add(BlockPos.of(packed));
-        }
-        radius = tag.contains(KEY_RADIUS, Tag.TAG_INT) ? tag.getInt(KEY_RADIUS) : -1;
-        redstoneMode = RedstoneMode.byId(tag.getString(KEY_MODE));
+        tag.read(KEY_LINKED, Codec.LONG_STREAM).ifPresent(
+                stream -> stream.forEach(packed -> linkedLights.add(BlockPos.of(packed))));
+        radius = tag.getIntOr(KEY_RADIUS, -1);
+        redstoneMode = RedstoneMode.byId(tag.getStringOr(KEY_MODE, ""));
     }
 
     // ── Sincronizacion con el cliente ─────────────────────────────────────────
@@ -150,9 +151,7 @@ public class WallSwitchBlockEntity extends BlockEntity {
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag, registries);
-        return tag;
+        return saveCustomOnly(registries);
     }
 
     @Override

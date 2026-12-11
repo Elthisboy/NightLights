@@ -15,9 +15,22 @@
 				"east": {"uv": [0, 3, 3, 3.25], "texture": "#2"},
 				"south": {"uv": [9, 3, 12, 3.25], "texture": "#2"},
 				"west": {"uv": [6, 3, 9, 3.25], "texture": "#2"},
-				"up": {"uv": [6, 3, 3, 0], "neoforge_data": {"block_light": 15, "sky_light": 15}, "tintindex": 1, "texture": "#2"},
 				"down": {"uv": [9, 0, 6, 3], "texture": "#2"}
 			}
+		},
+		{
+			"from": [2, 0, 2],
+			"to": [14, 1, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [7, 0, 7]},
+			"faces": {
+				"up": {
+					"uv": [6, 3, 3, 0],
+					"neoforge_data": {"block_light": 15, "sky_light": 15},
+					"tintindex": 1,
+					"texture": "#2"
+				}
+			},
+			"light_emission": 15
 		},
 		{
 			"from": [2, 11, 2],
@@ -401,13 +414,44 @@
 			"to": [12, 11, 12],
 			"rotation": {"angle": 0, "axis": "y", "origin": [7, 1, 7]},
 			"faces": {
-				"north": {"uv": [-0.25, 0.5, 1.75, 3], "neoforge_data": {"block_light": 15, "sky_light": 15}, "tintindex": 1, "texture": "#2"},
-				"east": {"uv": [0, 0.5, 4.91667, 3], "neoforge_data": {"block_light": 15, "sky_light": 15}, "tintindex": 1, "texture": "#2"},
-				"south": {"uv": [3.75, 0.5, 5.75, 3], "neoforge_data": {"block_light": 15, "sky_light": 15}, "tintindex": 1, "texture": "#2"},
-				"west": {"uv": [0.5, 0.25, 2.5, 2.75], "neoforge_data": {"block_light": 15, "sky_light": 15}, "tintindex": 1, "texture": "#2"},
-				"up": {"uv": [2.25, 2, 0.25, 0], "neoforge_data": {"block_light": 15, "sky_light": 15}, "tintindex": 1, "texture": "#2"},
-				"down": {"uv": [2, 0, 0, 2], "neoforge_data": {"block_light": 15, "sky_light": 15}, "tintindex": 1, "texture": "#2"}
-			}
+				"north": {
+					"uv": [0, 0.5, 1.75, 3],
+					"neoforge_data": {"block_light": 15, "sky_light": 15},
+					"tintindex": 1,
+					"texture": "#2"
+				},
+				"east": {
+					"uv": [0, 0.5, 4.91667, 3],
+					"neoforge_data": {"block_light": 15, "sky_light": 15},
+					"tintindex": 1,
+					"texture": "#2"
+				},
+				"south": {
+					"uv": [3.75, 0.5, 5.75, 3],
+					"neoforge_data": {"block_light": 15, "sky_light": 15},
+					"tintindex": 1,
+					"texture": "#2"
+				},
+				"west": {
+					"uv": [0.5, 0.25, 2.5, 2.75],
+					"neoforge_data": {"block_light": 15, "sky_light": 15},
+					"tintindex": 1,
+					"texture": "#2"
+				},
+				"up": {
+					"uv": [2.25, 2, 0.25, 0],
+					"neoforge_data": {"block_light": 15, "sky_light": 15},
+					"tintindex": 1,
+					"texture": "#2"
+				},
+				"down": {
+					"uv": [2, 0, 0, 2],
+					"neoforge_data": {"block_light": 15, "sky_light": 15},
+					"tintindex": 1,
+					"texture": "#2"
+				}
+			},
+			"light_emission": 15
 		}
 	],
 	"display": {

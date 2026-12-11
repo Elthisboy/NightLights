@@ -19,7 +19,9 @@ public class LoreBlockItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.addAll(lore);
+    public void appendHoverText(ItemStack stack, TooltipContext context,
+            net.minecraft.world.item.component.TooltipDisplay display,
+            java.util.function.Consumer<Component> lines, TooltipFlag flag) {
+        lore.forEach(lines);
     }
 }

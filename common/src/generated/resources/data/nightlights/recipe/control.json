@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "redstone",
   "key": {
-    "L": {
-      "item": "minecraft:lever"
-    },
-    "R": {
-      "tag": "c:storage_blocks/redstone"
-    },
-    "S": {
-      "item": "minecraft:stone"
-    }
+    "L": "minecraft:lever",
+    "R": "#c:storage_blocks/redstone",
+    "S": "minecraft:stone"
   },
   "pattern": [
     " SL",
@@ -18,7 +12,6 @@
     "SSS"
   ],
   "result": {
-    "count": 1,
     "id": "nightlights:control"
   }
 }

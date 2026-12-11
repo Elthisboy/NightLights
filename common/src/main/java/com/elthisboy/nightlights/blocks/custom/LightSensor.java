@@ -93,9 +93,9 @@ public class LightSensor extends AbstractNightLight {
         if (!level.isClientSide() && player.isShiftKeyDown()) {
             boolean newMode = !state.getValue(DARK_MODE);
             level.setBlock(pos, state.setValue(DARK_MODE, newMode), 3);
-            player.displayClientMessage(Component.translatable(newMode
+            player.sendOverlayMessage(Component.translatable(newMode
                 ? "block.nightlights.light_sensor.mode_dark"
-                : "block.nightlights.light_sensor.mode_night"), true);
+                : "block.nightlights.light_sensor.mode_night"));
             level.playSound(null, pos, SoundEvents.LEVER_CLICK,
                     SoundSource.BLOCKS, 0.3F, 0.7F);
         }
@@ -128,7 +128,7 @@ public class LightSensor extends AbstractNightLight {
             return Math.max(skyLight, blockLight) < NightLightsConfig.get().lightSensorDarkThreshold;
         } else {
             // Modo noche: sigue el ciclo dia/noche
-            long time = level.getDayTime() % 24000L;
+            long time = level.getOverworldClockTime() % 24000L;
             return time >= NIGHT_START && time <= NIGHT_END;
         }
     }

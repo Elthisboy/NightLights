@@ -1,8 +1,9 @@
 package com.elthisboy.nightlights.data.provider;
 
 import com.elthisboy.nightlights.data.CommonTags;
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
@@ -12,9 +13,9 @@ import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
 
-public class NightLightsItemTagProvider extends FabricTagProvider<Item> {
-    public NightLightsItemTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(output, Registries.ITEM, registriesFuture);
+public class NightLightsItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
+    public NightLightsItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        super(output, registriesFuture);
     }
 
     /**
@@ -26,7 +27,7 @@ public class NightLightsItemTagProvider extends FabricTagProvider<Item> {
      * ese tag.
      */
     private void fallback(TagKey<Item> tag, ItemLike vanilla) {
-        getOrCreateTagBuilder(tag).add(vanilla.asItem());
+        builder(tag).add(BuiltInRegistries.ITEM.getResourceKey(vanilla.asItem()).orElseThrow());
     }
 
     @Override
@@ -42,10 +43,10 @@ public class NightLightsItemTagProvider extends FabricTagProvider<Item> {
         fallback(CommonTags.IRON_NUGGETS, Items.IRON_NUGGET);
         fallback(CommonTags.GOLD_NUGGETS, Items.GOLD_NUGGET);
 
-        fallback(CommonTags.BLACK_DYES, Items.BLACK_DYE);
-        fallback(CommonTags.RED_DYES,   Items.RED_DYE);
-        fallback(CommonTags.GREEN_DYES, Items.GREEN_DYE);
-        fallback(CommonTags.BLUE_DYES,  Items.BLUE_DYE);
+        fallback(CommonTags.BLACK_DYES, Items.DYE.black());
+        fallback(CommonTags.RED_DYES,   Items.DYE.red());
+        fallback(CommonTags.GREEN_DYES, Items.DYE.green());
+        fallback(CommonTags.BLUE_DYES,  Items.DYE.blue());
 
         fallback(CommonTags.REDSTONE_BLOCKS, Items.REDSTONE_BLOCK);
         fallback(CommonTags.QUARTZ_BLOCKS,   Items.QUARTZ_BLOCK);

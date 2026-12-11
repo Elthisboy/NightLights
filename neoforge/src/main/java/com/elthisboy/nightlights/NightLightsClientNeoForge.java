@@ -45,12 +45,12 @@ public class NightLightsClientNeoForge {
     private static void init() {
         // Enganches que common usa sin conocer clases de cliente
         ClientHooks.openWallSwitchScreen = pos ->
-                Minecraft.getInstance().setScreen(new WallSwitchScreen(pos));
-        ClientHooks.sendToServer = payload -> PacketDistributor.sendToServer(payload);
+                Minecraft.getInstance().gui.setScreen(new WallSwitchScreen(pos));
+        ClientHooks.sendToServer = payload -> net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(payload);
 
         // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
         BlockInfoOverlay.suppressed =
-                ModList.get().isLoaded("jade") || ModList.get().isLoaded("theoneprobe");
+                ModList.get().isLoaded("jade");
 
         hasDynamicLights = ModList.get().isLoaded("lambdynlights");
         if (hasDynamicLights) {

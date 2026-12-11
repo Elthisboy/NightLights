@@ -29,7 +29,7 @@ import java.util.List;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -40,7 +40,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class WallSwitch extends Block implements SimpleWaterloggedBlock, ToggleableBlockSwitch, EntityBlock {
     public static final MapCodec<WallSwitch> CODEC = simpleCodec(WallSwitch::new);
-    public static final DirectionProperty FACING      = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
     public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty   POWERED     = BooleanProperty.create("powered");
@@ -61,7 +61,8 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
                 .setValue(FACING, Direction.UP)
                 .setValue(ACTIVATED, false)
                 .setValue(POWERED, false)
-                .setValue(CHANNEL, 0));
+                .setValue(CHANNEL, 0)
+                .setValue(WATERLOGGED, false));
     }
 
     @Override
@@ -121,7 +122,8 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     }
 
     @Override
-    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block sourceBlock,
+            @org.jetbrains.annotations.Nullable net.minecraft.world.level.redstone.Orientation orientation, boolean notify) {
         if (level instanceof ServerLevel serverLevel) {
             boolean powered = level.hasNeighborSignal(pos);
             if (powered != state.getValue(POWERED)) {
@@ -280,12 +282,14 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+                                     net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos,
+                                     Direction direction, BlockPos neighborPos, BlockState neighborState,
+                                     net.minecraft.util.RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }
 
     @Nullable @Override

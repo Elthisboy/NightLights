@@ -17,7 +17,6 @@
       "translate": "advancements.nightlights.wall_switch.description"
     },
     "icon": {
-      "count": 1,
       "id": "nightlights:wall_switch"
     },
     "title": {

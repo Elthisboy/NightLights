@@ -17,7 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -32,7 +32,7 @@ import net.minecraft.world.phys.BlockHitResult;
  */
 public abstract class AbstractNightLight extends Block implements SimpleWaterloggedBlock, ToggleableBlock {
 
-    public static final DirectionProperty FACING      = BlockStateProperties.FACING;
+    public static final EnumProperty<Direction> FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
     public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty   CHANNEL     = IntegerProperty.create("channel", 0, 8);
@@ -69,9 +69,9 @@ public abstract class AbstractNightLight extends Block implements SimpleWaterlog
                 // Shift+Click: cycle channel 0→1→2...→8→0
                 int next = (state.getValue(CHANNEL) + 1) % 9;
                 level.setBlock(pos, state.setValue(CHANNEL, next), 3);
-                player.displayClientMessage(Component.translatable(next == 0
+                player.sendOverlayMessage(Component.translatable(next == 0
                     ? "block.nightlights.channel.none"
-                    : "block.nightlights.channel.set", next), true);
+                    : "block.nightlights.channel.set", next));
             } else {
                 // Normal click: toggle
                 boolean nowOn = !state.getValue(ACTIVATED);
@@ -113,16 +113,18 @@ public abstract class AbstractNightLight extends Block implements SimpleWaterlog
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
-                                  LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+                                     net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos,
+                                     Direction direction, BlockPos neighborPos, BlockState neighborState,
+                                     net.minecraft.util.RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
         BlockState fallen = com.elthisboy.nightlights.blocks.LightSupport.dropIfUnsupported(
                 state, direction, level, pos, supportDirection(state));
         if (fallen != null) return fallen;
 
-        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+        return super.updateShape(state, level, ticks, pos, direction, neighborPos, neighborState, random);
     }
 }

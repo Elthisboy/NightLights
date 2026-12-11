@@ -1,14 +1,12 @@
 package com.elthisboy.nightlights.recipe;
 
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -28,12 +26,11 @@ import org.jetbrains.annotations.Nullable;
  */
 public class LightDyeRecipe extends CustomRecipe {
 
-    /** Lo completa el loader al registrar. */
-    public static RecipeSerializer<LightDyeRecipe> SERIALIZER;
-
-    public LightDyeRecipe(CraftingBookCategory category) {
-        super(category);
-    }
+    /** Sin parametros: el JSON solo nombra el tipo. Cada loader lo registra. */
+    public static final LightDyeRecipe INSTANCE = new LightDyeRecipe();
+    public static final RecipeSerializer<LightDyeRecipe> SERIALIZER = new RecipeSerializer<>(
+            com.mojang.serialization.MapCodec.unit(INSTANCE),
+            net.minecraft.network.codec.StreamCodec.unit(INSTANCE));
 
     /** La luz teñible que hay en la mesa, o null si no hay exactamente una. */
     @Nullable
@@ -58,10 +55,11 @@ public class LightDyeRecipe extends CustomRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.isEmpty()) continue;
-            if (!(stack.getItem() instanceof DyeItem dye)) continue;
+            net.minecraft.world.item.DyeColor dyeColor = stack.get(net.minecraft.core.component.DataComponents.DYE);
+            if (!(stack.getItem() instanceof DyeItem) || dyeColor == null) continue;
 
             if (found != null) return null; // dos tintes: no se sabe cual gana
-            found = dye.getDyeColor();
+            found = dyeColor;
         }
         return found;
     }
@@ -91,7 +89,7 @@ public class LightDyeRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput input) {
         ItemStack light = findLight(input);
         DyeColor dye = findDye(input);
         if (light == null || dye == null) return ItemStack.EMPTY;
@@ -103,10 +101,6 @@ public class LightDyeRecipe extends CustomRecipe {
         return result;
     }
 
-    @Override
-    public boolean canCraftInDimensions(int width, int height) {
-        return width * height >= 2;
-    }
 
     @Override
     public RecipeSerializer<LightDyeRecipe> getSerializer() {

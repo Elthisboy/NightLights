@@ -1,11 +1,11 @@
 package com.elthisboy.nightlights.items;
 
+import com.elthisboy.nightlights.registry.Keys;
 import com.elthisboy.nightlights.recipe.ControlCopyRecipe;
 import com.elthisboy.nightlights.recipe.LightDyeRecipe;
 import com.elthisboy.nightlights.sound.ModSounds;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
 import com.elthisboy.nightlights.NightLights;
@@ -22,15 +22,15 @@ public class ModItem {
             DeferredRegister.createItems(NightLights.MOD_ID);
 
     public static final DeferredItem<Item> CONTROL = ITEMS.register("control",
-            () -> new Control(new Item.Properties().stacksTo(1)));
+            () -> new Control(Keys.item("control").stacksTo(1)));
 
     /** La herramienta para conectar luces a un Wall Switch. */
     public static final DeferredItem<Item> CABLE = ITEMS.register("cable",
-            () -> new Cable(new Item.Properties().stacksTo(1)));
+            () -> new Cable(Keys.item("cable").stacksTo(1)));
 
     /** Se registra como "lantern" para que coincida con el id de Fabric. */
     public static final DeferredItem<Item> LANTERN = ITEMS.register("lantern",
-            () -> new PortableLantern(new Item.Properties().stacksTo(1)));
+            () -> new PortableLantern(Keys.item("lantern").stacksTo(1)));
 
     // ── Recetas especiales ────────────────────────────────────────────────────
 
@@ -39,11 +39,11 @@ public class ModItem {
 
     public static final Supplier<RecipeSerializer<ControlCopyRecipe>> CONTROL_COPY =
             RECIPE_SERIALIZERS.register("control_copy",
-                    () -> new SimpleCraftingRecipeSerializer<>(ControlCopyRecipe::new));
+                    () -> ControlCopyRecipe.SERIALIZER);
 
     public static final Supplier<RecipeSerializer<LightDyeRecipe>> LIGHT_DYE =
             RECIPE_SERIALIZERS.register("light_dye",
-                    () -> new SimpleCraftingRecipeSerializer<>(LightDyeRecipe::new));
+                    () -> LightDyeRecipe.SERIALIZER);
 
     // ── Sonidos ───────────────────────────────────────────────────────────────
 
@@ -65,8 +65,6 @@ public class ModItem {
         SOUNDS.register(eventBus);
         // common no conoce DeferredRegister, se le pasa todo ya resuelto
         eventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class, event -> {
-            ControlCopyRecipe.SERIALIZER = CONTROL_COPY.get();
-            LightDyeRecipe.SERIALIZER = LIGHT_DYE.get();
 
             ModSounds.lightOn   = LIGHT_ON.get();
             ModSounds.switchOn  = SWITCH_ON.get();

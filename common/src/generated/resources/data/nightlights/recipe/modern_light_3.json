@@ -1,13 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
-    "G": {
-      "tag": "c:dusts/glowstone"
-    },
-    "Q": {
-      "tag": "c:gems/quartz"
-    }
+    "G": "#c:dusts/glowstone",
+    "Q": "#c:gems/quartz"
   },
   "pattern": [
     "QG",

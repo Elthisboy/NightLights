@@ -26,9 +26,9 @@ public final class SwitchNetwork {
     /** Corre la accion sobre cada Wall Switch de los chunks cargados alrededor. */
     public static void forEachSwitch(ServerLevel level, BlockPos center, int chunkRadius,
                                      BiConsumer<BlockPos, WallSwitchBlockEntity> action) {
-        ChunkPos origin = new ChunkPos(center);
-        for (int cx = origin.x - chunkRadius; cx <= origin.x + chunkRadius; cx++) {
-            for (int cz = origin.z - chunkRadius; cz <= origin.z + chunkRadius; cz++) {
+        ChunkPos origin = ChunkPos.containing(center);
+        for (int cx = origin.x() - chunkRadius; cx <= origin.x() + chunkRadius; cx++) {
+            for (int cz = origin.z() - chunkRadius; cz <= origin.z() + chunkRadius; cz++) {
                 LevelChunk chunk = level.getChunkSource().getChunkNow(cx, cz);
                 if (chunk == null) continue;
                 // Copia: la accion puede modificar el mundo
@@ -47,9 +47,9 @@ public final class SwitchNetwork {
      */
     public static void forEachSwitchNearby(net.minecraft.world.level.Level level, BlockPos center, int chunkRadius,
                                            BiConsumer<BlockPos, WallSwitchBlockEntity> action) {
-        ChunkPos origin = new ChunkPos(center);
-        for (int cx = origin.x - chunkRadius; cx <= origin.x + chunkRadius; cx++) {
-            for (int cz = origin.z - chunkRadius; cz <= origin.z + chunkRadius; cz++) {
+        ChunkPos origin = ChunkPos.containing(center);
+        for (int cx = origin.x() - chunkRadius; cx <= origin.x() + chunkRadius; cx++) {
+            for (int cz = origin.z() - chunkRadius; cz <= origin.z() + chunkRadius; cz++) {
                 if (!level.hasChunk(cx, cz)) continue;
                 LevelChunk chunk = level.getChunk(cx, cz);
                 for (var entry : java.util.List.copyOf(chunk.getBlockEntities().entrySet())) {

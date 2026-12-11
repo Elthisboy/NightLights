@@ -1,13 +1,8 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
-    "P": {
-      "tag": "minecraft:planks"
-    },
-    "T": {
-      "item": "minecraft:torch"
-    }
+    "P": "#minecraft:planks",
+    "T": "minecraft:torch"
   },
   "pattern": [
     "PPP",
@@ -15,7 +10,6 @@
     "PPP"
   ],
   "result": {
-    "count": 1,
     "id": "nightlights:medieval_light_3"
   }
 }
