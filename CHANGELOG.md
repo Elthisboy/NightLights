@@ -1,6 +1,30 @@
 # Changelog
 
-Todas las versiones para Minecraft 1.21.1, en Fabric y NeoForge.
+Fabric y NeoForge. Hasta la 1.4.0, solo Minecraft 1.21.1.
+
+## 1.5.0
+
+### Minecraft 26.1, 26.2, 26.3 y 26.4
+
+Night Lights llega a la línea 26.x de Minecraft, en Fabric y en NeoForge, con
+el mismo contenido que la 1.4.0. Hay un jar por versión de Minecraft. En 26.4
+NeoForge todavía está en beta, así que esa build también lo es.
+
+The One Probe no salió para 26.x, así que su integración no está en estas
+versiones. Jade sigue funcionando igual.
+
+### Las medievales se apagan de verdad
+
+La lámpara medieval de vidrio (medieval 4) y los candelabros altos (medieval 11
+y 12) seguían brillando aunque estuvieran apagados. Ahora tienen su modelo
+apagado, como las demás.
+
+### Arreglos
+
+- La vela, la lámpara de madera y el interruptor aparecían con agua cuando se
+  colocaban con comandos o venían en estructuras. Ya no.
+- Algunas medievales (3, 9, 11 y 12) tenían caras con coordenadas de textura
+  fuera de rango; en 26.x eso hacía fallar el modelo. Corregidas.
 
 ## 1.4.0
 

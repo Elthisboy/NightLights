@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -53,7 +54,7 @@ public abstract class AbstractNightLight extends Block implements SimpleWaterlog
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Mc.waterSource() : super.getFluidState(state);
     }
 
     @Override

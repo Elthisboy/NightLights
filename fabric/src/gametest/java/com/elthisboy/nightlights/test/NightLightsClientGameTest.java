@@ -45,7 +45,7 @@ public class NightLightsClientGameTest implements FabricClientGameTest {
     @Override
     public void runTest(ClientGameTestContext ctx) {
         try (TestSingleplayerContext sp = ctx.worldBuilder().create()) {
-            sp.getConnection().waitForChunksRender();
+            ctx.waitTicks(40); // waitForChunksRender cambia de lugar entre versiones del gametest API
             sp.getServer().runCommand("time set midnight");
             sp.getServer().runCommand("gamerule advance_time false");
             sp.getServer().runCommand("gamerule doDaylightCycle false");
@@ -67,7 +67,7 @@ public class NightLightsClientGameTest implements FabricClientGameTest {
                 mc.player.setXRot(55);
             });
             ctx.waitTicks(140); // que se vayan los avisos de logros y recetas
-            sp.getConnection().waitForChunksRender();
+            ctx.waitTicks(40); // waitForChunksRender cambia de lugar entre versiones del gametest API
             ctx.takeScreenshot("nightlights_night");
 
             sp.getServer().runCommand("time set noon");
@@ -118,7 +118,7 @@ public class NightLightsClientGameTest implements FabricClientGameTest {
         // Tinte por receta: luz + tinte rojo da la misma luz en rojo
         Block light = BuiltInRegistries.BLOCK.getValue(NightLights.id("modern_light_0"));
         ItemStack lightStack = new ItemStack(light);
-        ItemStack red = new ItemStack(Items.DYE.red());
+        ItemStack red = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("red_dye")));
         CraftingInput input = CraftingInput.of(2, 1, List.of(lightStack, red));
         boolean matches = LightDyeRecipe.INSTANCE.matches(input, level);
         ItemStack result = LightDyeRecipe.INSTANCE.assemble(input);

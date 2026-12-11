@@ -1,0 +1,32 @@
+{
+  "parent": "nightlights:wall_switch",
+  "criteria": {
+    "has_sensor": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:light_sensor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nightlights.light_sensor.description"
+    },
+    "icon": {
+      "id": "nightlights:light_sensor"
+    },
+    "title": {
+      "translate": "advancements.nightlights.light_sensor.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sensor"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

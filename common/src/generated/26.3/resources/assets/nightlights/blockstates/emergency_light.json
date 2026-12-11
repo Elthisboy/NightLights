@@ -1,0 +1,54 @@
+{
+  "variants": {
+    "activated=false,facing=down": {
+      "model": "nightlights:block/emergency_light_off",
+      "x": 180
+    },
+    "activated=false,facing=east": {
+      "model": "nightlights:block/emergency_light_off",
+      "x": 90,
+      "y": 90
+    },
+    "activated=false,facing=north": {
+      "model": "nightlights:block/emergency_light_off",
+      "x": 90
+    },
+    "activated=false,facing=south": {
+      "model": "nightlights:block/emergency_light_off",
+      "x": 270
+    },
+    "activated=false,facing=up": {
+      "model": "nightlights:block/emergency_light_off"
+    },
+    "activated=false,facing=west": {
+      "model": "nightlights:block/emergency_light_off",
+      "x": 90,
+      "y": 270
+    },
+    "activated=true,facing=down": {
+      "model": "nightlights:block/emergency_light_on",
+      "x": 180
+    },
+    "activated=true,facing=east": {
+      "model": "nightlights:block/emergency_light_on",
+      "x": 90,
+      "y": 90
+    },
+    "activated=true,facing=north": {
+      "model": "nightlights:block/emergency_light_on",
+      "x": 90
+    },
+    "activated=true,facing=south": {
+      "model": "nightlights:block/emergency_light_on",
+      "x": 270
+    },
+    "activated=true,facing=up": {
+      "model": "nightlights:block/emergency_light_on"
+    },
+    "activated=true,facing=west": {
+      "model": "nightlights:block/emergency_light_on",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

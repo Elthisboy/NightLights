@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.compat.NeoCompat;
 import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.blocks.ModBlock;
 import com.elthisboy.nightlights.blocks.custom.LightSource;
@@ -52,6 +53,8 @@ public class NightLightsClientNeoForge {
         // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
         BlockInfoOverlay.suppressed =
                 ModList.get().isLoaded("jade");
+        // Recuadro de informacion sobre el HUD (el evento cambia de nombre en 26.4)
+        NeoCompat.addHud(BlockInfoOverlay::render);
 
         hasDynamicLights = ModList.get().isLoaded("lambdynlights");
         if (hasDynamicLights) {
@@ -70,11 +73,6 @@ public class NightLightsClientNeoForge {
         initialized    = false;
     }
 
-    /** Dibuja el recuadro de informacion sobre el HUD. */
-    @SubscribeEvent
-    public static void onRenderGui(net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) {
-        BlockInfoOverlay.render(event.getGuiGraphics());
-    }
 
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {

@@ -113,9 +113,9 @@ public class NightLightsProvider implements DataProvider {
     private static JsonObject tinted(String modelId, DyeColor color) {
         JsonObject model = plain(modelId);
         JsonArray tints = new JsonArray();
-        tints.add(constant(color.getTextureDiffuseColor()));
+        tints.add(constant(com.elthisboy.nightlights.compat.Mc.dyeColor(color)));
         tints.add(constant(-1));
-        tints.add(constant(color.getTextureDiffuseColor()));
+        tints.add(constant(com.elthisboy.nightlights.compat.Mc.dyeColor(color)));
         model.add("tints", tints);
         return model;
     }

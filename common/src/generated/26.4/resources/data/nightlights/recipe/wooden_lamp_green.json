@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "#c:dusts/glowstone",
+    "P": "#minecraft:planks",
+    "R": "#c:dyes/green"
+  },
+  "pattern": [
+    "RPR",
+    "PG ",
+    "PPP"
+  ],
+  "result": {
+    "id": "nightlights:wooden_lamp_green"
+  }
+}

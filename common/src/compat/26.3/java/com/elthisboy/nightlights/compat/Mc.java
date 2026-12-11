@@ -4,11 +4,14 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.function.Function;
 
-/** Lo que cambia entre versiones de Minecraft 26.x. Esta copia: 26.3 y 26.4. */
+/** Lo que cambia entre versiones de Minecraft 26.x. Esta copia: 26.3. */
 public final class Mc {
     private Mc() {}
 
@@ -22,4 +25,13 @@ public final class Mc {
     public static <B extends Block> MapCodec<B> blockCodec(Function<BlockBehaviour.Properties, B> factory) {
         return MapCodec.unit(() -> null);
     }
+
+    /** Color de textura de un tinte (ARGB). */
+    public static int dyeColor(DyeColor color) { return color.getTextureDiffuseColor(); }
+
+    /** Agua quieta para bloques inundados. */
+    public static FluidState waterSource() { return Fluids.WATER.getSource(false); }
+
+    /** Imagen final del juego (capturas de los tests). */
+    public static com.mojang.blaze3d.pipeline.RenderTarget mainRenderTarget(Minecraft mc) { return mc.gameRenderer.mainRenderTarget(); }
 }

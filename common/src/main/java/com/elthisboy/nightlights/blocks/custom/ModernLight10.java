@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.Direction;
@@ -95,7 +96,7 @@ public class ModernLight10 extends Block implements SimpleWaterloggedBlock, Togg
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Mc.waterSource() : super.getFluidState(state);
     }
 
     // Tiras al ras del piso pegadas a cada borde. Coinciden con el modelo, que

@@ -1,0 +1,33 @@
+{
+  "parent": "nightlights:cable",
+  "criteria": {
+    "has_control": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:control"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nightlights.control.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "nightlights:control"
+    },
+    "title": {
+      "translate": "advancements.nightlights.control.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_control"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

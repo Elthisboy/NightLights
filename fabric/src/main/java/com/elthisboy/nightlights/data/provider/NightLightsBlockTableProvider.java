@@ -28,7 +28,6 @@ public class NightLightsBlockTableProvider extends FabricBlockLootSubProvider {
     private void dropKeepingColor(net.minecraft.world.level.block.Block block) {
         add(block, LootTable.lootTable().withPool(
                 applyExplosionCondition(block, LootPool.lootPool()
-                        .setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(block).apply(
                                 CopyBlockState.copyState(block)
                                         .copy(DyeableNightLightBlock.COLOR))))));

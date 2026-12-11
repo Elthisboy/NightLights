@@ -56,9 +56,14 @@ public final class NightLightsNeoForgeSmokeTest {
         if (mc.level == null || mc.player == null || mc.getSingleplayerServer() == null) {
             // Diagnostico: que pantalla frena el quick play
             if (++waiting % 100 == 0) {
-                var screen = mc.gui.screen();
-                NightLights.LOGGER.info("[nightlights-test] waiting for world, screen={}",
-                        screen == null ? "none" : screen.getClass().getName() + " " + screen.getTitle().getString());
+                var screen = com.elthisboy.nightlights.compat.Mc.screen(mc);
+                String name = screen == null ? "none" : screen.getClass().getName() + " " + screen.getTitle().getString();
+                NightLights.LOGGER.info("[nightlights-test] waiting for world, screen={}", name);
+                // Error o aviso de carga de mods, o mas de 2 minutos sin mundo: falla y cierra
+                if (name.contains("LoadingErrorScreen") || waiting >= 2400) {
+                    check("game reaches the world", false, name);
+                    finish(mc);
+                }
             }
             return;
         }
@@ -86,21 +91,25 @@ public final class NightLightsNeoForgeSmokeTest {
                 mc.player.setXRot(55);
             }
             case 260 -> Screenshot.grab(mc.gameDirectory, "nightlights_neoforge_night.png",
-                    mc.gameRenderer.mainRenderTarget(), 1, msg -> {});
+                    com.elthisboy.nightlights.compat.Mc.mainRenderTarget(mc), 1, msg -> {});
             case 270 -> server.execute(() -> run(server, "time set noon"));
             case 320 -> Screenshot.grab(mc.gameDirectory, "nightlights_neoforge_day.png",
-                    mc.gameRenderer.mainRenderTarget(), 1, msg -> {});
+                    com.elthisboy.nightlights.compat.Mc.mainRenderTarget(mc), 1, msg -> {});
             case 340 -> {
-                try {
-                    Files.write(Path.of("nightlights_gametest.txt"), RESULTS);
-                } catch (java.io.IOException e) {
-                    NightLights.LOGGER.error("could not write test results", e);
-                }
-                NightLights.LOGGER.info("[nightlights-test] DONE {} failure(s)", failures);
-                mc.stop();
+                finish(mc);
             }
             default -> { }
         }
+    }
+
+    private static void finish(Minecraft mc) {
+        try {
+            Files.write(Path.of("nightlights_gametest.txt"), RESULTS);
+        } catch (java.io.IOException e) {
+            NightLights.LOGGER.error("could not write test results", e);
+        }
+        NightLights.LOGGER.info("[nightlights-test] DONE {} failure(s)", failures);
+        mc.stop();
     }
 
     private static void run(MinecraftServer server, String command) {
@@ -141,7 +150,7 @@ public final class NightLightsNeoForgeSmokeTest {
         check("no light is waterlogged by default", wet.isEmpty(), wet.toString());
 
         Block light = BuiltInRegistries.BLOCK.getValue(NightLights.id("modern_light_0"));
-        CraftingInput input = CraftingInput.of(2, 1, List.of(new ItemStack(light), new ItemStack(Items.DYE.red())));
+        CraftingInput input = CraftingInput.of(2, 1, List.of(new ItemStack(light), new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("red_dye")))));
         var props = LightDyeRecipe.INSTANCE.assemble(input).get(DataComponents.BLOCK_STATE);
         check("dye recipe colours the item", LightDyeRecipe.INSTANCE.matches(input, level)
                 && props != null && props.toString().contains("red"), String.valueOf(props));

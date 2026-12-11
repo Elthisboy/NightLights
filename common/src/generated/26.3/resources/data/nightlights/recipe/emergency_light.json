@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "D": "minecraft:daylight_detector",
+    "G": "minecraft:glowstone",
+    "I": "#c:ingots/iron",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "IRI",
+    "IGI",
+    "IDI"
+  ],
+  "result": {
+    "id": "nightlights:emergency_light"
+  }
+}

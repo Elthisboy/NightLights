@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import net.minecraft.world.InteractionResult;
 import com.elthisboy.nightlights.blocks.Placement;
 import net.minecraft.core.BlockPos;
@@ -125,7 +126,7 @@ public class DyeableNightLightBlock extends NightLightBlock {
     /** El color que hay que multiplicar por la textura al dibujar el bloque. */
     public static int tintOf(BlockState state) {
         DyeColor color = state.hasProperty(COLOR) ? state.getValue(COLOR) : DEFAULT;
-        return color.getTextureDiffuseColor();
+        return Mc.dyeColor(color);
     }
 
     /**
@@ -168,9 +169,9 @@ public class DyeableNightLightBlock extends NightLightBlock {
         var props = stack.get(net.minecraft.core.component.DataComponents.BLOCK_STATE);
         if (props != null) {
             DyeColor color = props.get(COLOR);
-            if (color != null) return color.getTextureDiffuseColor();
+            if (color != null) return Mc.dyeColor(color);
         }
-        return fallback.getTextureDiffuseColor();
+        return Mc.dyeColor(fallback);
     }
 
     /** El color con el que nace un bloque teñible, si no lo pintaron. */

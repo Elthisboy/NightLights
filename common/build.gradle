@@ -38,5 +38,6 @@ artifacts {
     // texturas, traducciones) y los que escribe el datagen de Fabric.
     // Ambos se copian dentro del jar de cada loader.
     commonResources file('src/main/resources')
-    commonResources file('src/generated/resources')
+    // Datos del datagen, uno por version: el formato de recetas, logros y loot cambia en 26.x
+    commonResources file("src/generated/${compat_dir}/resources")
 }

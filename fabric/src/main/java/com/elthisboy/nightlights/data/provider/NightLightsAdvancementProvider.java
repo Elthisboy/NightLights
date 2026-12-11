@@ -9,8 +9,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricAdvancementProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementType;
-import net.minecraft.advancements.triggers.Criterion;
-import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import com.elthisboy.nightlights.compat.DatagenCompat;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -35,35 +34,34 @@ public class NightLightsAdvancementProvider extends FabricAdvancementProvider {
     @Override
     public void generateAdvancement(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer) {
 
-        AdvancementHolder root = Advancement.Builder.advancement()
-                .display(
+        // El fondo va sin "textures/" ni ".png": el juego los agrega (antes quedaba textura faltante)
+        Advancement.Builder rootBuilder = DatagenCompat.display(Advancement.Builder.advancement(),
+                LightCatalog.MODERN_LIGHT_0.block(), title("root"), description("root"),
+                "gui/advancements/backgrounds/stone", AdvancementType.TASK);
+        AdvancementHolder root = DatagenCompat.hasAny(rootBuilder, "has_light",
                         LightCatalog.MODERN_LIGHT_0.block(),
-                        title("root"), description("root"),
-                        Identifier.withDefaultNamespace("textures/gui/advancements/backgrounds/stone.png"),
-                        AdvancementType.TASK, true, true, false)
-                .addCriterion("has_light", hasAny(
-                        LightCatalog.MODERN_LIGHT_0.block(),
-                        LightCatalog.MEDIEVAL_LIGHT_1.block()))
-                .save(consumer, id("root"));
+                        LightCatalog.MEDIEVAL_LIGHT_1.block())
+                .build(NightLights.id("root"));
+        consumer.accept(root);
 
         AdvancementHolder wallSwitch = child(consumer, root, BlockInit.WALL_SWITCH, "wall_switch",
-                AdvancementType.TASK, "has_switch", hasAny(BlockInit.WALL_SWITCH));
+                AdvancementType.TASK, "has_switch", items(BlockInit.WALL_SWITCH));
 
         AdvancementHolder cable = child(consumer, wallSwitch, ItemInit.CABLE, "cable",
-                AdvancementType.GOAL, "has_cable", hasAny(ItemInit.CABLE));
+                AdvancementType.GOAL, "has_cable", items(ItemInit.CABLE));
 
         child(consumer, cable, ItemInit.CONTROL, "control",
-                AdvancementType.CHALLENGE, "has_control", hasAny(ItemInit.CONTROL));
+                AdvancementType.CHALLENGE, "has_control", items(ItemInit.CONTROL));
 
         // Ramas laterales: las otras dos cosas que hacen algo por si solas
         child(consumer, wallSwitch, BlockInit.LIGHT_SENSOR, "light_sensor",
-                AdvancementType.TASK, "has_sensor", hasAny(BlockInit.LIGHT_SENSOR));
+                AdvancementType.TASK, "has_sensor", items(BlockInit.LIGHT_SENSOR));
 
         child(consumer, wallSwitch, BlockInit.EMERGENCY_LIGHT, "emergency_light",
-                AdvancementType.GOAL, "has_emergency", hasAny(BlockInit.EMERGENCY_LIGHT));
+                AdvancementType.GOAL, "has_emergency", items(BlockInit.EMERGENCY_LIGHT));
 
         child(consumer, root, LightCatalog.MEDIEVAL_LIGHT_5.block(), "candles",
-                AdvancementType.TASK, "has_candle", hasAny(
+                AdvancementType.TASK, "has_candle", items(
                         LightCatalog.MEDIEVAL_LIGHT_5.block(),
                         LightCatalog.MEDIEVAL_LIGHT_7.block(),
                         LightCatalog.MEDIEVAL_LIGHT_9.block(),
@@ -72,16 +70,17 @@ public class NightLightsAdvancementProvider extends FabricAdvancementProvider {
 
     private AdvancementHolder child(Consumer<AdvancementHolder> consumer, AdvancementHolder parent,
                                     ItemLike icon, String name, AdvancementType type,
-                                    String criterionName, Criterion<InventoryChangeTrigger.TriggerInstance> criterion) {
-        return Advancement.Builder.advancement()
-                .parent(parent)
-                .display(icon, title(name), description(name), null, type, true, true, false)
-                .addCriterion(criterionName, criterion)
-                .save(consumer, id(name));
+                                    String criterionName, ItemLike[] criterionItems) {
+        Advancement.Builder builder = DatagenCompat.display(Advancement.Builder.advancement().parent(parent),
+                icon, title(name), description(name), null, type);
+        // build + accept en vez de save: save cambia de firma en 26.3
+        AdvancementHolder holder = DatagenCompat.hasAny(builder, criterionName, criterionItems).build(NightLights.id(name));
+        consumer.accept(holder);
+        return holder;
     }
 
-    private static Criterion<InventoryChangeTrigger.TriggerInstance> hasAny(ItemLike... items) {
-        return InventoryChangeTrigger.TriggerInstance.hasItems(items);
+    private static ItemLike[] items(ItemLike... items) {
+        return items;
     }
 
     private static Component title(String name) {
@@ -92,7 +91,4 @@ public class NightLightsAdvancementProvider extends FabricAdvancementProvider {
         return Component.translatable("advancements.nightlights." + name + ".description");
     }
 
-    private static String id(String name) {
-        return NightLights.id(name).toString();
-    }
 }

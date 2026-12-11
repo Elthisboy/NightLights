@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "#c:dusts/glowstone",
+    "Q": "#c:gems/quartz"
+  },
+  "pattern": [
+    " G ",
+    "QQQ"
+  ],
+  "result": {
+    "count": 2,
+    "id": "nightlights:modern_light_0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_state",
+            "block": "nightlights:modern_light_5",
+            "properties": [
+              "color"
+            ]
+          },
+          "name": "nightlights:modern_light_5"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

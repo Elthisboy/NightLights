@@ -1,0 +1,32 @@
+{
+  "parent": "nightlights:root",
+  "criteria": {
+    "has_switch": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:wall_switch"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nightlights.wall_switch.description"
+    },
+    "icon": {
+      "id": "nightlights:wall_switch"
+    },
+    "title": {
+      "translate": "advancements.nightlights.wall_switch.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_switch"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -70,7 +70,7 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Mc.waterSource() : super.getFluidState(state);
     }
 
     @Override

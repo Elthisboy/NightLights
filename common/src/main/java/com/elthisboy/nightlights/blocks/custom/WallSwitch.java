@@ -80,7 +80,7 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Mc.waterSource() : super.getFluidState(state);
     }
 
     @Override

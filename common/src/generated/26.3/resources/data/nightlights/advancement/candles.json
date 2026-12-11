@@ -1,0 +1,41 @@
+{
+  "parent": "nightlights:root",
+  "criteria": {
+    "has_candle": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:medieval_light_5"
+          },
+          {
+            "items": "nightlights:medieval_light_7"
+          },
+          {
+            "items": "nightlights:medieval_light_9"
+          },
+          {
+            "items": "nightlights:medieval_light_11"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nightlights.candles.description"
+    },
+    "icon": {
+      "id": "nightlights:medieval_light_5"
+    },
+    "title": {
+      "translate": "advancements.nightlights.candles.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_candle"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

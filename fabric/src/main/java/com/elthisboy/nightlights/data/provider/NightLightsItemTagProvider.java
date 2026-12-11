@@ -43,10 +43,10 @@ public class NightLightsItemTagProvider extends FabricTagsProvider.ItemTagsProvi
         fallback(CommonTags.IRON_NUGGETS, Items.IRON_NUGGET);
         fallback(CommonTags.GOLD_NUGGETS, Items.GOLD_NUGGET);
 
-        fallback(CommonTags.BLACK_DYES, Items.DYE.black());
-        fallback(CommonTags.RED_DYES,   Items.DYE.red());
-        fallback(CommonTags.GREEN_DYES, Items.DYE.green());
-        fallback(CommonTags.BLUE_DYES,  Items.DYE.blue());
+        fallback(CommonTags.BLACK_DYES, NightLightsRecipeProvider.vanilla("black_dye"));
+        fallback(CommonTags.RED_DYES,   NightLightsRecipeProvider.vanilla("red_dye"));
+        fallback(CommonTags.GREEN_DYES, NightLightsRecipeProvider.vanilla("green_dye"));
+        fallback(CommonTags.BLUE_DYES,  NightLightsRecipeProvider.vanilla("blue_dye"));
 
         fallback(CommonTags.REDSTONE_BLOCKS, Items.REDSTONE_BLOCK);
         fallback(CommonTags.QUARTZ_BLOCKS,   Items.QUARTZ_BLOCK);

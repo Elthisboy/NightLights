@@ -9,7 +9,7 @@ version = "${version}"
 displayName = "${mod_name}"
 authors = "${mod_author}"
 description = '''${description}'''
-logoFile = "assets/nightlights/icon.png"
+${neoforge_icon_key} = "assets/nightlights/icon.png"
 displayURL = "https://legacy.curseforge.com/minecraft/mc-mods/night-lights"
 
 [[dependencies.${mod_id}]]

@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.compat.FabricCompat;
 import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
@@ -49,7 +50,7 @@ public class NightLightsClient implements ClientModInitializer {
         // Si el jugador ya tiene Jade o TOP, se muestran ellos y no duplicamos
         BlockInfoOverlay.suppressed =
                 FabricLoader.getInstance().isModLoaded("jade");
-        HudElementRegistry.addLast(NightLights.id("block_info"), (gfx, tickDelta) -> BlockInfoOverlay.render(gfx));
+        FabricCompat.addHud(NightLights.id("block_info"), BlockInfoOverlay::render);
 
         hasDynamicLights = FabricLoader.getInstance().isModLoaded("lambdynlights");
 

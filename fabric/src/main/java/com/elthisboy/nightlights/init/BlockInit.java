@@ -85,12 +85,12 @@ public class BlockInit {
         WallSwitchBlockEntity.TYPE = Registry.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 NightLights.id("wall_switch"),
-                new BlockEntityType<>(WallSwitchBlockEntity::new, java.util.Set.of(WALL_SWITCH)));
+                net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(WallSwitchBlockEntity::new, WALL_SWITCH).build());
 
         SmartWallSwitchBlockEntity.TYPE = Registry.register(
                 BuiltInRegistries.BLOCK_ENTITY_TYPE,
                 NightLights.id("smart_wall_switch"),
-                new BlockEntityType<>(SmartWallSwitchBlockEntity::new, java.util.Set.of(SMART_WALL_SWITCH)));
+                net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder.create(SmartWallSwitchBlockEntity::new, SMART_WALL_SWITCH).build());
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────────

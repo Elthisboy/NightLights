@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "nightlights:modern_light_6",
+    "Q": "#c:dyes/black"
+  },
+  "pattern": [
+    " Q ",
+    "QGQ",
+    " Q "
+  ],
+  "result": {
+    "id": "nightlights:modern_light_6_dark"
+  }
+}

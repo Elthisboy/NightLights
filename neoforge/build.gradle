@@ -85,3 +85,6 @@ tasks.matching { it.name == 'prepareClientTestRun' }.configureEach {
         options.text = (lines + fixed.collect { k, v -> "${k}:${v}" }).join('\n') + '\n'
     }
 }
+
+// Lo que cambia en NeoForge entre 26.x (ver common/build.gradle, compat_dir)
+sourceSets.main.java.srcDir("src/compat/${compat_dir}/java")

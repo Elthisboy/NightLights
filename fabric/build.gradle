@@ -51,7 +51,7 @@ loom {
 fabricApi {
     configureDataGeneration {
         client = true
-        outputDirectory = project(':common').file('src/generated/resources')
+        outputDirectory = project(':common').file("src/generated/${compat_dir}/resources")
         // Ese directorio ya entra al jar via la configuracion commonResources,
         // asi que loom no debe agregarlo tambien como recursos de este modulo.
         addToResources = false
@@ -70,12 +70,6 @@ fabricApi {
     }
 }
 
-// El datagen solo corre en la version base (datagen_compat_dir, hoy 26.2): genera
-// JSON que comparten todas las 26.x. En las otras se deja fuera del jar, y el
-// in-game test comprueba que esos JSON cargan.
-if (compat_dir != datagen_compat_dir) {
-    sourceSets.main.java {
-        exclude 'com/elthisboy/nightlights/data/**'
-        exclude 'com/elthisboy/nightlights/NightLightsDataGenerator.java'
-    }
-}
+
+// Lo que cambia en Fabric API entre 26.x (ver common/build.gradle, compat_dir)
+sourceSets.main.java.srcDir("src/compat/${compat_dir}/java")

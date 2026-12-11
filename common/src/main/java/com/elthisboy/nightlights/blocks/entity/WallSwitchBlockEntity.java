@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.entity;
 
+import com.elthisboy.nightlights.compat.SyncedBlockEntity;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -29,7 +30,7 @@ import java.util.Set;
  * hay ninguna, cae al barrido por radio de siempre, asi que los switches que ya
  * estaban colocados siguen funcionando igual.
  */
-public class WallSwitchBlockEntity extends BlockEntity {
+public class WallSwitchBlockEntity extends SyncedBlockEntity {
 
     /** El loader lo completa al registrar. */
     public static BlockEntityType<WallSwitchBlockEntity> TYPE;
@@ -149,13 +150,5 @@ public class WallSwitchBlockEntity extends BlockEntity {
     // La pantalla de configuracion lee estos datos directamente del BlockEntity,
     // asi que tienen que llegar al cliente sin pedirlos.
 
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveCustomOnly(registries);
-    }
-
-    @Override
-    public Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
+    // getUpdateTag/getUpdatePacket estan en compat.SyncedBlockEntity (cambian en 26.4)
 }

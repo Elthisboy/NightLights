@@ -1,0 +1,33 @@
+{
+  "parent": "nightlights:wall_switch",
+  "criteria": {
+    "has_cable": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:cable"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nightlights.cable.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "nightlights:cable"
+    },
+    "title": {
+      "translate": "advancements.nightlights.cable.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_cable"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

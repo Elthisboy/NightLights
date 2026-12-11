@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.client;
 
+import com.elthisboy.nightlights.compat.CompatScreen;
 import com.elthisboy.nightlights.blocks.custom.WallSwitch;
 import com.elthisboy.nightlights.blocks.entity.RedstoneMode;
 import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
@@ -29,7 +30,7 @@ import java.util.List;
  * textos ya traducidos: asi un idioma con frases mas largas no se sale del
  * recuadro.
  */
-public class WallSwitchScreen extends Screen {
+public class WallSwitchScreen extends CompatScreen {
 
     private static final int PANEL_W  = 224;
     private static final int PADDING  = 10;
@@ -259,8 +260,7 @@ public class WallSwitchScreen extends Screen {
     // ── Dibujo ────────────────────────────────────────────────────────────────
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(gfx, mouseX, mouseY, partialTick);
+    protected void background(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
 
         // Panel opaco: sin esto el mundo se ve detras y no se lee nada
         gfx.fill(left - 2, top - 2, left + PANEL_W + 2, top + panelH + 2, COLOR_BORDER);
@@ -269,8 +269,7 @@ public class WallSwitchScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(gfx, mouseX, mouseY, partialTick);
+    protected void draw(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
 
         gfx.centeredText(font, smart
                         ? Component.translatable("gui.nightlights.wall_switch.title_smart")
