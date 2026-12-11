@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_modern_light_5": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:modern_light_5"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "nightlights:dye/modern_light_5/cyan"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_modern_light_5"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "nightlights:dye/modern_light_5/cyan"
+    ]
+  }
+}

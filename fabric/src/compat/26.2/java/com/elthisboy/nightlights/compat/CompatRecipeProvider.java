@@ -51,6 +51,12 @@ public abstract class CompatRecipeProvider extends FabricRecipeProvider {
 
         public ShapedRecipeBuilder shapedOf(RecipeCategory category, ItemLike item, int count) { return shaped(category, item, count); }
 
+        /** Receta sin forma con un resultado que lleva componentes (por ejemplo el color). */
+        public net.minecraft.data.recipes.ShapelessRecipeBuilder shapelessOf(RecipeCategory category,
+                ItemLike item, net.minecraft.core.component.DataComponentPatch components) {
+            return shapeless(category, new net.minecraft.world.item.ItemStackTemplate(item.asItem(), components));
+        }
+
         public Criterion<InventoryChangeTrigger.TriggerInstance> hasAny(ItemLike item) { return has(item); }
 
         public Criterion<InventoryChangeTrigger.TriggerInstance> hasAny(TagKey<Item> tag) { return has(tag); }

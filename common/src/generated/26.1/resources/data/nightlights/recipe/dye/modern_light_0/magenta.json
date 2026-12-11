@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "nightlights_dye",
+  "ingredients": [
+    "nightlights:modern_light_0",
+    "minecraft:magenta_dye"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "color": "magenta"
+      }
+    },
+    "id": "nightlights:modern_light_0"
+  }
+}

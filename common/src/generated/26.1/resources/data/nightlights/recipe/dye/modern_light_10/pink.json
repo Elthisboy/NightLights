@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "nightlights_dye",
+  "ingredients": [
+    "nightlights:modern_light_10",
+    "minecraft:pink_dye"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "color": "pink"
+      }
+    },
+    "id": "nightlights:modern_light_10"
+  }
+}

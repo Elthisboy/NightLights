@@ -128,4 +128,13 @@ public final class LightShapes {
 
     /** Mesa baja. medieval_light_7 / 8. */
     public static final Map<Direction, VoxelShape> LOW_TABLE = uniform(box(1, 0, 1, 15, 12, 15));
+
+    /** Tira LED, larga y fina (1.5 de alto). modern_light_11. */
+    public static final Map<Direction, VoxelShape> LED_STRIP = rotated(1, 0, 6, 15, 1.5, 10);
+
+    /** Foco: base y cuerpo con la lente arriba. modern_light_12. */
+    public static final Map<Direction, VoxelShape> SPOTLIGHT = rotated(4, 0, 4, 12, 6.5, 12);
+
+    /** Aro cuadrado. modern_light_13. */
+    public static final Map<Direction, VoxelShape> RING = rotated(2, 0, 2, 14, 1.5, 14);
 }

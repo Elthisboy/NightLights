@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "nightlights_dye",
+  "ingredients": [
+    "nightlights:modern_light_2",
+    "minecraft:gray_dye"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "color": "gray"
+      }
+    },
+    "id": "nightlights:modern_light_2"
+  }
+}

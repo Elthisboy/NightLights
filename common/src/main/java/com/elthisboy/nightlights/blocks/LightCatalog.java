@@ -39,6 +39,9 @@ public enum LightCatalog {
     MODERN_LIGHT_7     ("modern_light_7",      Family.MODERN,      14, LightShapes.PILLAR),
     MODERN_LIGHT_8     ("modern_light_8",      Family.MODERN,      14, LightShapes.SMALL_DOME),
     MODERN_LIGHT_9     ("modern_light_9",      Family.MODERN,      15, LightShapes.BIG_PANEL),
+    MODERN_LIGHT_11    ("modern_light_11",     Family.MODERN,      14, LightShapes.LED_STRIP),
+    MODERN_LIGHT_12    ("modern_light_12",     Family.MODERN,      15, LightShapes.SPOTLIGHT),
+    MODERN_LIGHT_13    ("modern_light_13",     Family.MODERN,      15, LightShapes.RING),
 
     // ── Modern: variante oscura ───────────────────────────────────────────────
     MODERN_LIGHT_0_DARK("modern_light_0_dark", Family.MODERN_DARK, 14, LightShapes.SMALL_DOME),
@@ -50,6 +53,9 @@ public enum LightCatalog {
     MODERN_LIGHT_6_DARK("modern_light_6_dark", Family.MODERN_DARK, 14, LightShapes.SMALL_DOME),
     MODERN_LIGHT_8_DARK("modern_light_8_dark", Family.MODERN_DARK, 14, LightShapes.SMALL_DOME),
     MODERN_LIGHT_9_DARK("modern_light_9_dark", Family.MODERN_DARK, 15, LightShapes.BIG_PANEL),
+    MODERN_LIGHT_11_DARK("modern_light_11_dark", Family.MODERN_DARK, 14, LightShapes.LED_STRIP),
+    MODERN_LIGHT_12_DARK("modern_light_12_dark", Family.MODERN_DARK, 15, LightShapes.SPOTLIGHT),
+    MODERN_LIGHT_13_DARK("modern_light_13_dark", Family.MODERN_DARK, 15, LightShapes.RING),
 
     // ── Medieval electricas ───────────────────────────────────────────────────
     MEDIEVAL_LIGHT_1   ("medieval_light_1",    Family.MEDIEVAL,    14, LightShapes.LANTERN),

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "nightlights_dye",
+  "ingredients": [
+    "nightlights:smart_wall_switch",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "components": {
+      "minecraft:block_state": {
+        "color": "black"
+      }
+    },
+    "id": "nightlights:smart_wall_switch"
+  }
+}
