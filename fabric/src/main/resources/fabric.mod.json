@@ -25,6 +25,15 @@
 		"fabric-datagen": [
 			"com.elthisboy.nightlights.NightLightsDataGenerator"
 		],
+		"jei_mod_plugin": [
+			"com.elthisboy.nightlights.compat.viewer.NightLightsJei"
+		],
+		"emi": [
+			"com.elthisboy.nightlights.compat.viewer.NightLightsEmi"
+		],
+		"rei_client": [
+			"com.elthisboy.nightlights.compat.viewer.NightLightsReiFabric"
+		],
 		"jade": [
 			"com.elthisboy.nightlights.compat.JadePlugin"
 		]

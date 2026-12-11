@@ -4,6 +4,19 @@ plugins {
 }
 
 repositories {
+    // JEI (BlameJared), REI y sus dependencias (shedaniel, architectury); EMI sale de Modrinth
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.blamejared.com' } }
+        filter { includeGroup 'mezz.jei'; includeGroupAndSubgroups 'net.mezzdev' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.shedaniel.me' } }
+        filter { includeGroup 'me.shedaniel'; includeGroup 'me.shedaniel.cloth' }
+    }
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.architectury.dev' } }
+        filter { includeGroup 'dev.architectury' }
+    }
     // Jade se publica en Modrinth, que expone un maven normal
     exclusiveContent {
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }
@@ -11,11 +24,47 @@ repositories {
     }
 }
 
+def viewer = project.findProperty('viewer') // jei, emi o rei: lo carga en runClientTest
+
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
 
     // Solo para compilar contra su API. El mod funciona sin Jade instalado.
     modCompileOnly "maven.modrinth:jade:${jade_version}+fabric"
+
+    // Visores de recetas: compilan el plugin (common/src/viewers); en el jar no van
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
+    modCompileOnly "maven.modrinth:emi:${emi_version}+fabric"
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:${rei_version}"
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:${rei_version}"
+    modCompileOnly "dev.architectury:architectury-fabric:${architectury_version}"
+    if (viewer == 'jei') modLocalRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") { exclude group: 'net.mezzdev', module: 'deduplicating-runner' }
+    if (viewer == 'emi') modLocalRuntime "maven.modrinth:emi:${emi_version}+fabric"
+    if (viewer == 'rei') modLocalRuntime "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
+    // LambDynamicLights en la prueba: -Pldl
+    if (project.hasProperty('ldl')) {
+        modLocalRuntime "maven.modrinth:lambdynamiclights:${ldl_version}"
+        // El runtime y la API de Fabric vienen anidados (jar-in-jar) y loom no los carga en
+        // desarrollo: se extraen todos, salvo la copia de NeoForge, a build/ldl-jars
+        def ldlJar = configurations.detachedConfiguration(
+                dependencies.create("maven.modrinth:lambdynamiclights:${ldl_version}")).tap { transitive = false }.singleFile
+        def outDir = layout.buildDirectory.dir('ldl-jars').get().asFile
+        def extract
+        extract = { File jar ->
+            def zip = new java.util.zip.ZipFile(jar)
+            try {
+                zip.entries().findAll { it.name.startsWith('META-INF/jars/') && it.name.endsWith('.jar') && !it.name.contains('neoforge') }.each { e ->
+                    def target = new File(outDir, e.name.substring('META-INF/jars/'.length()))
+                    target.parentFile.mkdirs()
+                    target.bytes = zip.getInputStream(e).bytes
+                    extract(target)
+                }
+            } finally { zip.close() }
+        }
+        extract(ldlJar)
+        modLocalRuntime files(outDir.listFiles().findAll { it.name.endsWith('.jar') })
+    }
     mappings loom.layered {
         officialMojangMappings()
         parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
@@ -56,6 +105,8 @@ loom {
             setConfigName('Fabric Client Test')
             source(sourceSets.gametest)
             runDir('runs/clientTest')
+            vmArg "-Dnightlights.viewer=${viewer ?: ''}"
+            vmArg "-Dnightlights.ldl=${project.hasProperty('ldl')}"
         }
     }
     mods {
@@ -81,3 +132,5 @@ fabricApi {
         addToResources = false
     }
 }
+
+sourceSets.main.java.srcDir(project(':common').file('src/viewers/java'))

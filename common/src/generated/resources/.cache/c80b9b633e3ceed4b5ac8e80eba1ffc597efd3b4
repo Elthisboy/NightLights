@@ -1,5 +1,5 @@
-// 1.21.1	2026-08-01T08:29:25.715229	Night Lights/Tags for minecraft:block
-3f0ed2f0b27886de40a6c4cbb272d5278f6b91d8 data\nightlights\tags\block\modern_light.json
-e13ec8125fe6af45851e5553cfe9630d567a29be data\nightlights\tags\block\medieval_light.json
+// 1.21.1	2026-12-11T05:39:12.0551163	Night Lights/Tags for minecraft:block
+8f50951c5e794331ac62caff4a6c89f1a3546d78 data\nightlights\tags\block\modern_light_dark.json
 6b1a7f5af08a304a84d368b996dbb07a898c32e9 data\nightlights\tags\block\wooden_lamp.json
-23eb50b18104f661cf37aa5caa649a32b3550ed0 data\nightlights\tags\block\modern_light_dark.json
+e13ec8125fe6af45851e5553cfe9630d567a29be data\nightlights\tags\block\medieval_light.json
+f93d2edf616afd405c59ff02c7c5c8119def9525 data\nightlights\tags\block\modern_light.json

@@ -100,11 +100,35 @@ public final class SmokeTest {
             case 260 -> Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_night.png",
                     mc.getMainRenderTarget(), msg -> {});
             case 270 -> server.execute(() -> run(server, "time set noon"));
+            case 300 -> viewerCheck();
             case 320 -> Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_day.png",
                     mc.getMainRenderTarget(), msg -> {});
-            case 340 -> finish(mc);
+            case 330 -> server.execute(() -> run(server, "item replace entity @p weapon.mainhand with nightlights:lantern"));
+            case 350 -> lanternCheck(mc);
+            case 360 -> finish(mc);
             default -> { }
         }
+    }
+
+    /**
+     * Linterna en la mano: sin LambDynamicLights el mod pone un bloque de luz donde
+     * esta el jugador; con LDL (-Pldl) no hace falta y no debe ponerlo.
+     */
+    private static void lanternCheck(Minecraft mc) {
+        boolean ldl = Boolean.getBoolean("nightlights.ldl");
+        var at = mc.level.getBlockState(mc.player.blockPosition());
+        boolean lightBlock = BuiltInRegistries.BLOCK.getKey(at.getBlock()).getPath().equals("light_source");
+        check(ldl ? "lantern lights through LambDynamicLights (no light block)"
+                  : "lantern places its fallback light block", ldl != lightBlock, at.toString());
+    }
+
+    /** Con -Pviewer=jei|emi|rei: el plugin de ese visor registro las recetas de ejemplo. */
+    private static void viewerCheck() {
+        String viewer = System.getProperty("nightlights.viewer", "");
+        if (viewer.isEmpty()) return;
+        String by = com.elthisboy.nightlights.compat.viewer.ViewerContent.registeredBy;
+        int n = com.elthisboy.nightlights.compat.viewer.ViewerContent.registeredRecipes;
+        check(viewer + " shows the example recipes", viewer.equals(by) && n > 100, by + " " + n + " recipes");
     }
 
     /** Mundo plano, creativo y pacifico; la tarea de Gradle borra el anterior antes de arrancar. */

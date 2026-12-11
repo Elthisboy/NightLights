@@ -220,6 +220,63 @@ public class NightLightsRecipeProvider extends FabricRecipeProvider {
                 .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_9.block()), has(LightCatalog.MODERN_LIGHT_9.block()))
                 .save(recipeExporter);
 
+        //MODERN_LIGHT_11: tira LED
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_11.block(), 6)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('Q', CommonTags.QUARTZ_GEMS)
+                .pattern("GGG")
+                .pattern("QQQ")
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), has(CommonTags.GLOWSTONE_DUSTS))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_12: foco
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_12.block(), 2)
+                .define('G', CommonTags.GLOWSTONE_DUSTS)
+                .define('N', Items.IRON_NUGGET)
+                .pattern("NGN")
+                .pattern("NNN")
+                .unlockedBy(hasTag(CommonTags.GLOWSTONE_DUSTS), has(CommonTags.GLOWSTONE_DUSTS))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_13: aro
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_13.block(), 2)
+                .define('L', LightCatalog.MODERN_LIGHT_0.block())
+                .pattern(" L ")
+                .pattern("L L")
+                .pattern(" L ")
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_0.block()), has(LightCatalog.MODERN_LIGHT_0.block()))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_11_DARK
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_11_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_11.block())
+                .define('Q', CommonTags.BLACK_DYES)
+                .pattern(" Q ")
+                .pattern("QGQ")
+                .pattern(" Q ")
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_11.block()), has(LightCatalog.MODERN_LIGHT_11.block()))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_12_DARK
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_12_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_12.block())
+                .define('Q', CommonTags.BLACK_DYES)
+                .pattern(" Q ")
+                .pattern("QGQ")
+                .pattern(" Q ")
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_12.block()), has(LightCatalog.MODERN_LIGHT_12.block()))
+                .save(recipeExporter);
+
+        //MODERN_LIGHT_13_DARK
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, LightCatalog.MODERN_LIGHT_13_DARK.block())
+                .define('G', LightCatalog.MODERN_LIGHT_13.block())
+                .define('Q', CommonTags.BLACK_DYES)
+                .pattern(" Q ")
+                .pattern("QGQ")
+                .pattern(" Q ")
+                .unlockedBy(getHasName(LightCatalog.MODERN_LIGHT_13.block()), has(LightCatalog.MODERN_LIGHT_13.block()))
+                .save(recipeExporter);
+
         //MODERN_LIGHT_10
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, BlockInit.MODERN_LIGHT_10, 2)
                 .define('G', CommonTags.GLOWSTONE_DUSTS)

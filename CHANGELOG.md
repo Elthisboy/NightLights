@@ -4,6 +4,25 @@ Todas las versiones para Minecraft 1.21.1, en Fabric y NeoForge.
 
 ## 1.5.0
 
+### Tres luces modernas nuevas
+
+- **Modern Light 11, tira LED:** larga y fina, para bordes, escalones y
+  muebles. Al teñirla cambia el color de la luz entera, no solo la carcasa.
+- **Modern Light 12, foco:** una lata chica con la lente arriba.
+- **Modern Light 13, aro:** un cuadrado de luz para techos y pisos.
+
+Las tres se tiñen como las demás modernas y tienen su variante oscura.
+Recetas: la tira sale de 3 polvos de glowstone sobre 3 cuarzos (6 tiras), el
+foco de pepitas de hierro con un polvo de glowstone (2 focos) y el aro de 4
+Modern Light 0 en rombo (2 aros).
+
+### JEI, EMI y REI
+
+Con JEI, EMI o REI instalado ahora se ven las recetas de teñido (cada luz con
+cada tinte) y la copia del mando, que antes no aparecían porque no tienen
+ingredientes fijos. Los interruptores, el cable, el mando, el sensor y las
+luces especiales tienen además una página de información.
+
 ### Las medievales se apagan de verdad
 
 La lámpara medieval de vidrio (medieval 4) y los candelabros altos (medieval 11
