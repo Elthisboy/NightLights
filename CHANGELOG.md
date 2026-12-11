@@ -13,6 +13,12 @@ NeoForge todavía está en beta, así que esa build también lo es.
 The One Probe no salió para 26.x, así que su integración no está en estas
 versiones. Jade sigue funcionando igual.
 
+### Linterna portátil con modelo propio
+
+La Portable Lantern ya no usa una textura prestada: ahora es una linterna de
+camping en 3D, con base de metal, vidrio que brilla, postes en las esquinas y
+asa. Se ve en la mano, en el inventario y tirada en el suelo.
+
 ### Tres luces modernas nuevas
 
 - **Modern Light 11, tira LED:** larga y fina, para bordes, escalones y
