@@ -9,6 +9,12 @@ Fabric y NeoForge. Hasta la 1.4.0, solo Minecraft 1.21.1.
 Night Lights llega a Minecraft 1.21.11, en Fabric y en NeoForge, con todo lo
 que ya tenía la 1.4.0.
 
+### Linterna portátil con modelo propio
+
+La Portable Lantern ya no usa una textura prestada: ahora es una linterna de
+camping en 3D, con base de metal, vidrio que brilla, postes en las esquinas y
+asa. Se ve en la mano, en el inventario y tirada en el suelo.
+
 ### Tres luces modernas nuevas
 
 - **Modern Light 11, tira LED:** larga y fina, para bordes, escalones y
