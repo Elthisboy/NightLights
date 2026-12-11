@@ -44,7 +44,7 @@ public class CandleLightBlock extends AbstractCandleLight {
         // (el que da /setblock sin propiedades) no tiene variante y sale el
         // cubo de "modelo faltante".
         if (placement == Placement.HORIZONTAL) {
-            registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));
+            registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
         }
     }
 

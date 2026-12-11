@@ -1,0 +1,16 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "CC-BY-NC-SA-4.0"
+
+[[mods]]
+modId = "nightlights_test"
+version = "1.0.0"
+displayName = "Night Lights in-game test (dev only)"
+description = "Places every light, runs checks, takes screenshots and quits."
+
+[[dependencies.nightlights_test]]
+modId = "nightlights"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

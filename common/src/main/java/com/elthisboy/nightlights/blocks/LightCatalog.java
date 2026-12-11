@@ -160,15 +160,15 @@ public enum LightCatalog {
      * - Las variantes oscuras se registran como {@code modern_light_0_dark}
      *   pero sus modelos son {@code modern_light_0_off_dark}, con el sufijo
      *   al final.
-     * - Las velas de piso no tienen modelo apagado, asi que usan el mismo para
-     *   los dos estados y se ven encendidas siempre. Eso se arregla dibujando
-     *   el modelo apagado, no tocando codigo.
+     * - Las velas 5 a 8 usan el mismo modelo en los dos estados: la llama es
+     *   una particula que solo sale encendida. 11 y 12 tienen {@code <id>_off}
+     *   (mismo modelo sin brillo) y su modelo encendido se llama {@code <id>}.
      */
     public String model(boolean lit) {
         return switch (this) {
             case MEDIEVAL_LIGHT_5, MEDIEVAL_LIGHT_6,
                  MEDIEVAL_LIGHT_7, MEDIEVAL_LIGHT_8   -> id + "_on";
-            case MEDIEVAL_LIGHT_11, MEDIEVAL_LIGHT_12 -> id;
+            case MEDIEVAL_LIGHT_11, MEDIEVAL_LIGHT_12 -> lit ? id : id + "_off";
             default -> modelStyle() == ModelStyle.FACE_MOUNTED_DARK
                     ? id.replace("_dark", "") + (lit ? "_on" : "_off") + "_dark"
                     : id + (lit ? "_on" : "_off");

@@ -61,7 +61,8 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
                 .setValue(FACING, Direction.UP)
                 .setValue(ACTIVATED, false)
                 .setValue(POWERED, false)
-                .setValue(CHANNEL, 0));
+                .setValue(CHANNEL, 0)
+                .setValue(WATERLOGGED, false));
     }
 
     @Override

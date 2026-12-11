@@ -17,8 +17,20 @@ dependencies {
     compileOnly "maven.modrinth:the-one-probe:${top_version}"
 }
 
+// Prueba en el juego, solo desarrollo (studio mod_update): ./gradlew :neoforge:runClientTest
+// crea un mundo plano, coloca las luces, comprueba, saca capturas y cierra.
+// El jar publicado no incluye nada de esto. La logica esta en common/src/gametest.
+sourceSets {
+    gametest {
+        java.srcDir project(':common').file('src/gametest/java')
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
 neoForge {
     version = neoforge_version
+    addModdingDependenciesTo(sourceSets.gametest)
 
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
@@ -46,12 +58,25 @@ neoForge {
         server {
             server()
         }
+        clientTest {
+            client()
+            sourceSet = sourceSets.gametest
+            gameDirectory = file('runs/clientTest')
+        }
     }
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
         }
+        nightlights_test {
+            sourceSet sourceSets.gametest
+        }
     }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
+
+tasks.matching { it.name == 'prepareClientTestRun' }.configureEach {
+    outputs.upToDateWhen { false }
+    doLast { SmokeTestRun.prepare(file('runs/clientTest')) }
+}

@@ -38,7 +38,8 @@ public class WoodenLamp extends Block implements SimpleWaterloggedBlock {
         // tiene variante y sale el cubo de "modelo faltante".
         registerDefaultState(getStateDefinition().any()
                 .setValue(FACING, Direction.NORTH)
-                .setValue(ACTIVATED, false)); // Estado inicial apagado
+                .setValue(ACTIVATED, false) // Estado inicial apagado
+                .setValue(WATERLOGGED, false));
     }
 
     @Override

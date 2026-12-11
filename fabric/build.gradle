@@ -1,6 +1,6 @@
 plugins {
     id 'multiloader-loader'
-    id 'fabric-loom'
+    id 'net.fabricmc.fabric-loom-remap'
 }
 
 repositories {
@@ -24,6 +24,15 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 }
 
+// Prueba en el juego, solo desarrollo: ./gradlew :fabric:runClientTest (ver neoforge/build.gradle)
+sourceSets {
+    gametest {
+        java.srcDir project(':common').file('src/gametest/java')
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
 loom {
     def aw = project(':common').file("src/main/resources/${mod_id}.accesswidener")
     if (aw.exists()) {
@@ -42,7 +51,22 @@ loom {
             ideConfigGenerated(true)
             runDir('runs/server')
         }
+        clientTest {
+            client()
+            setConfigName('Fabric Client Test')
+            source(sourceSets.gametest)
+            runDir('runs/clientTest')
+        }
     }
+    mods {
+        nightlights_test {
+            sourceSet sourceSets.gametest
+        }
+    }
+}
+
+tasks.named('runClientTest') {
+    doFirst { SmokeTestRun.prepare(file('runs/clientTest')) }
 }
 
 // El datagen corre desde Fabric pero escribe en common, para que los dos

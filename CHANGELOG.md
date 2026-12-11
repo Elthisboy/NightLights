@@ -2,6 +2,19 @@
 
 Todas las versiones para Minecraft 1.21.1, en Fabric y NeoForge.
 
+## 1.5.0
+
+### Las medievales se apagan de verdad
+
+La lámpara medieval de vidrio (medieval 4) y los candelabros altos (medieval 11
+y 12) seguían brillando aunque estuvieran apagados. Ahora tienen su modelo
+apagado, como las demás.
+
+### Arreglos
+
+- La vela, la lámpara de madera y el interruptor aparecían con agua cuando se
+  colocaban con comandos o venían en estructuras. Ya no.
+
 ## 1.4.0
 
 ### Luces de color
