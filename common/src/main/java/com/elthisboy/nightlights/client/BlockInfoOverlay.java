@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.client;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.blocks.BlockInfo;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import net.minecraft.client.Minecraft;
@@ -53,7 +54,7 @@ public final class BlockInfoOverlay {
 
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) return;
-        if (mc.gui.hud.isHidden() || mc.gui.screen() != null) return;
+        if (Mc.hudHidden(mc) || Mc.screen(mc) != null) return;
         if (mc.getDebugOverlay().showDebugScreen()) return; // el F3 ya ocupa la pantalla
 
         // Solo con el cable en la mano: es cuando esta informacion sirve, y asi

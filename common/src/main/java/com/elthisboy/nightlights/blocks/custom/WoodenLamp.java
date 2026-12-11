@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 public class WoodenLamp extends Block implements SimpleWaterloggedBlock {
     public static final EnumProperty<Direction> FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
-    public static final MapCodec<WoodenLamp> CODEC    = simpleCodec(WoodenLamp::new);
+    public static final MapCodec<WoodenLamp> CODEC    = Mc.blockCodec(WoodenLamp::new);
     public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final VoxelShape SHAPE_UP = Block.box(4.0, 0.0, 4.0, 12.0, 16.0, 12.0);
@@ -106,7 +107,7 @@ public class WoodenLamp extends Block implements SimpleWaterloggedBlock {
         return InteractionResult.SUCCESS;
     }
 
-    @Override
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
     public MapCodec<? extends Block> codec() {
         return CODEC;
     }

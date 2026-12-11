@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
 import com.elthisboy.nightlights.sound.ModSounds;
 import com.mojang.serialization.MapCodec;
@@ -26,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
  */
 public class SmartWallSwitch extends WallSwitch {
 
-    public static final MapCodec<SmartWallSwitch> CODEC = simpleCodec(SmartWallSwitch::new);
+    public static final MapCodec<SmartWallSwitch> CODEC = Mc.blockCodec(SmartWallSwitch::new);
 
     /**
      * Nace celeste, no blanco.
@@ -119,5 +120,6 @@ public class SmartWallSwitch extends WallSwitch {
         mirrorToGroup(level, pos, state.getValue(CHANNEL), on);
     }
 
-    @Override public MapCodec<? extends Block> codec() { return CODEC; }
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
+    public MapCodec<? extends Block> codec() { return CODEC; }
 }

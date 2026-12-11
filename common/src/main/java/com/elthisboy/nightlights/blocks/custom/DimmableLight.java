@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -31,7 +32,7 @@ import org.jetbrains.annotations.Nullable;
  * Click: sube un nivel. Shift+Click: apaga directamente.
  */
 public class DimmableLight extends Block implements SimpleWaterloggedBlock, ToggleableBlock {
-    public static final MapCodec<DimmableLight> CODEC = simpleCodec(DimmableLight::new);
+    public static final MapCodec<DimmableLight> CODEC = Mc.blockCodec(DimmableLight::new);
 
     public static final EnumProperty<Direction> FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -144,5 +145,6 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
         return com.elthisboy.nightlights.blocks.LightSupport.canSurvive(level, pos, support(state));
     }
 
-    @Override public MapCodec<? extends Block> codec() { return CODEC; }
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
+    public MapCodec<? extends Block> codec() { return CODEC; }
 }

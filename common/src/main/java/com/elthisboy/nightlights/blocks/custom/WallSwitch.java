@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.sound.ModSounds;
 import com.elthisboy.nightlights.blocks.entity.SwitchNetwork;
 import com.elthisboy.nightlights.blocks.entity.SmartWallSwitchBlockEntity;
@@ -39,7 +40,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 public class WallSwitch extends Block implements SimpleWaterloggedBlock, ToggleableBlockSwitch, EntityBlock {
-    public static final MapCodec<WallSwitch> CODEC = simpleCodec(WallSwitch::new);
+    public static final MapCodec<WallSwitch> CODEC = Mc.blockCodec(WallSwitch::new);
     public static final EnumProperty<Direction> FACING      = BlockStateProperties.FACING;
     public static final BooleanProperty   ACTIVATED   = BooleanProperty.create("activated");
     public static final BooleanProperty   WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -297,5 +298,6 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
         return new WallSwitchBlockEntity(pos, state);
     }
 
-    @Override public MapCodec<? extends Block> codec() { return CODEC; }
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
+    public MapCodec<? extends Block> codec() { return CODEC; }
 }

@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.world.level.block.Block;
@@ -40,7 +41,7 @@ public class NightLightsClient implements ClientModInitializer {
     public void onInitializeClient() {
         // Enganches que common usa sin conocer clases de cliente
         ClientHooks.openWallSwitchScreen = pos ->
-                Minecraft.getInstance().gui.setScreen(new WallSwitchScreen(pos));
+                Mc.setScreen(Minecraft.getInstance(), new WallSwitchScreen(pos));
         ClientHooks.sendToServer = ClientPlayNetworking::send;
 
         registerDyeTints();

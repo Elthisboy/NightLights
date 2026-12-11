@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -36,7 +37,7 @@ import java.util.List;
  * Hereda de AbstractNightLight, asi que tiene CHANNEL como el resto de las luces.
  */
 public class EmergencyLight extends AbstractNightLight {
-    public static final MapCodec<EmergencyLight> CODEC = simpleCodec(EmergencyLight::new);
+    public static final MapCodec<EmergencyLight> CODEC = Mc.blockCodec(EmergencyLight::new);
 
     /** true = automatico (detecta mobs), false = manual */
     public static final BooleanProperty AUTO = BooleanProperty.create("auto");
@@ -128,7 +129,8 @@ public class EmergencyLight extends AbstractNightLight {
         }
     }
 
-    @Override public MapCodec<? extends Block> codec() { return CODEC; }
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
+    public MapCodec<? extends Block> codec() { return CODEC; }
 
     /** Pegada a la cara donde hiciste click: el apoyo es esa misma cara. */
     @org.jetbrains.annotations.Nullable @Override

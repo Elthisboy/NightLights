@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -17,7 +18,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Placed and removed automatically — never shows in inventory.
  */
 public class LightSource extends Block {
-    public static final MapCodec<LightSource> CODEC = simpleCodec(LightSource::new);
+    public static final MapCodec<LightSource> CODEC = Mc.blockCodec(LightSource::new);
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 1, 15);
 
     public LightSource(Properties settings) {
@@ -41,5 +42,6 @@ public class LightSource extends Block {
     }
 
     @Override public boolean propagatesSkylightDown(BlockState state) { return true; }
-    @Override public MapCodec<? extends Block> codec() { return CODEC; }
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
+    public MapCodec<? extends Block> codec() { return CODEC; }
 }

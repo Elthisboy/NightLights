@@ -1,5 +1,6 @@
 package com.elthisboy.nightlights.blocks.custom;
 
+import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,7 @@ import org.jetbrains.annotations.Nullable;
  * Ignora las velas (AbstractCandleLight), que no responden a controles.
  */
 public class LightSensor extends AbstractNightLight {
-    public static final MapCodec<LightSensor> CODEC = simpleCodec(LightSensor::new);
+    public static final MapCodec<LightSensor> CODEC = Mc.blockCodec(LightSensor::new);
 
     /** false = modo noche (por hora), true = modo oscuridad (por nivel de luz) */
     public static final BooleanProperty DARK_MODE = BooleanProperty.create("dark_mode");
@@ -156,7 +157,8 @@ public class LightSensor extends AbstractNightLight {
         }
     }
 
-    @Override public MapCodec<? extends Block> codec() { return CODEC; }
+    // Sin @Override: 26.3 ya no tiene codec() en los bloques (ver compat.Mc)
+    public MapCodec<? extends Block> codec() { return CODEC; }
 
     /** Pegada a la cara donde hiciste click: el apoyo es esa misma cara. */
     @org.jetbrains.annotations.Nullable @Override
