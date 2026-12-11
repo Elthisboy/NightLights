@@ -107,6 +107,12 @@ loom {
             runDir('runs/clientTest')
             vmArg "-Dnightlights.viewer=${viewer ?: ''}"
             vmArg "-Dnightlights.ldl=${project.hasProperty('ldl')}"
+            if (project.hasProperty('showcase')) {
+                // Galeria con shaders: Iris + Sodium y el pack, fijados por el estudio
+                // (scripts/fetch_dev_mods.py --loader fabric_shaders, tools/shaderpacks/)
+                vmArg '-Dnightlights.showcase=true'
+                vmArg "-Dfabric.addMods=${rootProject.file('../../../tools/mods/fabric_shaders').absolutePath}"
+            }
         }
     }
     mods {
@@ -117,7 +123,19 @@ loom {
 }
 
 tasks.named('runClientTest') {
-    doFirst { SmokeTestRun.prepare(file('runs/clientTest')) }
+    doFirst {
+        def dir = file('runs/clientTest')
+        SmokeTestRun.prepare(dir, project.hasProperty('showcase'))
+        def packs = rootProject.file('../../../tools/shaderpacks')
+        def pack = packs.listFiles()?.find { it.name.endsWith('.zip') }
+        if (project.hasProperty('showcase') && pack) {
+            copy { from pack; into new File(dir, 'shaderpacks') }
+            new File(dir, 'config').mkdirs()
+            new File(dir, 'config/iris.properties').text = "shaderPack=${pack.name}\nenableShaders=true\n"
+        } else {
+            new File(dir, 'config/iris.properties').delete()
+        }
+    }
 }
 
 // El datagen corre desde Fabric pero escribe en common, para que los dos

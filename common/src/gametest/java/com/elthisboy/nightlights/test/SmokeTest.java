@@ -77,6 +77,10 @@ public final class SmokeTest {
         }
         ticks++;
         MinecraftServer server = mc.getSingleplayerServer();
+        if (Showcase.enabled()) { // -Pshowcase: solo la galeria, sin las comprobaciones
+            if (Showcase.tick(mc, server, ticks)) finish(mc);
+            return;
+        }
         switch (ticks) {
             case 60 -> server.execute(() -> {
                 run(server, "time set midnight");
