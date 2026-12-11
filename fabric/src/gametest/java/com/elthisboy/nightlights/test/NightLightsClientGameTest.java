@@ -121,7 +121,7 @@ public class NightLightsClientGameTest implements FabricClientGameTest {
         ItemStack red = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("red_dye")));
         CraftingInput input = CraftingInput.of(2, 1, List.of(lightStack, red));
         boolean matches = LightDyeRecipe.INSTANCE.matches(input, level);
-        ItemStack result = LightDyeRecipe.INSTANCE.assemble(input);
+        ItemStack result = LightDyeRecipe.INSTANCE.assemble(input, level.registryAccess());
         var props = result.get(DataComponents.BLOCK_STATE);
         check("dye recipe colours the item", matches && props != null
                 && props.toString().contains("red"), String.valueOf(props));

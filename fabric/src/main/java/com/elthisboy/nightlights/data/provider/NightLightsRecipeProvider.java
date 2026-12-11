@@ -8,7 +8,7 @@ import com.elthisboy.nightlights.recipe.LightDyeRecipe;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.init.ItemInit;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import com.elthisboy.nightlights.compat.CompatRecipeProvider;
 import com.elthisboy.nightlights.compat.CompatRecipeProvider.Recipes;
 import net.minecraft.core.HolderLookup;
@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.Blocks;
 import java.util.concurrent.CompletableFuture;
 
 public class NightLightsRecipeProvider extends CompatRecipeProvider {
-    public NightLightsRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public NightLightsRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 
@@ -288,11 +288,11 @@ public class NightLightsRecipeProvider extends CompatRecipeProvider {
 
         // Copiar un control a otro. Es una receta especial: la logica esta en
         // ControlCopyRecipe, el JSON solo la habilita.
-        SpecialRecipeBuilder.special(() -> ControlCopyRecipe.INSTANCE)
+        SpecialRecipeBuilder.special(category -> ControlCopyRecipe.INSTANCE)
                 .save(recipeExporter, NightLights.id("control_copy").toString().toString());
 
         // Teñir una luz sin colocarla: luz teñible + tinte en la mesa.
-        SpecialRecipeBuilder.special(() -> LightDyeRecipe.INSTANCE)
+        SpecialRecipeBuilder.special(category -> LightDyeRecipe.INSTANCE)
                 .save(recipeExporter, NightLights.id("light_dye").toString().toString());
 
         //CABLE  (uno solo: guarda a que switch esta conectando, asi que no apila)

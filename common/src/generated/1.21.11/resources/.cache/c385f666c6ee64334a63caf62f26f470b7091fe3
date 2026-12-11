@@ -1,0 +1,8 @@
+// 1.21.11	-999999999-01-01T00:00:00	Night Lights/Advancements
+74d8bf948a4cbadab011eb38206626b9edcf6e0b data/nightlights/advancement/cable.json
+092961e3718f959e0b2eb435c735a0cfd7ec9bc1 data/nightlights/advancement/candles.json
+70b5fef013548605a161577e2476d094c24ef8be data/nightlights/advancement/control.json
+1563786ac6757f2c14f40f04dcf0f2ff697ac7cb data/nightlights/advancement/emergency_light.json
+fd73806379d364a458d61a0545a636524020b2a5 data/nightlights/advancement/light_sensor.json
+83834b85666ecf1207f089fd573b138e43f14157 data/nightlights/advancement/root.json
+fa600f6ab0c1c1ea8d9b7e864d430a0dcd63a2c0 data/nightlights/advancement/wall_switch.json

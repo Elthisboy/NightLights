@@ -93,7 +93,7 @@ public class EmergencyLight extends AbstractNightLight {
                 // Shift+click: alternar modo automatico / manual
                 boolean newAuto = !state.getValue(AUTO);
                 level.setBlock(pos, state.setValue(AUTO, newAuto), 3);
-                player.sendOverlayMessage(Component.translatable(newAuto
+                com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(newAuto
                     ? "block.nightlights.emergency_light.mode_auto"
                     : "block.nightlights.emergency_light.mode_manual"));
             } else if (!state.getValue(AUTO)) {

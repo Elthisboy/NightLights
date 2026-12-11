@@ -8,6 +8,7 @@ import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -27,10 +28,12 @@ import org.jetbrains.annotations.Nullable;
 public class LightDyeRecipe extends CustomRecipe {
 
     /** Sin parametros: el JSON solo nombra el tipo. Cada loader lo registra. */
-    public static final LightDyeRecipe INSTANCE = new LightDyeRecipe();
-    public static final RecipeSerializer<LightDyeRecipe> SERIALIZER = new RecipeSerializer<>(
-            com.mojang.serialization.MapCodec.unit(INSTANCE),
-            net.minecraft.network.codec.StreamCodec.unit(INSTANCE));
+    public static final LightDyeRecipe INSTANCE = new LightDyeRecipe(CraftingBookCategory.MISC);
+    public static final RecipeSerializer<LightDyeRecipe> SERIALIZER = new CustomRecipe.Serializer<>(category -> INSTANCE);
+
+    public LightDyeRecipe(CraftingBookCategory category) {
+        super(category);
+    }
 
     /** La luz teñible que hay en la mesa, o null si no hay exactamente una. */
     @Nullable
@@ -55,8 +58,8 @@ public class LightDyeRecipe extends CustomRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.isEmpty()) continue;
-            net.minecraft.world.item.DyeColor dyeColor = stack.get(net.minecraft.core.component.DataComponents.DYE);
-            if (!(stack.getItem() instanceof DyeItem) || dyeColor == null) continue;
+            if (!(stack.getItem() instanceof DyeItem dyeItem)) continue;
+            DyeColor dyeColor = dyeItem.getDyeColor();
 
             if (found != null) return null; // dos tintes: no se sabe cual gana
             found = dyeColor;
@@ -89,7 +92,7 @@ public class LightDyeRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input) {
+    public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
         ItemStack light = findLight(input);
         DyeColor dye = findDye(input);
         if (light == null || dye == null) return ItemStack.EMPTY;

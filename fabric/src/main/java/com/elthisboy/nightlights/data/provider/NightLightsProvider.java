@@ -6,7 +6,7 @@ import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
 import com.elthisboy.nightlights.init.BlockInit;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -38,7 +38,7 @@ public class NightLightsProvider implements DataProvider {
     private final PackOutput.PathProvider blockstates;
     private final PackOutput.PathProvider items;
 
-    public NightLightsProvider(FabricPackOutput output) {
+    public NightLightsProvider(FabricDataOutput output) {
         this.blockstates = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
         this.items = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items");
     }

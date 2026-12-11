@@ -9,7 +9,7 @@ import com.elthisboy.nightlights.blocks.entity.WallSwitchBlockEntity;
 import com.elthisboy.nightlights.network.ClientHooks;
 import com.elthisboy.nightlights.network.WallSwitchConfigPayload;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -260,7 +260,7 @@ public class WallSwitchScreen extends CompatScreen {
     // ── Dibujo ────────────────────────────────────────────────────────────────
 
     @Override
-    protected void background(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
+    protected void background(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
 
         // Panel opaco: sin esto el mundo se ve detras y no se lee nada
         gfx.fill(left - 2, top - 2, left + PANEL_W + 2, top + panelH + 2, COLOR_BORDER);
@@ -269,23 +269,23 @@ public class WallSwitchScreen extends CompatScreen {
     }
 
     @Override
-    protected void draw(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partialTick) {
+    protected void draw(GuiGraphics gfx, int mouseX, int mouseY, float partialTick) {
 
-        gfx.centeredText(font, smart
+        gfx.drawCenteredString(font, smart
                         ? Component.translatable("gui.nightlights.wall_switch.title_smart")
                         : title,
                 left + PANEL_W / 2, top + PADDING, 0xFFFFFFFF);
 
-        gfx.text(font, Component.translatable("gui.nightlights.wall_switch.channel"),
+        gfx.drawString(font, Component.translatable("gui.nightlights.wall_switch.channel"),
                 left + PADDING, yChannelLabel, COLOR_LABEL, false);
 
         drawLines(gfx, hintLines, yHint, COLOR_HINT);
         drawLines(gfx, statusLines, yStatus, COLOR_LABEL);
     }
 
-    private void drawLines(GuiGraphicsExtractor gfx, List<FormattedCharSequence> lines, int y, int color) {
+    private void drawLines(GuiGraphics gfx, List<FormattedCharSequence> lines, int y, int color) {
         for (int i = 0; i < lines.size(); i++) {
-            gfx.text(font, lines.get(i), left + PADDING, y + i * LINE_H, color, false);
+            gfx.drawString(font, lines.get(i), left + PADDING, y + i * LINE_H, color, false);
         }
     }
 

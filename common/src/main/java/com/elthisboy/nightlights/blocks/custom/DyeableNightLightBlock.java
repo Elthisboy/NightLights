@@ -81,10 +81,10 @@ public class DyeableNightLightBlock extends NightLightBlock {
      */
     public static InteractionResult tryDye(ItemStack stack, BlockState state, Level level,
                                                BlockPos pos, Player player) {
-        net.minecraft.world.item.DyeColor dyeColor = stack.get(net.minecraft.core.component.DataComponents.DYE);
-        if (!(stack.getItem() instanceof DyeItem) || dyeColor == null) {
+        if (!(stack.getItem() instanceof DyeItem dyeItem)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
+        net.minecraft.world.item.DyeColor dyeColor = dyeItem.getDyeColor();
         if (state.getValue(COLOR) == dyeColor) {
             return InteractionResult.CONSUME; // ya es de ese color
         }

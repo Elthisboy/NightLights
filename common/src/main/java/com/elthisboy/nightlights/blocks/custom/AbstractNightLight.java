@@ -70,7 +70,7 @@ public abstract class AbstractNightLight extends Block implements SimpleWaterlog
                 // Shift+Click: cycle channel 0→1→2...→8→0
                 int next = (state.getValue(CHANNEL) + 1) % 9;
                 level.setBlock(pos, state.setValue(CHANNEL, next), 3);
-                player.sendOverlayMessage(Component.translatable(next == 0
+                com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(next == 0
                     ? "block.nightlights.channel.none"
                     : "block.nightlights.channel.set", next));
             } else {

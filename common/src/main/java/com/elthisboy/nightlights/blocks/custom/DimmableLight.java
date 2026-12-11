@@ -93,7 +93,7 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
             if (player.isShiftKeyDown()) {
                 // Shift+click: apagar
                 level.setBlock(pos, state.setValue(LIGHT_LEVEL, 0), 3);
-                player.sendOverlayMessage(Component.translatable("block.nightlights.dimmable_light.off"));
+                com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable("block.nightlights.dimmable_light.off"));
             } else {
                 // Click: subir nivel (cicla 0→1→2→3→0)
                 int next = (state.getValue(LIGHT_LEVEL) + 1) % 4;
@@ -104,7 +104,7 @@ public class DimmableLight extends Block implements SimpleWaterloggedBlock, Togg
                     "block.nightlights.dimmable_light.level_2",
                     "block.nightlights.dimmable_light.level_3"
                 };
-                player.sendOverlayMessage(Component.translatable(keys[next]));
+                com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(keys[next]));
             }
         }
         return InteractionResult.SUCCESS;

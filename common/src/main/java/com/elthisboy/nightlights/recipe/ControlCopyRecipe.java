@@ -4,6 +4,7 @@ import com.elthisboy.nightlights.items.custom.Control;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
@@ -20,10 +21,12 @@ import net.minecraft.world.level.Level;
 public class ControlCopyRecipe extends CustomRecipe {
 
     /** Sin parametros: el JSON solo nombra el tipo. Cada loader lo registra. */
-    public static final ControlCopyRecipe INSTANCE = new ControlCopyRecipe();
-    public static final RecipeSerializer<ControlCopyRecipe> SERIALIZER = new RecipeSerializer<>(
-            com.mojang.serialization.MapCodec.unit(INSTANCE),
-            net.minecraft.network.codec.StreamCodec.unit(INSTANCE));
+    public static final ControlCopyRecipe INSTANCE = new ControlCopyRecipe(CraftingBookCategory.MISC);
+    public static final RecipeSerializer<ControlCopyRecipe> SERIALIZER = new CustomRecipe.Serializer<>(category -> INSTANCE);
+
+    public ControlCopyRecipe(CraftingBookCategory category) {
+        super(category);
+    }
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
@@ -48,7 +51,7 @@ public class ControlCopyRecipe extends CustomRecipe {
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input) {
+    public ItemStack assemble(CraftingInput input, net.minecraft.core.HolderLookup.Provider registries) {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.getItem() instanceof Control && !Control.getLights(stack).isEmpty()) {

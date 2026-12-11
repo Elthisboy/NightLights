@@ -4,7 +4,7 @@ import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.blocks.BlockInfo;
 import com.elthisboy.nightlights.config.NightLightsConfig;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -49,7 +49,7 @@ public final class BlockInfoOverlay {
     /** Lo pone en true el inicializador de cliente si detecta Jade o TOP. */
     public static boolean suppressed = false;
 
-    public static void render(GuiGraphicsExtractor gfx) {
+    public static void render(GuiGraphics gfx) {
         if (suppressed || !NightLightsConfig.get().showBlockInfo) return;
 
         Minecraft mc = Minecraft.getInstance();
@@ -89,7 +89,7 @@ public final class BlockInfoOverlay {
         // Con sombra: el fondo es translucido, asi que el texto tiene que
         // aguantar cualquier cosa que quede detras
         for (int i = 0; i < all.size(); i++) {
-            gfx.text(font, all.get(i), x + PADDING, y + PADDING + i * LINE_H,
+            gfx.drawString(font, all.get(i), x + PADDING, y + PADDING + i * LINE_H,
                     i == 0 ? 0xFFFFFFFF : 0xFFCFCFCF, true);
         }
     }

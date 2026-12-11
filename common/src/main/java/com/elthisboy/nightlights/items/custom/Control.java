@@ -64,7 +64,7 @@ public class Control extends Item {
         if (player.isShiftKeyDown()) {
             if (!getLights(stack).isEmpty()) {
                 setLights(stack, new LinkedHashSet<>());
-                player.sendOverlayMessage(
+                com.elthisboy.nightlights.compat.Mc.overlay(player, 
                         Component.translatable("item.nightlights.control.cleared"));
             }
             return InteractionResult.SUCCESS;
@@ -91,7 +91,7 @@ public class Control extends Item {
             if (!added) lights.remove(pos.immutable());
             setLights(stack, lights);
 
-            player.sendOverlayMessage(Component.translatable(added
+            com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(added
                     ? "item.nightlights.control.linked"
                     : "item.nightlights.control.unlinked", lights.size()));
             level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
@@ -108,7 +108,7 @@ public class Control extends Item {
     private static void trigger(ServerLevel level, Player player, ItemStack stack) {
         Set<BlockPos> lights = getLights(stack);
         if (lights.isEmpty()) {
-            player.sendOverlayMessage(Component.translatable("item.nightlights.control.nothing_linked")
+            com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable("item.nightlights.control.nothing_linked")
                     .withStyle(ChatFormatting.RED));
             return;
         }
@@ -135,13 +135,13 @@ public class Control extends Item {
         }
 
         if (changed == 0) {
-            player.sendOverlayMessage(Component.translatable("item.nightlights.control.none_loaded")
+            com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable("item.nightlights.control.none_loaded")
                     .withStyle(ChatFormatting.RED));
             return;
         }
 
         setLastOn(stack, turnOn);
-        player.sendOverlayMessage(Component.translatable(turnOn
+        com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(turnOn
                 ? "item.nightlights.control.activated"
                 : "item.nightlights.control.deactivated", changed));
         level.playSound(null, player.blockPosition(),

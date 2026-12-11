@@ -151,7 +151,7 @@ public final class NightLightsNeoForgeSmokeTest {
 
         Block light = BuiltInRegistries.BLOCK.getValue(NightLights.id("modern_light_0"));
         CraftingInput input = CraftingInput.of(2, 1, List.of(new ItemStack(light), new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("red_dye")))));
-        var props = LightDyeRecipe.INSTANCE.assemble(input).get(DataComponents.BLOCK_STATE);
+        var props = LightDyeRecipe.INSTANCE.assemble(input, server.registryAccess()).get(DataComponents.BLOCK_STATE);
         check("dye recipe colours the item", LightDyeRecipe.INSTANCE.matches(input, level)
                 && props != null && props.toString().contains("red"), String.valueOf(props));
 

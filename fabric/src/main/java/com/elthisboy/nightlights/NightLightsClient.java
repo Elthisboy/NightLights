@@ -3,7 +3,6 @@ package com.elthisboy.nightlights;
 import com.elthisboy.nightlights.compat.FabricCompat;
 import com.elthisboy.nightlights.compat.Mc;
 import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.world.level.block.Block;
 import com.elthisboy.nightlights.client.BlockInfoOverlay;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -66,7 +65,7 @@ public class NightLightsClient implements ClientModInitializer {
             if (hasDynamicLights && NightLightsConfig.get().showJoinMessage) {
                 client.execute(() -> {
                     if (client.player != null) {
-                        client.player.sendSystemMessage(Component.translatable("message.nightlights.dynamic_lights_found"));
+                        client.player.displayClientMessage(Component.translatable("message.nightlights.dynamic_lights_found"), false);
                     }
                 });
             }
@@ -93,7 +92,8 @@ public class NightLightsClient implements ClientModInitializer {
     private static void registerDyeTints() {
         // Una fuente por tintindex (0 tiñe, 1 brilla en blanco, 2 ambas). Los
         // items eligen su color en items/*.json, sin codigo.
-        BlockColorRegistry.register(com.elthisboy.nightlights.client.LightTints.sources(),
+        net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry.BLOCK.register(
+                com.elthisboy.nightlights.client.LightTints.color(),
                 DyeableNightLightBlock.allDyeable().toArray(Block[]::new));
     }
 

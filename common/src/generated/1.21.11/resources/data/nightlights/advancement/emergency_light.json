@@ -1,0 +1,34 @@
+{
+  "parent": "nightlights:wall_switch",
+  "criteria": {
+    "has_emergency": {
+      "conditions": {
+        "items": [
+          {
+            "items": "nightlights:emergency_light"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nightlights.emergency_light.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "nightlights:emergency_light"
+    },
+    "title": {
+      "translate": "advancements.nightlights.emergency_light.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_emergency"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

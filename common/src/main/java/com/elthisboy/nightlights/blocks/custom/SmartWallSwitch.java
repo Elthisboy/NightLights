@@ -100,7 +100,7 @@ public class SmartWallSwitch extends WallSwitch {
             // BlockEntity cubre lo que paso en el medio, asi que no se pierde
             // ningun horario por no mirar cada tick.
             if (smart.hasSchedule() && server.getGameTime() % 20 == 0) {
-                Boolean action = smart.dueAction(server.getOverworldClockTime());
+                Boolean action = smart.dueAction(server.getServer().overworld().getDayTime());
                 if (action != null) {
                     fire(server, pos, st, action);
                 }

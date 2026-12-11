@@ -1,0 +1,21 @@
+package com.elthisboy.nightlights.compat;
+
+import net.minecraft.client.gui.GuiGraphics;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+import java.util.function.Consumer;
+
+/** Lo que cambia en NeoForge entre versiones de 26.x. Esta copia: 26.1. */
+public final class NeoCompat {
+    private static boolean hudAdded = false;
+
+    private NeoCompat() {}
+
+    /** Dibuja sobre el HUD despues de vanilla. Se registra una sola vez. */
+    public static void addHud(Consumer<GuiGraphics> draw) {
+        if (hudAdded) return;
+        hudAdded = true;
+        NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post.class, event -> draw.accept(event.getGuiGraphics()));
+    }
+}

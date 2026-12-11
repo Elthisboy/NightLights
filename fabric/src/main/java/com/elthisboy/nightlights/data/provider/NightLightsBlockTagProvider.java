@@ -3,8 +3,8 @@ package com.elthisboy.nightlights.data.provider;
 import com.elthisboy.nightlights.NightLights;
 import com.elthisboy.nightlights.blocks.LightCatalog;
 import com.elthisboy.nightlights.init.BlockInit;
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -13,8 +13,8 @@ import net.minecraft.world.level.block.Block;
 
 import java.util.concurrent.CompletableFuture;
 
-public class NightLightsBlockTagProvider extends FabricTagsProvider.BlockTagsProvider {
-    public NightLightsBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvider {
+    public NightLightsBlockTagProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, registriesFuture);
     }
 

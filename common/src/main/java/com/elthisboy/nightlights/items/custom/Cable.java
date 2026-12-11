@@ -72,7 +72,7 @@ public class Cable extends Item {
         if (player.isShiftKeyDown() && getLinkingSwitch(stack) != null) {
             if (!level.isClientSide()) {
                 clearLinkingSwitch(stack);
-                player.sendOverlayMessage(
+                com.elthisboy.nightlights.compat.Mc.overlay(player, 
                         Component.translatable("item.nightlights.cable.mode_off"));
             }
             return InteractionResult.SUCCESS;
@@ -95,7 +95,7 @@ public class Cable extends Item {
         if (player.isShiftKeyDown()) {
             if (getLinkingSwitch(stack) == null) return InteractionResult.PASS;
             clearLinkingSwitch(stack);
-            player.sendOverlayMessage(
+            com.elthisboy.nightlights.compat.Mc.overlay(player, 
                     Component.translatable("item.nightlights.cable.mode_off"));
             return InteractionResult.SUCCESS;
         }
@@ -106,7 +106,7 @@ public class Cable extends Item {
                 return InteractionResult.PASS;
             }
             setLinkingSwitch(stack, pos);
-            player.sendOverlayMessage(Component.translatable(
+            com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(
                     "item.nightlights.cable.mode_on", be.linkedLights().size(), be.radius()));
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 0.5F, 1.2F);
             // Marca de una lo que ya esta cableado, para no adivinar
@@ -118,13 +118,13 @@ public class Cable extends Item {
         if (isLinkable(state)) {
             BlockPos switchPos = getLinkingSwitch(stack);
             if (switchPos == null) {
-                player.sendOverlayMessage(Component.translatable("item.nightlights.cable.no_switch")
+                com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable("item.nightlights.cable.no_switch")
                         .withStyle(ChatFormatting.RED));
                 return InteractionResult.SUCCESS;
             }
             if (!(serverLevel.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity be)) {
                 clearLinkingSwitch(stack);
-                player.sendOverlayMessage(Component.translatable("item.nightlights.cable.switch_gone")
+                com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable("item.nightlights.cable.switch_gone")
                         .withStyle(ChatFormatting.RED));
                 return InteractionResult.SUCCESS;
             }
@@ -132,7 +132,7 @@ public class Cable extends Item {
             // El alcance del switch limita hasta donde llega el cable
             int reach = be.radius();
             if (!withinReach(switchPos, pos, reach)) {
-                player.sendOverlayMessage(Component.translatable(
+                com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(
                         "item.nightlights.cable.too_far", reach).withStyle(ChatFormatting.RED));
                 serverLevel.playSound(null, pos, SoundEvents.NOTE_BLOCK_BASS.value(),
                         SoundSource.BLOCKS, 0.4F, 0.8F);
@@ -140,7 +140,7 @@ public class Cable extends Item {
             }
 
             boolean linked = be.toggleLink(pos);
-            player.sendOverlayMessage(Component.translatable(linked
+            com.elthisboy.nightlights.compat.Mc.overlay(player, Component.translatable(linked
                     ? "item.nightlights.cable.linked"
                     : "item.nightlights.cable.unlinked", be.linkedLights().size()));
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS,
@@ -174,7 +174,7 @@ public class Cable extends Item {
         if (!isHeld(stack, entity, selected)) {
             clearLinkingSwitch(stack);
             if (entity instanceof Player player) {
-                player.sendOverlayMessage(
+                com.elthisboy.nightlights.compat.Mc.overlay(player, 
                         Component.translatable("item.nightlights.cable.mode_off"));
             }
             return;

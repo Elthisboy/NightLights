@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "C": "minecraft:clock",
+    "R": "#c:dusts/redstone",
+    "W": "nightlights:wall_switch"
+  },
+  "pattern": [
+    " C ",
+    "RWR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nightlights:smart_wall_switch"
+  }
+}

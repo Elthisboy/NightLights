@@ -19,9 +19,9 @@ public final class NightLightsColorsNeoForge {
     private NightLightsColorsNeoForge() {}
 
     @SubscribeEvent
-    public static void registerBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
+    public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
         // Una fuente por tintindex: 0 se tiñe, 1 brilla en blanco, 2 las dos cosas
-        event.register(com.elthisboy.nightlights.client.LightTints.sources(),
+        event.register(com.elthisboy.nightlights.client.LightTints.color(),
                 DyeableNightLightBlock.allDyeable().toArray(Block[]::new));
     }
 }
