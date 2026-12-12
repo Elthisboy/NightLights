@@ -22,6 +22,7 @@ public final class NightLightsConfig {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static NightLightsConfig instance = new NightLightsConfig();
+    private static Path file;
 
     // ── Wall Switch ───────────────────────────────────────────────────────────
 
@@ -77,6 +78,19 @@ public final class NightLightsConfig {
      */
     public boolean showBlockInfo = true;
 
+    /**
+     * Opcional, para modpacks tecnicos: los interruptores necesitan energia
+     * (FE en NeoForge, Team Reborn Energy en Fabric) para mantener sus luces
+     * prendidas. Apagado por defecto: el mod funciona sin energia.
+     */
+    public boolean requireEnergy = false;
+
+    /** FE por tick que gasta cada luz prendida por un interruptor. */
+    public int energyPerLight = 1;
+
+    /** Energia que guarda cada interruptor. */
+    public int switchEnergyCapacity = 10000;
+
     // ── Carga ─────────────────────────────────────────────────────────────────
 
     public static NightLightsConfig get() {
@@ -89,7 +103,7 @@ public final class NightLightsConfig {
      * con los valores por defecto en vez de tirar el arranque abajo.
      */
     public static void load(Path configDir) {
-        Path file = configDir.resolve(NightLights.MOD_ID + ".json");
+        file = configDir.resolve(NightLights.MOD_ID + ".json");
         try {
             if (Files.exists(file)) {
                 try (Reader reader = Files.newBufferedReader(file)) {
@@ -106,6 +120,7 @@ public final class NightLightsConfig {
                     file, e);
             instance = new NightLightsConfig();
         }
+        ShaderPatch.export(configDir);
     }
 
     /** Evita que un valor absurdo en el JSON haga escanear medio mundo. */
@@ -116,6 +131,19 @@ public final class NightLightsConfig {
         lightSensorDarkThreshold = Math.clamp(lightSensorDarkThreshold, 0, 15);
         emergencyLightRadius     = Math.clamp(emergencyLightRadius, 1, 64);
         controlRadius            = Math.clamp(controlRadius, 1, 32);
+        energyPerLight           = Math.clamp(energyPerLight, 1, 100);
+        switchEnergyCapacity     = Math.clamp(switchEnergyCapacity, 1000, 1_000_000);
+    }
+
+    /** Guarda los valores actuales, por ejemplo al cerrar la pantalla de ajustes. */
+    public static void save() {
+        if (file == null) return;
+        instance.clamp();
+        try {
+            save(file);
+        } catch (IOException e) {
+            NightLights.LOGGER.error("[NightLights] No se pudo guardar {}", file, e);
+        }
     }
 
     private static void save(Path file) throws IOException {

@@ -59,6 +59,11 @@ public final class NightLightsNeoForgeSmokeTest {
                 var screen = com.elthisboy.nightlights.compat.Mc.screen(mc);
                 String name = screen == null ? "none" : screen.getClass().getName() + " " + screen.getTitle().getString();
                 NightLights.LOGGER.info("[nightlights-test] waiting for world, screen={}", name);
+                // El mundo de prueba viene de una version anterior: acepta el aviso de actualizacion
+                if (screen != null && (name.contains("BackupConfirmScreen") || name.contains("Upgrad"))) {
+                    acceptUpgrade(screen);
+                    return;
+                }
                 // Error o aviso de carga de mods, o mas de 2 minutos sin mundo: falla y cierra
                 if (name.contains("LoadingErrorScreen") || waiting >= 2400) {
                     check("game reaches the world", false, name);
@@ -99,6 +104,25 @@ public final class NightLightsNeoForgeSmokeTest {
                 finish(mc);
             }
             default -> { }
+        }
+    }
+
+    /** Pulsa el primer boton que no sea Cancelar (cargar / seguir). Por reflexion: onPress cambia de firma. */
+    private static void acceptUpgrade(net.minecraft.client.gui.screens.Screen screen) {
+        for (var child : screen.children()) {
+            if (!(child instanceof net.minecraft.client.gui.components.AbstractButton button)) continue;
+            String text = button.getMessage().getString().toLowerCase(java.util.Locale.ROOT);
+            if (text.contains("cancel") || text.contains("back")) continue;
+            for (var m : net.minecraft.client.gui.components.AbstractButton.class.getMethods()) {
+                if (!m.getName().equals("onPress")) continue;
+                try {
+                    m.invoke(button, new Object[m.getParameterCount()]);
+                    NightLights.LOGGER.info("[nightlights-test] pressed '{}' on {}", text, screen.getClass().getSimpleName());
+                    return;
+                } catch (ReflectiveOperationException e) {
+                    NightLights.LOGGER.warn("[nightlights-test] could not press '{}'", text, e);
+                }
+            }
         }
     }
 
@@ -173,6 +197,7 @@ public final class NightLightsNeoForgeSmokeTest {
         }
         BlockState first = level.getBlockState(new BlockPos(0, 100, 0));
         check("lights give light", first.getLightEmission() > 0, first.toString());
+        CompatChecks.run(server.overworld(), NightLightsNeoForgeSmokeTest::check);
     }
 
     private static BlockState with(BlockState state, String name, boolean value) {

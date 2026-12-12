@@ -1,0 +1,17 @@
+{
+  "name": "Luz regulable",
+  "icon": "nightlights:dimmable_light",
+  "category": "nightlights:lights",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:dimmable_light",
+      "text": "Clic derecho para pasar por 4 niveles de brillo. Agachado y clic para apagarla."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:dimmable_light"
+    }
+  ]
+}

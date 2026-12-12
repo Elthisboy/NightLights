@@ -2,6 +2,33 @@
 
 Fabric y NeoForge. Hasta la 1.4.0, solo Minecraft 1.21.1.
 
+## 1.6.0
+
+### Luz de colores con shaders
+
+Las luces teñidas ahora pueden dar luz de su propio color con shaders que
+soportan luz de colores. En `compat/shaders/` (y en la página del mod) hay un
+parche para Complementary Reimagined / Unbound con instrucciones: activar
+"Advanced Color Tracing" y "Colored Candle Lighting".
+
+### Compatibilidad para modpacks (todo opcional)
+
+- **Tintes de otros mods:** cualquier item de los tags comunes `c:dyes/<color>`
+  tiñe las luces, con clic o en la mesa de crafteo.
+- **Pantalla de ajustes en el juego:** desde Mod Menu en Fabric o el botón
+  Config de la lista de mods en NeoForge.
+- **Energía opcional:** con `requireEnergy` en la config, los interruptores
+  necesitan FE (NeoForge) o Team Reborn Energy (Fabric) para mantener sus luces
+  prendidas. Viene apagado.
+- **Tags:** `nightlights:lights` y `nightlights:dyeable_lights` (bloques e
+  items) para datapacks, KubeJS y otros mods.
+- **CC:Tweaked (26.1 a 26.3):** los interruptores son periféricos
+  (`nightlights_switch`): prender, apagar, canal y alcance desde una computadora.
+- **Libro guía (Patchouli, 26.1):** libro + polvo de glowstone da la guía del
+  mod, en inglés y español.
+
+Guía para armadores de modpacks: `compat/MODPACKS.md`.
+
 ## 1.5.0
 
 ### Minecraft 26.1, 26.2, 26.3 y 26.4

@@ -1,0 +1,20 @@
+{
+  "name": "Interruptor",
+  "icon": "nightlights:wall_switch",
+  "category": "nightlights:control",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Clic derecho sobre el interruptor para prender o apagar todas las luces cercanas. $(br2)Agachado y clic abre sus ajustes: alcance, canal, redstone y una demora para encenderlas una por una."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:wall_switch"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Canales$(): agachado y clic sobre una luz le cambia el canal; poné el mismo canal en el interruptor y solo manejará las luces de ese canal."
+    }
+  ]
+}

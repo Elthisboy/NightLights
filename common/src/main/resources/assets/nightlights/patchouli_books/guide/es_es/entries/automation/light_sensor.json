@@ -1,0 +1,16 @@
+{
+  "name": "Sensor de luz",
+  "icon": "nightlights:light_sensor",
+  "category": "nightlights:automation",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Prende solo las luces cercanas. Agachado y clic cambia entre $(bold)noche$() (luz del cielo) y $(bold)oscuridad$() (cualquier lugar oscuro, como cuevas)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:light_sensor"
+    }
+  ]
+}

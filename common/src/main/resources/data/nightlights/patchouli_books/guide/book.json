@@ -1,0 +1,10 @@
+{
+  "name": "book.nightlights.guide.name",
+  "landing_text": "book.nightlights.guide.landing",
+  "subtitle": "book.nightlights.guide.subtitle",
+  "use_resource_pack": true,
+  "i18n": true,
+  "book_texture": "patchouli:textures/gui/book_brown.png",
+  "model": "patchouli:book_brown",
+  "show_progress": false
+}

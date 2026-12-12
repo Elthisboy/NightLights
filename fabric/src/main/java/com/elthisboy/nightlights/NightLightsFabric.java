@@ -21,5 +21,11 @@ public class NightLightsFabric implements ModInitializer {
         ItemInit.load();
         BlockInit.load();
         ItemGroupInit.load();
+        if (FabricLoader.getInstance().isModLoaded("computercraft")) {
+            com.elthisboy.nightlights.compat.ComputerCraftFabric.register();
+        }
+        if (FabricLoader.getInstance().isModLoaded("team_reborn_energy")) {
+            com.elthisboy.nightlights.compat.EnergyFabric.register();
+        }
     }
 }

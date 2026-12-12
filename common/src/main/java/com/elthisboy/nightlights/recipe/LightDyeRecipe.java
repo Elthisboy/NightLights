@@ -4,7 +4,6 @@ import com.elthisboy.nightlights.blocks.custom.DyeableNightLightBlock;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -55,8 +54,8 @@ public class LightDyeRecipe extends CustomRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.isEmpty()) continue;
-            net.minecraft.world.item.DyeColor dyeColor = stack.get(net.minecraft.core.component.DataComponents.DYE);
-            if (!(stack.getItem() instanceof DyeItem) || dyeColor == null) continue;
+            DyeColor dyeColor = com.elthisboy.nightlights.items.Dyes.colorOf(stack);
+            if (dyeColor == null) continue;
 
             if (found != null) return null; // dos tintes: no se sabe cual gana
             found = dyeColor;

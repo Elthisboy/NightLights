@@ -1,0 +1,17 @@
+{
+  "name": "Dimmable light",
+  "icon": "nightlights:dimmable_light",
+  "category": "nightlights:lights",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:dimmable_light",
+      "text": "Right-click to step through 4 brightness levels. Sneak-click to turn it off."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:dimmable_light"
+    }
+  ]
+}

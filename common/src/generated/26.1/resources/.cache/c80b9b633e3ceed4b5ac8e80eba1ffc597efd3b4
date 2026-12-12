@@ -1,4 +1,6 @@
 // 26.1.2	-999999999-01-01T00:00:00	Night Lights/Tags for minecraft:block
+f93d2edf616afd405c59ff02c7c5c8119def9525 data/nightlights/tags/block/dyeable_lights.json
+4998f4aae09c9ef12125fabcb9860d956a96bd70 data/nightlights/tags/block/lights.json
 e13ec8125fe6af45851e5553cfe9630d567a29be data/nightlights/tags/block/medieval_light.json
 f93d2edf616afd405c59ff02c7c5c8119def9525 data/nightlights/tags/block/modern_light.json
 8f50951c5e794331ac62caff4a6c89f1a3546d78 data/nightlights/tags/block/modern_light_dark.json

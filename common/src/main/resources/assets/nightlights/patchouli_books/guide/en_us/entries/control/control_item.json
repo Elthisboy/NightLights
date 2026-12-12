@@ -1,0 +1,16 @@
+{
+  "name": "Control",
+  "icon": "nightlights:control",
+  "category": "nightlights:control",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A remote for your lights. Sneak-click a light to add or remove it, then right-click anywhere to turn them all on or off. Sneak-click the air to empty it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:control"
+    }
+  ]
+}

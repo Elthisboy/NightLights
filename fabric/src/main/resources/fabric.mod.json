@@ -22,6 +22,9 @@
 		"client": [
 			"com.elthisboy.nightlights.NightLightsClient"
 		],
+		"modmenu": [
+			"com.elthisboy.nightlights.compat.ModMenuIntegration"
+		],
 		"fabric-datagen": [
 			"com.elthisboy.nightlights.NightLightsDataGenerator"
 		],
@@ -37,6 +40,7 @@
 	},
 	"suggests": {
 		"lambdynlights": "*",
-		"jade": "*"
+		"jade": "*",
+		"modmenu": "*"
 	}
 }

@@ -16,6 +16,17 @@ dependencies {
 
     // Solo para compilar contra su API. El mod funciona sin Jade instalado.
     compileOnly "maven.modrinth:jade:${jade_fabric_version}+fabric"
+    // Mod Menu: boton de ajustes (opcional). -Pmodmenu lo carga en la prueba
+    compileOnly "maven.modrinth:modmenu:${modmenu_version}"
+    if (project.hasProperty('modmenu')) localRuntime "maven.modrinth:modmenu:${modmenu_version}"
+    // Team Reborn Energy: los interruptores reciben energia (opcional). -Penergy la carga en la prueba
+    compileOnly "teamreborn:energy:${tr_energy_version}"
+    if (project.hasProperty('energy')) localRuntime "teamreborn:energy:${tr_energy_version}"
+    // CC:Tweaked: periferico del interruptor (opcional). cct_mc = la version de MC de su API
+    compileOnly "cc.tweaked:cc-tweaked-${cct_mc}-fabric-api:${cct_version}"
+    // Patchouli (libro guia) en la prueba: -Ppatchouli (solo hay build para 26.1)
+    if (project.hasProperty('patchouli')) localRuntime "maven.modrinth:patchouli:${patchouli_fabric}"
+    if (project.hasProperty('cct')) localRuntime "cc.tweaked:cc-tweaked-${cct_mc}-fabric:${cct_version}"
 
     // Sin bloque 'mappings' y con implementation en vez de modImplementation:
     // desde 26.x Minecraft se distribuye sin ofuscar, asi que no hay nada que

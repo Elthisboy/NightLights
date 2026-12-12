@@ -1,0 +1,17 @@
+{
+  "name": "Smart wall switch",
+  "icon": "nightlights:smart_wall_switch",
+  "category": "nightlights:control",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:smart_wall_switch",
+      "text": "Works like a wall switch, and you can give it a time of day to turn its lights on and off by itself."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:smart_wall_switch"
+    }
+  ]
+}

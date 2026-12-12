@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#nightlights:modern_light",
+    "#nightlights:modern_light_dark",
+    "#nightlights:medieval_light",
+    "#nightlights:wooden_lamp",
+    "nightlights:dimmable_light",
+    "nightlights:emergency_light"
+  ]
+}

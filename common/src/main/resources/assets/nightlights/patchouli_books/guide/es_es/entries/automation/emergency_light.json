@@ -1,0 +1,16 @@
+{
+  "name": "Luz de emergencia",
+  "icon": "nightlights:emergency_light",
+  "category": "nightlights:automation",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Se enciende sola cuando se acercan mobs hostiles. Agachado y clic la pasa a modo manual."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:emergency_light"
+    }
+  ]
+}

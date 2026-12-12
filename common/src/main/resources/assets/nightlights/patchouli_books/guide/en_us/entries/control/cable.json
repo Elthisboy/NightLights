@@ -1,0 +1,16 @@
+{
+  "name": "Wiring cable",
+  "icon": "nightlights:cable",
+  "category": "nightlights:control",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Pick exactly which lights a switch controls. Right-click a switch with the cable, then click each light. Sneak-click to stop wiring. $(br2)Wired switches ignore channel and range."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:cable"
+    }
+  ]
+}

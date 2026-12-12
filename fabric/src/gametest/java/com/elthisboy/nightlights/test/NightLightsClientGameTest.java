@@ -146,6 +146,7 @@ public class NightLightsClientGameTest implements FabricClientGameTest {
         }
         check("lights give light", level.getBlockState(new BlockPos(0, 100, 0)).getLightEmission() > 0,
                 level.getBlockState(new BlockPos(0, 100, 0)).toString());
+        CompatChecks.run(level, this::check);
     }
 
     private static void giveDyedItems(TestSingleplayerContext sp) {

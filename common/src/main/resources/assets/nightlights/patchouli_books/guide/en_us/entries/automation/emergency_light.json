@@ -1,0 +1,16 @@
+{
+  "name": "Emergency light",
+  "icon": "nightlights:emergency_light",
+  "category": "nightlights:automation",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Turns itself on when hostile mobs come near. Sneak-click to switch to manual."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:emergency_light"
+    }
+  ]
+}

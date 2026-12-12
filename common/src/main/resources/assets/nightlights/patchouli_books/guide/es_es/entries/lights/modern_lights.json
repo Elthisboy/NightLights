@@ -1,0 +1,21 @@
+{
+  "name": "Luces modernas",
+  "icon": "nightlights:modern_light_13",
+  "category": "nightlights:lights",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Las luces modernas son paneles, tiras y focos para paredes, pisos y techos. $(br2)Clic derecho sobre una luz para encenderla o apagarla. Casi todas se pueden manejar con un $(l:control/wall_switch)Interruptor$()."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:modern_light_0"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:modern_light_0_dark",
+      "text": "Cada luz moderna tiene también un marco $(bold)oscuro$() para construcciones oscuras."
+    }
+  ]
+}

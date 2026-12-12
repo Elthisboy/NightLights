@@ -1,0 +1,17 @@
+{
+  "name": "Colours",
+  "icon": "minecraft:red_dye",
+  "category": "nightlights:lights",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Modern lights can be dyed. Click a placed light with any dye, or craft the light with a dye. $(br2)Dyes from other mods work too, as long as they are in the common dye tags."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:modern_light_13",
+      "text": "The light itself stays white in vanilla. With a shader pack that supports coloured light, the glow takes the colour too: see $(l:compat/shaders)Coloured light$()."
+    }
+  ]
+}

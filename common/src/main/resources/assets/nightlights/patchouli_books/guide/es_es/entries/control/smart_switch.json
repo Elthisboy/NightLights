@@ -1,0 +1,17 @@
+{
+  "name": "Interruptor inteligente",
+  "icon": "nightlights:smart_wall_switch",
+  "category": "nightlights:control",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:smart_wall_switch",
+      "text": "Funciona como un interruptor, y además le podés poner una hora para prender y apagar sus luces solo."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:smart_wall_switch"
+    }
+  ]
+}
