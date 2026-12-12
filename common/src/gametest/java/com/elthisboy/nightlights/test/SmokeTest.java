@@ -118,6 +118,14 @@ public final class SmokeTest {
             case 352 -> mc.setScreen(null);
             case 355 -> Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_lantern.png",
                     mc.getMainRenderTarget(), msg -> {});
+            case 360 -> mc.setScreen(new com.elthisboy.nightlights.client.ConfigScreen(null));
+            case 363 -> {
+                check("settings screen opens", mc.screen instanceof com.elthisboy.nightlights.client.ConfigScreen,
+                        String.valueOf(mc.screen));
+                Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_config.png",
+                        mc.getMainRenderTarget(), msg -> {});
+            }
+            case 366 -> mc.setScreen(null);
             case 370 -> finish(mc);
             default -> { }
         }
@@ -207,6 +215,14 @@ public final class SmokeTest {
         var props = recipe.assemble(input, server.registryAccess()).get(DataComponents.BLOCK_STATE);
         check("dye recipe colours the item", recipe.matches(input, level)
                 && props != null && props.toString().contains("red"), String.valueOf(props));
+
+        // Un tinte de otro mod: la prueba pone la lana azul en el tag comun c:dyes/blue
+        ItemStack modDye = new ItemStack(Items.BLUE_WOOL);
+        CraftingInput modInput = CraftingInput.of(2, 1, List.of(new ItemStack(light), modDye));
+        var modProps = recipe.assemble(modInput, server.registryAccess()).get(DataComponents.BLOCK_STATE);
+        check("dyes from other mods (c:dyes tag)",
+                com.elthisboy.nightlights.items.Dyes.colorOf(modDye) == DyeColor.BLUE
+                        && modProps != null && modProps.toString().contains("blue"), String.valueOf(modProps));
 
         BlockPos switchPos = new BlockPos(0, 100, 10);
         BlockPos lightPos = new BlockPos(2, 100, 10);

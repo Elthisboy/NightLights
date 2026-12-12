@@ -22,6 +22,7 @@ public final class NightLightsConfig {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static NightLightsConfig instance = new NightLightsConfig();
+    private static Path file;
 
     // ── Wall Switch ───────────────────────────────────────────────────────────
 
@@ -89,7 +90,7 @@ public final class NightLightsConfig {
      * con los valores por defecto en vez de tirar el arranque abajo.
      */
     public static void load(Path configDir) {
-        Path file = configDir.resolve(NightLights.MOD_ID + ".json");
+        file = configDir.resolve(NightLights.MOD_ID + ".json");
         try {
             if (Files.exists(file)) {
                 try (Reader reader = Files.newBufferedReader(file)) {
@@ -116,6 +117,17 @@ public final class NightLightsConfig {
         lightSensorDarkThreshold = Math.clamp(lightSensorDarkThreshold, 0, 15);
         emergencyLightRadius     = Math.clamp(emergencyLightRadius, 1, 64);
         controlRadius            = Math.clamp(controlRadius, 1, 32);
+    }
+
+    /** Guarda los valores actuales, por ejemplo al cerrar la pantalla de ajustes. */
+    public static void save() {
+        if (file == null) return;
+        instance.clamp();
+        try {
+            save(file);
+        } catch (IOException e) {
+            NightLights.LOGGER.error("[NightLights] No se pudo guardar {}", file, e);
+        }
     }
 
     private static void save(Path file) throws IOException {

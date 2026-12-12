@@ -31,6 +31,9 @@ dependencies {
 
     // Solo para compilar contra su API. El mod funciona sin Jade instalado.
     modCompileOnly "maven.modrinth:jade:${jade_version}+fabric"
+    // Mod Menu: boton de ajustes (opcional). -Pmodmenu lo carga en la prueba
+    modCompileOnly "maven.modrinth:modmenu:${modmenu_version}"
+    if (project.hasProperty('modmenu')) modLocalRuntime "maven.modrinth:modmenu:${modmenu_version}"
 
     // Visores de recetas: compilan el plugin (common/src/viewers); en el jar no van
     modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
@@ -77,6 +80,7 @@ dependencies {
 sourceSets {
     gametest {
         java.srcDir project(':common').file('src/gametest/java')
+        resources.srcDir project(':common').file('src/gametest/resources')
         compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
         runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
     }
@@ -111,6 +115,7 @@ loom {
                 // Galeria con shaders: Iris + Sodium y el pack, fijados por el estudio
                 // (scripts/fetch_dev_mods.py --loader fabric_shaders, tools/shaderpacks/)
                 vmArg '-Dnightlights.showcase=true'
+                vmArg "-Dnightlights.showcase.scenes=${project.findProperty('scenes') ?: ''}"
                 vmArg "-Dfabric.addMods=${rootProject.file('../../../tools/mods/fabric_shaders').absolutePath}"
             }
         }
@@ -129,9 +134,25 @@ tasks.named('runClientTest') {
         def packs = rootProject.file('../../../tools/shaderpacks')
         def pack = packs.listFiles()?.find { it.name.endsWith('.zip') }
         if (project.hasProperty('showcase') && pack) {
-            copy { from pack; into new File(dir, 'shaderpacks') }
+            def packName = pack.name
+            if (project.hasProperty('shaderPatch')) {
+                // Copia local del pack con el parche de Night Lights al final de su
+                // block.properties: solo para probar en desarrollo, nunca se publica
+                packName = pack.name.replace('.zip', '_nightlights')
+                def target = new File(dir, "shaderpacks/${packName}")
+                delete target
+                copy { from zipTree(pack); into target }
+                def props = new File(target, 'shaders/block.properties')
+                props.append('\n' + rootProject.file(project.property('shaderPatch')).getText('UTF-8'))
+            } else {
+                copy { from pack; into new File(dir, 'shaderpacks') }
+            }
             new File(dir, 'config').mkdirs()
-            new File(dir, 'config/iris.properties').text = "shaderPack=${pack.name}\nenableShaders=true\n"
+            new File(dir, 'config/iris.properties').text = "shaderPack=${packName}\nenableShaders=true\n"
+            // -PshaderOptions=A=1,B=true queda en el archivo de opciones del pack
+            def opts = project.findProperty('shaderOptions')
+            def optFile = new File(dir, "shaderpacks/${packName}.txt")
+            if (opts) optFile.text = opts.split(',').join('\n') + '\n' else optFile.delete()
         } else {
             new File(dir, 'config/iris.properties').delete()
         }

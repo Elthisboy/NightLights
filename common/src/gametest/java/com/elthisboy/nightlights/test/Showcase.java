@@ -174,6 +174,25 @@ final class Showcase {
             n.add(set(nx + i * 2, g, nz + 2, light(fresh[i][0], "up", fresh[i][1])));
         }
         out.add(new Shot("new_lights", n, nx + 5.5, g + 1.8, nz - 2.0, 0f, 12f));
+
+        // 6. Sala cerrada y oscura: un aro de cada color en la pared del fondo, para
+        //    ver si el shader tiñe la luz que cae sobre las paredes y el piso
+        List<String> k = new ArrayList<>();
+        int kx = 200, kz = 0;
+        k.add("fill " + (kx - 1) + " " + (g - 1) + " " + (kz - 1) + " " + (kx + 27) + " " + (g + 5) + " " + (kz + 21) + " minecraft:smooth_stone");
+        k.add("fill " + kx + " " + g + " " + kz + " " + (kx + 26) + " " + (g + 4) + " " + (kz + 20) + " minecraft:air");
+        String[] tints = {"white", "red", "orange", "yellow", "lime", "cyan", "blue", "purple", "pink"};
+        for (int i = 0; i < tints.length; i++) {
+            k.add(set(kx + 1 + i * 3, g + 2, kz + 20, light("modern_light_13", "north", tints[i])));
+        }
+        out.add(new Shot("shader_colors", k, kx + 13.5, g + 2.5, kz + 0.3, 0f, 6f));
+
+        // -Dnightlights.showcase.scenes=a,b deja solo esas escenas
+        String only = System.getProperty("nightlights.showcase.scenes", "");
+        if (!only.isBlank()) {
+            List<String> keep = List.of(only.split(","));
+            out.removeIf(s -> !keep.contains(s.name()));
+        }
         return out;
     }
 }

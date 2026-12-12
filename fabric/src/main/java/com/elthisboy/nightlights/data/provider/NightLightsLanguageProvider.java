@@ -127,6 +127,27 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("lore.nightlights.sensor_auto",     "Turns nearby lights on by itself");
         translationBuilder.add("lore.nightlights.sensor_mode",     "Sneak-click to switch between night and darkness");
 
+        // Pantalla de ajustes
+        translationBuilder.add("config.nightlights.title", "Night Lights settings");
+        translationBuilder.add("config.nightlights.wall_switch_radius", "Wall switch range: %s");
+        translationBuilder.add("config.nightlights.wall_switch_radius.tooltip", "Default range of every wall switch without its own range.");
+        translationBuilder.add("config.nightlights.control_radius", "Control range: %s");
+        translationBuilder.add("config.nightlights.control_radius.tooltip", "How far the Control item reaches.");
+        translationBuilder.add("config.nightlights.light_sensor_radius", "Sensor range: %s");
+        translationBuilder.add("config.nightlights.light_sensor_radius.tooltip", "How far a light sensor switches lights.");
+        translationBuilder.add("config.nightlights.light_sensor_threshold", "Darkness level: %s");
+        translationBuilder.add("config.nightlights.light_sensor_threshold.tooltip", "Below this light level the sensor's darkness mode turns lights on.");
+        translationBuilder.add("config.nightlights.light_sensor_interval", "Sensor check: %s ticks");
+        translationBuilder.add("config.nightlights.light_sensor_interval.tooltip", "How often the sensor checks (20 ticks = 1 second).");
+        translationBuilder.add("config.nightlights.emergency_radius", "Emergency range: %s");
+        translationBuilder.add("config.nightlights.emergency_radius.tooltip", "How far the emergency light looks for hostile mobs.");
+        translationBuilder.add("config.nightlights.lantern_fallback", "Lantern light");
+        translationBuilder.add("config.nightlights.lantern_fallback.tooltip", "Without LambDynamicLights, the lantern places an invisible light block at your feet. Turn it off if walking stutters.");
+        translationBuilder.add("config.nightlights.block_info", "Block info");
+        translationBuilder.add("config.nightlights.block_info.tooltip", "Show the state of the light you look at (hidden when Jade or The One Probe is installed).");
+        translationBuilder.add("config.nightlights.join_message", "Join message");
+        translationBuilder.add("config.nightlights.join_message.tooltip", "Say in chat whether LambDynamicLights was found when you join a world.");
+
         // Pantalla del wall switch
         translationBuilder.add("gui.nightlights.wall_switch.title",        "Wall switch");
         translationBuilder.add("gui.nightlights.wall_switch.title_smart",  "Smart wall switch");

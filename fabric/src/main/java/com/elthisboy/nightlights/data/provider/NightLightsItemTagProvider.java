@@ -49,5 +49,20 @@ public class NightLightsItemTagProvider extends FabricTagProvider<Item> {
 
         fallback(CommonTags.REDSTONE_BLOCKS, Items.REDSTONE_BLOCK);
         fallback(CommonTags.QUARTZ_BLOCKS,   Items.QUARTZ_BLOCK);
+
+        // Los mismos grupos que los tags de bloque, para recetas y scripts de modpacks
+        var lights = getOrCreateTagBuilder(TagKey.create(Registries.ITEM, com.elthisboy.nightlights.NightLights.id("lights")));
+        var dyeable = getOrCreateTagBuilder(TagKey.create(Registries.ITEM, com.elthisboy.nightlights.NightLights.id("dyeable_lights")));
+        for (com.elthisboy.nightlights.blocks.LightCatalog light : com.elthisboy.nightlights.blocks.LightCatalog.values()) {
+            lights.add(light.block().asItem());
+            if (light.isDyeable()) dyeable.add(light.block().asItem());
+        }
+        lights.add(com.elthisboy.nightlights.init.BlockInit.MODERN_LIGHT_10.asItem())
+                .add(com.elthisboy.nightlights.init.BlockInit.WOODEN_LAMP_GREEN.asItem())
+                .add(com.elthisboy.nightlights.init.BlockInit.WOODEN_LAMP_RED.asItem())
+                .add(com.elthisboy.nightlights.init.BlockInit.WOODEN_LAMP_BLUE.asItem())
+                .add(com.elthisboy.nightlights.init.BlockInit.DIMMABLE_LIGHT.asItem())
+                .add(com.elthisboy.nightlights.init.BlockInit.EMERGENCY_LIGHT.asItem());
+        dyeable.add(com.elthisboy.nightlights.init.BlockInit.MODERN_LIGHT_10.asItem());
     }
 }

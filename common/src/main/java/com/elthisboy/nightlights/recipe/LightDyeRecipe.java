@@ -5,7 +5,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
@@ -58,10 +57,11 @@ public class LightDyeRecipe extends CustomRecipe {
         for (int i = 0; i < input.size(); i++) {
             ItemStack stack = input.getItem(i);
             if (stack.isEmpty()) continue;
-            if (!(stack.getItem() instanceof DyeItem dye)) continue;
+            DyeColor dye = com.elthisboy.nightlights.items.Dyes.colorOf(stack);
+            if (dye == null) continue;
 
             if (found != null) return null; // dos tintes: no se sabe cual gana
-            found = dye.getDyeColor();
+            found = dye;
         }
         return found;
     }

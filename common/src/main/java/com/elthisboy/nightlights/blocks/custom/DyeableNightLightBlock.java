@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.DyeItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.DyeColor;
@@ -80,15 +79,16 @@ public class DyeableNightLightBlock extends NightLightBlock {
      */
     public static ItemInteractionResult tryDye(ItemStack stack, BlockState state, Level level,
                                                BlockPos pos, Player player) {
-        if (!(stack.getItem() instanceof DyeItem dye)) {
+        DyeColor dye = com.elthisboy.nightlights.items.Dyes.colorOf(stack);
+        if (dye == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (state.getValue(COLOR) == dye.getDyeColor()) {
+        if (state.getValue(COLOR) == dye) {
             return ItemInteractionResult.CONSUME; // ya es de ese color
         }
 
         if (!level.isClientSide()) {
-            level.setBlock(pos, state.setValue(COLOR, dye.getDyeColor()), 3);
+            level.setBlock(pos, state.setValue(COLOR, dye), 3);
             level.playSound(null, pos, SoundEvents.DYE_USE, SoundSource.BLOCKS, 1.0F, 1.0F);
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
