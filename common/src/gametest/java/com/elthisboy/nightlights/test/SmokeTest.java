@@ -272,11 +272,52 @@ public final class SmokeTest {
         if (level.getBlockEntity(switchPos) instanceof WallSwitchBlockEntity be) {
             be.toggleLink(lightPos);
             check("switch keeps its link", be.isLinked(lightPos), be.linkedLights().toString());
+            computerCheck(level, switchPos, lightPos);
         } else {
             check("switch has its block entity", false, "no block entity");
         }
         BlockState first = level.getBlockState(new BlockPos(0, 100, 0));
         check("lights give light", first.getLightEmission() > 0, first.toString());
+    }
+
+    /**
+     * CC:Tweaked (opcional): el interruptor es un periferico que prende sus luces.
+     * Todo por reflexion, la prueba compila sin CC:Tweaked.
+     */
+    private static void computerCheck(ServerLevel level, BlockPos switchPos, BlockPos lightPos) {
+        Object peripheral;
+        try {
+            Class<?> cap;
+            try {
+                cap = Class.forName("dan200.computercraft.api.peripheral.PeripheralCapability"); // NeoForge
+                Object c = cap.getMethod("get").invoke(null);
+                peripheral = level.getClass().getMethod("getCapability",
+                                Class.forName("net.neoforged.neoforge.capabilities.BlockCapability"), BlockPos.class, Object.class)
+                        .invoke(level, c, switchPos, null);
+            } catch (ClassNotFoundException notNeo) {
+                cap = Class.forName("dan200.computercraft.api.peripheral.PeripheralLookup"); // Fabric
+                Object lookup = cap.getMethod("get").invoke(null);
+                peripheral = lookup.getClass().getMethod("find", net.minecraft.world.level.Level.class, BlockPos.class, Object.class)
+                        .invoke(lookup, level, switchPos, null);
+            }
+        } catch (ClassNotFoundException e) {
+            return; // sin CC:Tweaked
+        } catch (ReflectiveOperationException e) {
+            check("CC:Tweaked sees the switch", false, e.toString());
+            return;
+        }
+        try {
+            String type = (String) peripheral.getClass().getMethod("getType").invoke(peripheral);
+            peripheral.getClass().getMethod("setOn", boolean.class).invoke(peripheral, true);
+            boolean lit = level.getBlockState(lightPos).toString().contains("activated=true");
+            peripheral.getClass().getMethod("setRange", int.class).invoke(peripheral, 12);
+            int range = (int) peripheral.getClass().getMethod("getRange").invoke(peripheral);
+            peripheral.getClass().getMethod("setOn", boolean.class).invoke(peripheral, false);
+            check("CC:Tweaked computer switches the lights", "nightlights_switch".equals(type) && lit && range == 12,
+                    type + " lit=" + lit + " range=" + range);
+        } catch (Exception e) {
+            check("CC:Tweaked computer switches the lights", false, String.valueOf(peripheral) + " " + e);
+        }
     }
 
     private static BlockState with(BlockState state, String name, boolean value) {

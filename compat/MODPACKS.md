@@ -20,6 +20,19 @@ The Create wrench picks up every light, switch and sensor
 (`create:wrench_pickup`), and contraptions leave the invisible light block of
 the lantern alone (`create:non_movable`). Tested with Create 6.0.10.
 
+## CC:Tweaked
+
+Wall switches and smart wall switches are peripherals of type
+`nightlights_switch`:
+
+```lua
+local s = peripheral.find("nightlights_switch")
+s.setOn(true)          -- or s.toggle(), s.isOn()
+s.setChannel(3)        -- 0 = no channel, 1-8; s.getChannel()
+s.setRange(12)         -- 1-32 blocks; s.getRange()
+print(s.getWiredCount())
+```
+
 ## Guide book (Patchouli)
 
 With Patchouli installed, craft a book + glowstone dust to get the Night Lights

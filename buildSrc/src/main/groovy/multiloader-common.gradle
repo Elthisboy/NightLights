@@ -24,6 +24,11 @@ repositories {
         }
         filter { includeGroupAndSubgroups('org.spongepowered') }
     }
+    // CC:Tweaked (opcional): solo su API para compilar
+    exclusiveContent {
+        forRepository { maven { name = 'SquidDev'; url = 'https://maven.squiddev.cc' } }
+        filter { includeGroup('cc.tweaked') }
+    }
     exclusiveContent {
         forRepositories(
                 maven {

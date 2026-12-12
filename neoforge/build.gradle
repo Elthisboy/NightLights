@@ -30,6 +30,8 @@ dependencies {
     // Solo para compilar contra sus APIs. El mod funciona sin ellos instalados.
     compileOnly "maven.modrinth:jade:${jade_version}+neoforge"
     compileOnly "maven.modrinth:the-one-probe:${top_version}"
+    // CC:Tweaked: periferico del interruptor (opcional; su jar de NeoForge se llama "forge")
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cct_version}"
 
     // Visores de recetas: compilan el plugin (common/src/viewers); en el jar no van
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
@@ -61,6 +63,8 @@ dependencies {
     if (project.hasProperty('ldl')) gametestRuntimeOnly "maven.modrinth:lambdynamiclights:${ldl_version}"
     // Patchouli (libro guia) en la prueba: -Ppatchouli
     if (project.hasProperty('patchouli')) gametestRuntimeOnly "maven.modrinth:patchouli:${patchouli_version}-neoforge"
+    // CC:Tweaked en la prueba: -Pcct
+    if (project.hasProperty('cct')) gametestRuntimeOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge:${cct_version}"
     // Create en la prueba: -Pcreate
     if (project.hasProperty('create')) gametestRuntimeOnly "maven.modrinth:create:${create_version}"
 }

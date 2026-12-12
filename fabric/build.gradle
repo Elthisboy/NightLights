@@ -33,6 +33,9 @@ dependencies {
     modCompileOnly "maven.modrinth:jade:${jade_version}+fabric"
     // Mod Menu: boton de ajustes (opcional). -Pmodmenu lo carga en la prueba
     modCompileOnly "maven.modrinth:modmenu:${modmenu_version}"
+    // CC:Tweaked: periferico del interruptor (opcional). -Pcct lo carga en la prueba
+    modCompileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-fabric-api:${cct_version}"
+    if (project.hasProperty('cct')) modLocalRuntime "cc.tweaked:cc-tweaked-${minecraft_version}-fabric:${cct_version}"
     if (project.hasProperty('modmenu')) modLocalRuntime "maven.modrinth:modmenu:${modmenu_version}"
 
     // Visores de recetas: compilan el plugin (common/src/viewers); en el jar no van

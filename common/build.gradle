@@ -18,6 +18,11 @@ neoForge {
     }
 }
 
+dependencies {
+    // CC:Tweaked (opcional): el periferico del interruptor compila contra su API
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-common-api:${cct_version}"
+}
+
 configurations {
     commonJava {
         canBeResolved = false

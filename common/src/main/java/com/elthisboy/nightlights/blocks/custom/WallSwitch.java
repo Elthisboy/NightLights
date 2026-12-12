@@ -110,15 +110,21 @@ public class WallSwitch extends Block implements SimpleWaterloggedBlock, Togglea
 
         // Click normal: prende o apaga, propaga y arrastra a su grupo
         if (level instanceof ServerLevel serverLevel) {
-            BlockState newState = state.cycle(ACTIVATED);
-            boolean on = newState.getValue(ACTIVATED);
-            level.setBlock(pos, newState, 3);
-            level.playSound(null, pos, on ? ModSounds.switchOn : ModSounds.switchOff,
-                    SoundSource.BLOCKS, 0.7F, 1.0F);
-            propagate(serverLevel, pos, on);
-            mirrorToGroup(serverLevel, pos, state.getValue(CHANNEL), on);
+            switchTo(serverLevel, pos, state, !state.getValue(ACTIVATED));
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Prende o apaga el switch como un click: sonido, sus luces y su circuito.
+     * Lo usan el click y los perifericos (CC:Tweaked).
+     */
+    public void switchTo(ServerLevel level, BlockPos pos, BlockState state, boolean on) {
+        level.setBlock(pos, state.setValue(ACTIVATED, on), 3);
+        level.playSound(null, pos, on ? ModSounds.switchOn : ModSounds.switchOff,
+                SoundSource.BLOCKS, 0.7F, 1.0F);
+        propagate(level, pos, on);
+        mirrorToGroup(level, pos, state.getValue(CHANNEL), on);
     }
 
     @Override

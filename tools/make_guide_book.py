@@ -185,13 +185,13 @@ ENTRIES = [
          text("Everything here is optional. $(li)$(bold)Mod Menu$(): settings screen on Fabric. "
               "$(li)$(bold)Jade / The One Probe$(): light state when you look at it. "
               "$(li)$(bold)JEI, EMI, REI$(): dye recipes. $(li)$(bold)Create$(): the wrench picks up lights. "
-              "$(li)$(bold)LambDynamicLights$(): smooth lantern light."),
+              "$(li)$(bold)LambDynamicLights$(): smooth lantern light. $(li)$(bold)CC:Tweaked$(): computers control wall switches."),
      ]),
      ("Mods opcionales", [
          text("Todo esto es opcional. $(li)$(bold)Mod Menu$(): pantalla de ajustes en Fabric. "
               "$(li)$(bold)Jade / The One Probe$(): estado de la luz al mirarla. "
               "$(li)$(bold)JEI, EMI, REI$(): recetas de tintes. $(li)$(bold)Create$(): la llave levanta las luces. "
-              "$(li)$(bold)LambDynamicLights$(): luz de linterna suave."),
+              "$(li)$(bold)LambDynamicLights$(): luz de linterna suave. $(li)$(bold)CC:Tweaked$(): las computadoras manejan los interruptores."),
      ])),
 ]
 
