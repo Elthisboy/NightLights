@@ -6,6 +6,10 @@ which colour. Tested with Complementary Unbound r5.10.1 (Iris 1.8.8, Fabric 1.21
 
 ## Complementary Reimagined / Unbound (r5)
 
+The patch, `complementary-block.properties`, is copied to
+`.minecraft/config/nightlights/` the first time you start the game with Night
+Lights.
+
 1. Unzip the shader pack into your `shaderpacks` folder (keep the zip if you like).
 2. Open `shaders/block.properties` in the unzipped folder and paste the whole
    content of `complementary-block.properties` at the end. Each line replaces

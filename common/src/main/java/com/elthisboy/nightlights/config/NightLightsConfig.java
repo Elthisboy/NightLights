@@ -120,6 +120,7 @@ public final class NightLightsConfig {
                     file, e);
             instance = new NightLightsConfig();
         }
+        ShaderPatch.export(configDir);
     }
 
     /** Evita que un valor absurdo en el JSON haga escanear medio mundo. */

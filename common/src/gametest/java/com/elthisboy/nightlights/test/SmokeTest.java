@@ -348,6 +348,8 @@ public final class SmokeTest {
         check("dye recipe colours the item", recipe.matches(input, level)
                 && props != null && props.toString().contains("red"), String.valueOf(props));
 
+        java.nio.file.Path patch = java.nio.file.Path.of("config", "nightlights", "complementary-block.properties");
+        check("shader patch is copied to config/nightlights", java.nio.file.Files.exists(patch), patch.toAbsolutePath().toString());
         // Un tinte de otro mod: la prueba pone la lana azul en el tag comun c:dyes/blue
         ItemStack modDye = new ItemStack(Items.BLUE_WOOL);
         CraftingInput modInput = CraftingInput.of(2, 1, List.of(new ItemStack(light), modDye));
