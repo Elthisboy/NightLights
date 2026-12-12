@@ -2,6 +2,36 @@
 
 Todas las versiones para Minecraft 1.21.1, en Fabric y NeoForge.
 
+## 1.6.0
+
+### Luz de colores con shaders
+
+Las luces teñidas ahora pueden dar luz de su propio color con shaders que
+soportan luz de colores. En `compat/shaders/` (y en la página del mod) hay un
+parche para Complementary Reimagined / Unbound con instrucciones: activar
+"Advanced Color Tracing" y "Colored Candle Lighting".
+
+### Compatibilidad para modpacks (todo opcional)
+
+- **Tintes de otros mods:** cualquier item de los tags comunes `c:dyes/<color>`
+  tiñe las luces, con clic o en la mesa de crafteo.
+- **Pantalla de ajustes en el juego:** desde Mod Menu en Fabric o el botón
+  Config de la lista de mods en NeoForge.
+- **Energía opcional:** con `requireEnergy` en la config, los interruptores
+  necesitan FE (NeoForge) o Team Reborn Energy (Fabric) para mantener sus luces
+  prendidas. Viene apagado.
+- **Tags:** `nightlights:lights` y `nightlights:dyeable_lights` (bloques e
+  items) para datapacks, KubeJS y otros mods.
+- **CC:Tweaked:** los interruptores son periféricos (`nightlights_switch`):
+  prender, apagar, canal y alcance desde una computadora.
+- **Libro guía (Patchouli):** libro + polvo de glowstone da la guía del mod, en
+  inglés y español.
+- **Create (NeoForge):** la llave levanta las luces y las máquinas no mueven el
+  bloque de luz de la linterna. Escenas de Ponder para el interruptor y los
+  tintes.
+
+Guía para armadores de modpacks: `compat/MODPACKS.md`.
+
 ## 1.5.0
 
 ### Linterna portátil con modelo propio

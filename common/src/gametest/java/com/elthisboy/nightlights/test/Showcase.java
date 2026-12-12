@@ -187,6 +187,26 @@ final class Showcase {
         }
         out.add(new Shot("shader_colors", k, kx + 13.5, g + 2.5, kz + 0.3, 0f, 6f));
 
+        // 7. Habitacion blanca y oscura con luces de colores (para shaders con luz de colores)
+        List<String> c = new ArrayList<>();
+        int cx = 240, cz = 0;
+        c.add("fill " + (cx - 1) + " " + (g - 1) + " " + (cz - 1) + " " + (cx + 13) + " " + (g + 5) + " " + (cz + 13) + " minecraft:white_concrete");
+        c.add("fill " + cx + " " + (g - 1) + " " + cz + " " + (cx + 12) + " " + (g - 1) + " " + (cz + 12) + " minecraft:polished_diorite");
+        c.add("fill " + cx + " " + g + " " + cz + " " + (cx + 12) + " " + (g + 4) + " " + (cz + 12) + " minecraft:air");
+        String[] room = {"red", "orange", "yellow", "lime", "cyan", "light_blue", "blue", "purple", "magenta", "pink"};
+        // aros en el techo, en dos filas
+        for (int i = 0; i < 5; i++) {
+            c.add(set(cx + 2 + i * 2, g + 4, cz + 4, light("modern_light_13", "down", room[i])));
+            c.add(set(cx + 2 + i * 2, g + 4, cz + 9, light("modern_light_13", "down", room[5 + i])));
+        }
+        // tiras LED en el zocalo de la pared del fondo y focos en el piso
+        for (int i = 0; i < 12; i++) {
+            c.add(set(cx + i, g, cz + 12, light("modern_light_11", "north", room[i % room.length])));
+        }
+        c.add(set(cx + 3, g, cz + 7, light("modern_light_12", "up", "cyan")));
+        c.add(set(cx + 9, g, cz + 7, light("modern_light_12", "up", "magenta")));
+        out.add(new Shot("color_room", c, cx + 0.6, g + 2.6, cz + 0.6, -45f, 14f));
+
         // -Dnightlights.showcase.scenes=a,b deja solo esas escenas
         String only = System.getProperty("nightlights.showcase.scenes", "");
         if (!only.isBlank()) {
