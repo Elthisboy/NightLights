@@ -22,6 +22,10 @@ repositories {
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup 'maven.modrinth' }
     }
+    exclusiveContent {
+        forRepository { maven { url = 'https://maven.createmod.net' } }
+        filter { includeGroupAndSubgroups 'net.createmod' }
+    }
 }
 
 def viewer = project.findProperty('viewer') // jei, emi o rei: lo carga en runClientTest
@@ -32,6 +36,8 @@ dependencies {
     compileOnly "maven.modrinth:the-one-probe:${top_version}"
     // CC:Tweaked: periferico del interruptor (opcional; su jar de NeoForge se llama "forge")
     compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cct_version}"
+    // Ponder (viene con Create): escenas de ayuda (opcional). -Pcreate lo carga en la prueba
+    compileOnly "net.createmod.ponder:ponder-neoforge:${ponder_version}"
 
     // Visores de recetas: compilan el plugin (common/src/viewers); en el jar no van
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"

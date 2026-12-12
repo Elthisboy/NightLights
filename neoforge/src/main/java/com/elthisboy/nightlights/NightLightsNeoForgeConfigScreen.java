@@ -13,5 +13,8 @@ public class NightLightsNeoForgeConfigScreen {
     public NightLightsNeoForgeConfigScreen(ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class,
                 (mc, parent) -> new ConfigScreen(parent));
+        if (net.neoforged.fml.ModList.get().isLoaded("ponder")) {
+            com.elthisboy.nightlights.compat.ponder.NightLightsPonderPlugin.register();
+        }
     }
 }

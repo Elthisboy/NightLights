@@ -103,6 +103,8 @@ public final class SmokeTest {
             }
             case 260 -> Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_night.png",
                     mc.getMainRenderTarget(), msg -> {});
+            case 200 -> server.execute(() -> energyStart(server));
+            case 250 -> server.execute(() -> energyEnd(server));
             case 270 -> server.execute(() -> run(server, "time set noon"));
             case 300 -> viewerCheck();
             case 320 -> Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_day.png",
@@ -138,7 +140,11 @@ public final class SmokeTest {
                 }
             }
             case 395 -> mc.setScreen(null);
-            case 400 -> finish(mc);
+            case 400 -> { if (!openPonder(mc, "wall_switch")) finish(mc); }
+            case 480 -> ponderShot(mc, loader, "wall_switch");
+            case 490 -> openPonder(mc, "modern_light_0");
+            case 600 -> ponderShot(mc, loader, "dyeing");
+            case 610 -> { mc.setScreen(null); finish(mc); }
             default -> { }
         }
     }
@@ -187,6 +193,29 @@ public final class SmokeTest {
         }
     }
 
+    /** Abre la escena de Ponder de un item, si Ponder esta (por reflexion). */
+    private static boolean openPonder(Minecraft mc, String item) {
+        try {
+            Class<?> ui = Class.forName("net.createmod.ponder.foundation.ui.PonderUI");
+            Object screen = ui.getMethod("of", ItemStack.class)
+                    .invoke(null, new ItemStack(BuiltInRegistries.ITEM.get(NightLights.id(item))));
+            Class.forName("net.createmod.catnip.gui.ScreenOpener").getMethod("open", Screen.class).invoke(null, screen);
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        } catch (ReflectiveOperationException e) {
+            check("Ponder scene opens: " + item, false, e.toString());
+            return true;
+        }
+    }
+
+    private static void ponderShot(Minecraft mc, String loader, String scene) {
+        boolean open = mc.screen != null && mc.screen.getClass().getName().contains("ponder");
+        check("Ponder scene opens: " + scene, open, String.valueOf(mc.screen));
+        Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_ponder_" + scene + ".png",
+                mc.getMainRenderTarget(), msg -> {});
+    }
+
     private static void finish(Minecraft mc) {
         try {
             Files.write(Path.of("nightlights_gametest.txt"), RESULTS);
@@ -195,6 +224,80 @@ public final class SmokeTest {
         }
         NightLights.LOGGER.info("[nightlights-test] DONE {} failure(s)", failures);
         mc.stop();
+    }
+
+    // ── Energia opcional (requireEnergy) ────────────────────────────────────
+    private static final BlockPos ENERGY_SWITCH = new BlockPos(24, 106, 30);
+    private static final BlockPos ENERGY_LIGHT = new BlockPos(26, 106, 30);
+
+    private static void energyStart(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        var cfg = com.elthisboy.nightlights.config.NightLightsConfig.get();
+        cfg.requireEnergy = true;
+        Block light = BuiltInRegistries.BLOCK.get(NightLights.id("modern_light_0"));
+        level.setBlock(ENERGY_LIGHT, light.defaultBlockState(), 3);
+        level.setBlock(ENERGY_SWITCH, BuiltInRegistries.BLOCK.get(NightLights.id("wall_switch")).defaultBlockState(), 3);
+        if (!(level.getBlockEntity(ENERGY_SWITCH) instanceof WallSwitchBlockEntity be)) {
+            check("energy: switch has its block entity", false, "none");
+            return;
+        }
+        be.toggleLink(ENERGY_LIGHT);
+        check("energy: empty switch can't turn on",
+                !com.elthisboy.nightlights.blocks.custom.WallSwitch.hasPower(level, ENERGY_SWITCH), "energy=" + be.energy());
+
+        String api = insertEnergy(level, ENERGY_SWITCH, 1000);
+        check("energy: switch takes energy (" + api + ")", be.energy() == 1000, "energy=" + be.energy());
+
+        BlockState st = level.getBlockState(ENERGY_SWITCH);
+        ((com.elthisboy.nightlights.blocks.custom.WallSwitch) st.getBlock()).switchTo(level, ENERGY_SWITCH, st, true);
+        check("energy: powered switch lights up", level.getBlockState(ENERGY_LIGHT).toString().contains("activated=true"),
+                level.getBlockState(ENERGY_LIGHT).toString());
+        be.setEnergy(25); // poco mas de un segundo de luz: tiene que apagarse solo
+    }
+
+    private static void energyEnd(MinecraftServer server) {
+        ServerLevel level = server.overworld();
+        boolean switchOff = level.getBlockState(ENERGY_SWITCH).toString().contains("activated=false");
+        boolean lightOff = level.getBlockState(ENERGY_LIGHT).toString().contains("activated=false");
+        check("energy: switch turns off when empty", switchOff && lightOff,
+                level.getBlockState(ENERGY_SWITCH) + " / " + level.getBlockState(ENERGY_LIGHT));
+        com.elthisboy.nightlights.config.NightLightsConfig.get().requireEnergy = false;
+    }
+
+    /** Mete energia por la API del loader (por reflexion); si no hay, directo al BlockEntity. */
+    private static String insertEnergy(ServerLevel level, BlockPos pos, int amount) {
+        try {
+            Class<?> caps = Class.forName("net.neoforged.neoforge.capabilities.Capabilities$EnergyStorage");
+            Object cap = caps.getField("BLOCK").get(null);
+            Object storage = level.getClass().getMethod("getCapability",
+                            Class.forName("net.neoforged.neoforge.capabilities.BlockCapability"), BlockPos.class, Object.class)
+                    .invoke(level, cap, pos, null);
+            Class.forName("net.neoforged.neoforge.energy.IEnergyStorage")
+                    .getMethod("receiveEnergy", int.class, boolean.class).invoke(storage, amount, false);
+            return "NeoForge FE";
+        } catch (ClassNotFoundException notNeo) {
+            // Fabric
+        } catch (ReflectiveOperationException e) {
+            return "NeoForge error " + e;
+        }
+        try {
+            Class<?> es = Class.forName("team.reborn.energy.api.EnergyStorage");
+            Object lookup = es.getField("SIDED").get(null);
+            Object storage = lookup.getClass().getMethod("find", net.minecraft.world.level.Level.class, BlockPos.class, Object.class)
+                    .invoke(lookup, level, pos, null);
+            Class<?> txc = Class.forName("net.fabricmc.fabric.api.transfer.v1.transaction.Transaction");
+            Object tx = txc.getMethod("openOuter").invoke(null);
+            Class<?> ctx = Class.forName("net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext");
+            es.getMethod("insert", long.class, ctx).invoke(storage, (long) amount, tx);
+            txc.getMethod("commit").invoke(tx);
+            txc.getMethod("close").invoke(tx);
+            return "Team Reborn Energy";
+        } catch (ClassNotFoundException noTr) {
+            if (level.getBlockEntity(pos) instanceof WallSwitchBlockEntity be) be.receiveEnergy(amount, false);
+            return "no energy API, direct";
+        } catch (ReflectiveOperationException e) {
+            return "TR error " + e;
+        }
     }
 
     private static void run(MinecraftServer server, String command) {

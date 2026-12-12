@@ -20,6 +20,11 @@ The Create wrench picks up every light, switch and sensor
 (`create:wrench_pickup`), and contraptions leave the invisible light block of
 the lantern alone (`create:non_movable`). Tested with Create 6.0.10.
 
+## Ponder (NeoForge, comes with Create)
+
+Hold W over a Wall Switch, Smart Wall Switch or modern light to see animated
+help scenes (English and Spanish).
+
 ## CC:Tweaked
 
 Wall switches and smart wall switches are peripherals of type
@@ -30,7 +35,7 @@ local s = peripheral.find("nightlights_switch")
 s.setOn(true)          -- or s.toggle(), s.isOn()
 s.setChannel(3)        -- 0 = no channel, 1-8; s.getChannel()
 s.setRange(12)         -- 1-32 blocks; s.getRange()
-print(s.getWiredCount())
+print(s.getWiredCount(), s.getEnergy())
 ```
 
 ## Guide book (Patchouli)
@@ -61,6 +66,16 @@ list on NeoForge). On a server the server's file is used.
 | `lanternBlockFallback` | true | |
 | `showJoinMessage` | false | |
 | `showBlockInfo` | true | |
+| `requireEnergy` | false | |
+| `energyPerLight` | 1 | 1–100 FE/t per lit light |
+| `switchEnergyCapacity` | 10000 | 1000–1000000 FE |
+
+## Energy (optional)
+
+With `requireEnergy: true`, wall switches and smart wall switches take energy
+(FE on NeoForge, Team Reborn Energy on Fabric) from cables or machines next to
+them. A switch only turns on with energy in it, and each lit light costs
+`energyPerLight` FE per tick. When the switch runs out, it turns its lights off.
 
 ## Shaders with coloured light
 

@@ -81,5 +81,18 @@
   "config.nightlights.join_message.tooltip": "Avisa en el chat si se encontró LambDynamicLights al entrar a un mundo.",
   "book.nightlights.guide.name": "Guía de Night Lights",
   "book.nightlights.guide.subtitle": "Luces para cada construcción",
-  "book.nightlights.guide.landing": "¡Bienvenido! Este libro muestra todas las luces, interruptores y sensores de Night Lights. Elegí un capítulo para empezar."
+  "book.nightlights.guide.landing": "¡Bienvenido! Este libro muestra todas las luces, interruptores y sensores de Night Lights. Elegí un capítulo para empezar.",
+  "config.nightlights.require_energy": "Interruptores con energía",
+  "config.nightlights.require_energy.tooltip": "Para modpacks técnicos: los interruptores necesitan FE (Team Reborn Energy en Fabric) para mantener sus luces prendidas. Apagado: no hace falta energía.",
+  "config.nightlights.energy_per_light": "Energía por luz: %s FE/t",
+  "config.nightlights.energy_per_light.tooltip": "Energía que cada luz prendida toma de su interruptor, por tick.",
+  "block.nightlights.wall_switch.no_energy": "Sin energía: primero dale energía al interruptor",
+  "nightlights.ponder.wall_switch.header": "Prender muchas luces a la vez",
+  "nightlights.ponder.wall_switch.text_1": "Clic derecho al Interruptor para prender o apagar todas las luces cercanas",
+  "nightlights.ponder.wall_switch.text_2": "Agachado y clic para elegir su alcance, canal y modo de redstone",
+  "nightlights.ponder.wall_switch.text_3": "Para elegir exactamente qué luces maneja, hacé clic derecho con un Cable y después en cada luz",
+  "nightlights.ponder.dyeing.header": "Teñir luces",
+  "nightlights.ponder.dyeing.text_1": "Hacé clic sobre una luz moderna con cualquier tinte para teñirla",
+  "nightlights.ponder.dyeing.text_2": "También sirven los tintes de otros mods, y también podés teñirla en la mesa de crafteo",
+  "nightlights.ponder.dyeing.text_3": "Con un shader que soporte luz de colores, el brillo también toma el color"
 }

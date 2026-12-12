@@ -57,6 +57,9 @@ public class ConfigScreen extends Screen {
         toggle(x + half + 10, y, half, "block_info", cfg.showBlockInfo, v -> cfg.showBlockInfo = v);
         y += ROW_H;
         toggle(x, y, half, "join_message", cfg.showJoinMessage, v -> cfg.showJoinMessage = v);
+        toggle(x + half + 10, y, half, "require_energy", cfg.requireEnergy, v -> cfg.requireEnergy = v);
+        y += ROW_H;
+        slider(x, y, half, "energy_per_light", 1, 100, () -> cfg.energyPerLight, v -> cfg.energyPerLight = v);
 
         addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> onClose())
                 .bounds((width - 200) / 2, height - 28, 200, 20).build());

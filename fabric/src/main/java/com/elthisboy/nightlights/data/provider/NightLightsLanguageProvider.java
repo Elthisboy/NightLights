@@ -132,7 +132,22 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("book.nightlights.guide.subtitle", "Lights for every build");
         translationBuilder.add("book.nightlights.guide.landing", "Welcome! This book shows every light, switch and sensor of Night Lights. Pick a chapter to start.");
 
+        // Escenas de Ponder (opcional, NeoForge con Create)
+        translationBuilder.add("nightlights.ponder.wall_switch.header", "Turning many lights on at once");
+        translationBuilder.add("nightlights.ponder.wall_switch.text_1", "Right-click a Wall Switch to turn every light around it on or off");
+        translationBuilder.add("nightlights.ponder.wall_switch.text_2", "Sneak-click it to set its range, channel and redstone mode");
+        translationBuilder.add("nightlights.ponder.wall_switch.text_3", "To pick exactly which lights it controls, right-click it with a Wiring Cable, then click each light");
+        translationBuilder.add("nightlights.ponder.dyeing.header", "Colouring lights");
+        translationBuilder.add("nightlights.ponder.dyeing.text_1", "Click a modern light with any dye to colour it");
+        translationBuilder.add("nightlights.ponder.dyeing.text_2", "Dyes from other mods work too, and you can also dye the light on a crafting table");
+        translationBuilder.add("nightlights.ponder.dyeing.text_3", "With a shader pack that supports coloured light, the glow takes the colour too");
+
         // Pantalla de ajustes
+        translationBuilder.add("config.nightlights.require_energy", "Switches need energy");
+        translationBuilder.add("config.nightlights.require_energy.tooltip", "For tech modpacks: wall switches need FE (Team Reborn Energy on Fabric) to keep their lights on. Off: no energy needed.");
+        translationBuilder.add("config.nightlights.energy_per_light", "Energy per light: %s FE/t");
+        translationBuilder.add("config.nightlights.energy_per_light.tooltip", "Energy each lit light takes from its switch, per tick.");
+        translationBuilder.add("block.nightlights.wall_switch.no_energy", "No energy: power the switch first");
         translationBuilder.add("config.nightlights.title", "Night Lights settings");
         translationBuilder.add("config.nightlights.wall_switch_radius", "Wall switch range: %s");
         translationBuilder.add("config.nightlights.wall_switch_radius.tooltip", "Default range of every wall switch without its own range.");

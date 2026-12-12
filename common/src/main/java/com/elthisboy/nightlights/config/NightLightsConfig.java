@@ -78,6 +78,19 @@ public final class NightLightsConfig {
      */
     public boolean showBlockInfo = true;
 
+    /**
+     * Opcional, para modpacks tecnicos: los interruptores necesitan energia
+     * (FE en NeoForge, Team Reborn Energy en Fabric) para mantener sus luces
+     * prendidas. Apagado por defecto: el mod funciona sin energia.
+     */
+    public boolean requireEnergy = false;
+
+    /** FE por tick que gasta cada luz prendida por un interruptor. */
+    public int energyPerLight = 1;
+
+    /** Energia que guarda cada interruptor. */
+    public int switchEnergyCapacity = 10000;
+
     // ── Carga ─────────────────────────────────────────────────────────────────
 
     public static NightLightsConfig get() {
@@ -117,6 +130,8 @@ public final class NightLightsConfig {
         lightSensorDarkThreshold = Math.clamp(lightSensorDarkThreshold, 0, 15);
         emergencyLightRadius     = Math.clamp(emergencyLightRadius, 1, 64);
         controlRadius            = Math.clamp(controlRadius, 1, 32);
+        energyPerLight           = Math.clamp(energyPerLight, 1, 100);
+        switchEnergyCapacity     = Math.clamp(switchEnergyCapacity, 1000, 1_000_000);
     }
 
     /** Guarda los valores actuales, por ejemplo al cerrar la pantalla de ajustes. */

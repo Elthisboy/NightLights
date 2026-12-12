@@ -57,6 +57,7 @@ public final class WallSwitchPeripheral implements IPeripheral {
     @LuaFunction(mainThread = true)
     public void setOn(boolean on) throws LuaException {
         BlockState state = state();
+        if (on && !WallSwitch.hasPower(be.getLevel(), be.getBlockPos())) throw new LuaException("No energy");
         if (state.getValue(WallSwitch.ACTIVATED) != on && state.getBlock() instanceof WallSwitch sw) {
             sw.switchTo((ServerLevel) be.getLevel(), be.getBlockPos(), state, on);
         }
@@ -91,6 +92,12 @@ public final class WallSwitchPeripheral implements IPeripheral {
         state();
         if (range < 1 || range > 32) throw new LuaException("Range must be 1-32");
         be.setRadius(range);
+    }
+
+    @LuaFunction(mainThread = true)
+    public int getEnergy() throws LuaException {
+        state();
+        return be.energy();
     }
 
     @LuaFunction(mainThread = true)

@@ -22,6 +22,7 @@ public class NightLightsNeoForge {
         ModItem.register(modEventBus);
         ModBlock.register(modEventBus);
         ModCreativeModeTab.register(modEventBus);
+        com.elthisboy.nightlights.compat.EnergyNeoForge.register(modEventBus);
         if (net.neoforged.fml.ModList.get().isLoaded("computercraft")) {
             com.elthisboy.nightlights.compat.ComputerCraftNeoForge.register(modEventBus);
         }

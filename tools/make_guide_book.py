@@ -184,14 +184,16 @@ ENTRIES = [
      ("Optional mods", [
          text("Everything here is optional. $(li)$(bold)Mod Menu$(): settings screen on Fabric. "
               "$(li)$(bold)Jade / The One Probe$(): light state when you look at it. "
-              "$(li)$(bold)JEI, EMI, REI$(): dye recipes. $(li)$(bold)Create$(): the wrench picks up lights. "
+              "$(li)$(bold)JEI, EMI, REI$(): dye recipes. $(li)$(bold)Create$(): the wrench picks up lights, and Ponder scenes explain switches and dyes. "
               "$(li)$(bold)LambDynamicLights$(): smooth lantern light. $(li)$(bold)CC:Tweaked$(): computers control wall switches."),
+         text("Tech packs can turn on $(bold)Switches need energy$() in the settings: switches then take FE and turn off when empty."),
      ]),
      ("Mods opcionales", [
          text("Todo esto es opcional. $(li)$(bold)Mod Menu$(): pantalla de ajustes en Fabric. "
               "$(li)$(bold)Jade / The One Probe$(): estado de la luz al mirarla. "
-              "$(li)$(bold)JEI, EMI, REI$(): recetas de tintes. $(li)$(bold)Create$(): la llave levanta las luces. "
+              "$(li)$(bold)JEI, EMI, REI$(): recetas de tintes. $(li)$(bold)Create$(): la llave levanta las luces, y las escenas de Ponder explican interruptores y tintes. "
               "$(li)$(bold)LambDynamicLights$(): luz de linterna suave. $(li)$(bold)CC:Tweaked$(): las computadoras manejan los interruptores."),
+         text("Los packs técnicos pueden activar $(bold)Interruptores con energía$() en los ajustes: los interruptores toman FE y se apagan sin energía."),
      ])),
 ]
 
