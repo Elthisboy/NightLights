@@ -1,0 +1,16 @@
+{
+  "name": "Optional mods",
+  "icon": "minecraft:book",
+  "category": "nightlights:compat",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Everything here is optional. $(li)$(bold)Mod Menu$(): settings screen on Fabric. $(li)$(bold)Jade / The One Probe$(): light state when you look at it. $(li)$(bold)JEI, EMI, REI$(): dye recipes. $(li)$(bold)Create$(): the wrench picks up lights, and Ponder scenes explain switches and dyes. $(li)$(bold)LambDynamicLights$(): smooth lantern light. $(li)$(bold)CC:Tweaked$(): computers control wall switches."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tech packs can turn on $(bold)Switches need energy$() in the settings: switches then take FE and turn off when empty."
+    }
+  ]
+}

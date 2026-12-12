@@ -1,0 +1,13 @@
+{
+  "name": "Linterna portátil",
+  "icon": "nightlights:lantern",
+  "category": "nightlights:lights",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:lantern",
+      "text": "Llevala en la mano para alumbrar el camino. Con LambDynamicLights la luz te sigue suave; sin él, la linterna pone un bloque de luz invisible a tus pies."
+    }
+  ]
+}

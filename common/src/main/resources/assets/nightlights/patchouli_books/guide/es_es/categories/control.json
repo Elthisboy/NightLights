@@ -1,0 +1,6 @@
+{
+  "name": "Interruptores y control",
+  "description": "Encender y apagar muchas luces a la vez.",
+  "icon": "nightlights:wall_switch",
+  "sortnum": 1
+}

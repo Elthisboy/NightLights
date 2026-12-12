@@ -16,6 +16,15 @@ dependencies {
 
     // Solo para compilar contra su API. El mod funciona sin Jade instalado.
     modCompileOnly "maven.modrinth:jade:${jade_fabric_version}+fabric"
+    // Mod Menu: boton de ajustes (opcional). -Pmodmenu lo carga en la prueba
+    modCompileOnly "maven.modrinth:modmenu:${modmenu_version}"
+    if (project.hasProperty('modmenu')) modLocalRuntime "maven.modrinth:modmenu:${modmenu_version}"
+    // Team Reborn Energy: los interruptores reciben energia (opcional). -Penergy la carga en la prueba
+    modCompileOnly "teamreborn:energy:${tr_energy_version}"
+    if (project.hasProperty('energy')) modLocalRuntime "teamreborn:energy:${tr_energy_version}"
+    // CC:Tweaked: periferico del interruptor (opcional). -Pcct lo carga en la prueba
+    modCompileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-fabric-api:${cct_version}"
+    if (project.hasProperty('cct')) modLocalRuntime "cc.tweaked:cc-tweaked-${minecraft_version}-fabric:${cct_version}"
 
     // 1.21.11 todavia sale ofuscado: mappings oficiales de Mojang y remapeo (26.x ya no lo necesita).
     mappings loom.officialMojangMappings()

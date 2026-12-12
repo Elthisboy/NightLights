@@ -1,0 +1,21 @@
+{
+  "name": "Medieval lights",
+  "icon": "nightlights:medieval_light_1",
+  "category": "nightlights:lights",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Lanterns, chandeliers and candles for older builds. $(br2)Candle lights are lit with flint and steel, and switches don't affect them."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "nightlights:medieval_light_1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:wooden_lamp_green",
+      "text": "Wooden lamps come in green, red and blue."
+    }
+  ]
+}

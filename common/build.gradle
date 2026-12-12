@@ -41,3 +41,8 @@ artifacts {
     // Datos del datagen, uno por version: el formato de recetas, logros y loot cambia en 26.x
     commonResources file("src/generated/${compat_dir}/resources")
 }
+
+dependencies {
+    // CC:Tweaked (opcional): el periferico del interruptor compila contra su API
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-common-api:${cct_version}"
+}

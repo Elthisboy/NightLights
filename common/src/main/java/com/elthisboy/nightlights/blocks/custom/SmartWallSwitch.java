@@ -91,6 +91,7 @@ public class SmartWallSwitch extends WallSwitch {
         return (lvl, pos, st, be) -> {
             if (!(be instanceof SmartWallSwitchBlockEntity smart)) return;
             if (!(lvl instanceof ServerLevel server)) return;
+            tickEnergy(server, pos, st, smart);
 
             if (smart.hasPendingSequence()) {
                 smart.tickSequence((target, on) -> apply(server, target, on, ANY_CHANNEL));
@@ -111,6 +112,7 @@ public class SmartWallSwitch extends WallSwitch {
     /** Acciona el switch como si alguien lo hubiera tocado. */
     private void fire(ServerLevel level, BlockPos pos, BlockState state, boolean on) {
         if (state.getValue(ACTIVATED) == on) return;
+        if (on && !hasPower(level, pos)) return;
 
         level.setBlock(pos, state.setValue(ACTIVATED, on), 3);
         level.playSound(null, pos, on ? ModSounds.switchOn : ModSounds.switchOff,

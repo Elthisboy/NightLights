@@ -173,6 +173,7 @@ public final class NightLightsNeoForgeSmokeTest {
         }
         BlockState first = level.getBlockState(new BlockPos(0, 100, 0));
         check("lights give light", first.getLightEmission() > 0, first.toString());
+        CompatChecks.run(server.overworld(), NightLightsNeoForgeSmokeTest::check);
     }
 
     private static BlockState with(BlockState state, String name, boolean value) {

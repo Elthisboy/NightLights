@@ -22,6 +22,10 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
     public static final TagKey<Block> MODERN_LIGHT      = TagKey.create(Registries.BLOCK, NightLights.id("modern_light"));
     public static final TagKey<Block> WOODEN_LAMP       = TagKey.create(Registries.BLOCK, NightLights.id("wooden_lamp"));
     public static final TagKey<Block> MEDIEVAL_LIGHT    = TagKey.create(Registries.BLOCK, NightLights.id("medieval_light"));
+    /** Todas las luces del mod, para datapacks, KubeJS y otros mods. */
+    public static final TagKey<Block> LIGHTS            = TagKey.create(Registries.BLOCK, NightLights.id("lights"));
+    /** Las que se tiñen con un tinte (tienen la propiedad color). */
+    public static final TagKey<Block> DYEABLE_LIGHTS    = TagKey.create(Registries.BLOCK, NightLights.id("dyeable_lights"));
 
     private static net.minecraft.resources.ResourceKey<Block> key(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
@@ -50,5 +54,15 @@ public class NightLightsBlockTagProvider extends FabricTagProvider.BlockTagProvi
                 .add(key(BlockInit.WOODEN_LAMP_GREEN))
                 .add(key(BlockInit.WOODEN_LAMP_RED))
                 .add(key(BlockInit.WOODEN_LAMP_BLUE));
+
+        var dyeable = builder(DYEABLE_LIGHTS);
+        for (LightCatalog light : LightCatalog.values()) {
+            if (light.isDyeable()) dyeable.add(key(light.block()));
+        }
+        dyeable.add(key(BlockInit.MODERN_LIGHT_10));
+
+        builder(LIGHTS)
+                .addTag(MODERN_LIGHT).addTag(MODERN_LIGHT_DARK).addTag(MEDIEVAL_LIGHT).addTag(WOODEN_LAMP)
+                .add(key(BlockInit.DIMMABLE_LIGHT)).add(key(BlockInit.EMERGENCY_LIGHT));
     }
 }

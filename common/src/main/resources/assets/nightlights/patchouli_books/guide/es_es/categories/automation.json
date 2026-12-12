@@ -1,0 +1,6 @@
+{
+  "name": "Luces automáticas",
+  "description": "Luces que se encienden solas.",
+  "icon": "nightlights:light_sensor",
+  "sortnum": 2
+}

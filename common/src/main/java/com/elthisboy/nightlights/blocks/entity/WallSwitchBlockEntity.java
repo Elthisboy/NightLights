@@ -43,6 +43,10 @@ public class WallSwitchBlockEntity extends SyncedBlockEntity {
     private final Set<BlockPos> linkedLights = new LinkedHashSet<>();
 
     private int radius = -1; // -1 = usar el valor de la config
+    private static final String KEY_ENERGY = "Energy";
+    private static final String KEY_POWERED_LIGHTS = "PoweredLights";
+    private int energy;
+    private int poweredLights; // luces que prendio la ultima vez, para el gasto
     private RedstoneMode redstoneMode = RedstoneMode.FOLLOW;
 
 
@@ -134,6 +138,8 @@ public class WallSwitchBlockEntity extends SyncedBlockEntity {
         tag.store(KEY_LINKED, Codec.LONG_STREAM, LongStream.of(packed));
         tag.putInt(KEY_RADIUS, radius);
         tag.putString(KEY_MODE, redstoneMode.id());
+        tag.putInt(KEY_ENERGY, energy);
+        tag.putInt(KEY_POWERED_LIGHTS, poweredLights);
     }
 
     @Override
@@ -144,6 +150,64 @@ public class WallSwitchBlockEntity extends SyncedBlockEntity {
                 stream -> stream.forEach(packed -> linkedLights.add(BlockPos.of(packed))));
         radius = tag.getIntOr(KEY_RADIUS, -1);
         redstoneMode = RedstoneMode.byId(tag.getStringOr(KEY_MODE, ""));
+        energy = tag.getIntOr(KEY_ENERGY, 0);
+        poweredLights = tag.getIntOr(KEY_POWERED_LIGHTS, 0);
+    }
+
+    // ── Energia (opcional, NightLightsConfig.requireEnergy) ───────────────────
+    // El BlockEntity guarda la energia; cada loader la expone con su API
+    // (IEnergyStorage en NeoForge, Team Reborn Energy en Fabric).
+
+    public int energy() {
+        return energy;
+    }
+
+    public int energyCapacity() {
+        return NightLightsConfig.get().switchEnergyCapacity;
+    }
+
+    /** Recibe hasta {@code max}; devuelve cuanto entro. No guarda nada si {@code simulate}. */
+    public int receiveEnergy(int max, boolean simulate) {
+        if (!NightLightsConfig.get().requireEnergy || max <= 0) return 0;
+        int accepted = Math.min(max, energyCapacity() - energy);
+        if (accepted <= 0) return 0;
+        if (!simulate) {
+            energy += accepted;
+            setChanged();
+        }
+        return accepted;
+    }
+
+    /** Para Team Reborn Energy, que deshace la transaccion fijando el valor anterior. */
+    public void setEnergy(int value) {
+        energy = Math.clamp(value, 0, energyCapacity());
+        setChanged();
+    }
+
+    public void setPoweredLights(int count) {
+        poweredLights = Math.max(0, count);
+        setChanged();
+    }
+
+    /**
+     * Cobra un segundo de luz. Devuelve false si no alcanza: el interruptor
+     * tiene que apagarse.
+     */
+    public boolean payOneSecond() {
+        int cost = Math.max(1, poweredLights) * NightLightsConfig.get().energyPerLight * 20;
+        if (energy < cost) {
+            energy = 0;
+            setChanged();
+            return false;
+        }
+        energy -= cost;
+        setChanged();
+        return true;
+    }
+
+    /** Sin energia no se puede prender (solo cuenta con requireEnergy). */
+    public boolean canTurnOn() {
+        return !NightLightsConfig.get().requireEnergy || energy > 0;
     }
 
     // ── Sincronizacion con el cliente ─────────────────────────────────────────

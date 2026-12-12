@@ -14,6 +14,8 @@ repositories {
 dependencies {
     // Solo para compilar contra sus APIs. El mod funciona sin ellos instalados.
     compileOnly "maven.modrinth:jade:${jade_neoforge_version}+neoforge"
+    // CC:Tweaked: periferico del interruptor (opcional; su jar de NeoForge se llama "forge")
+    compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cct_version}"
     // The One Probe no tiene build para 26.x. Ver gradle.properties.
 
 }
