@@ -59,6 +59,8 @@ dependencies {
     if (viewer == 'rei') gametestRuntimeOnly "me.shedaniel:RoughlyEnoughItems-neoforge:${rei_version}"
     // LambDynamicLights en la prueba: -Pldl
     if (project.hasProperty('ldl')) gametestRuntimeOnly "maven.modrinth:lambdynamiclights:${ldl_version}"
+    // Patchouli (libro guia) en la prueba: -Ppatchouli
+    if (project.hasProperty('patchouli')) gametestRuntimeOnly "maven.modrinth:patchouli:${patchouli_version}-neoforge"
     // Create en la prueba: -Pcreate
     if (project.hasProperty('create')) gametestRuntimeOnly "maven.modrinth:create:${create_version}"
 }

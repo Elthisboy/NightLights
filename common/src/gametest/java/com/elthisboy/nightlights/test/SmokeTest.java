@@ -125,8 +125,20 @@ public final class SmokeTest {
                 Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_config.png",
                         mc.getMainRenderTarget(), msg -> {});
             }
-            case 366 -> mc.setScreen(null);
-            case 370 -> finish(mc);
+            case 366 -> {
+                mc.setScreen(null);
+                openGuide(mc);
+            }
+            case 385 -> {
+                boolean book = mc.screen != null && mc.screen.getClass().getName().contains("patchouli");
+                if (book || BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath("patchouli", "guide_book"))) {
+                    check("guide book opens", book, String.valueOf(mc.screen));
+                    Screenshot.grab(mc.gameDirectory, "nightlights_" + loader + "_guide.png",
+                            mc.getMainRenderTarget(), msg -> {});
+                }
+            }
+            case 395 -> mc.setScreen(null);
+            case 400 -> finish(mc);
             default -> { }
         }
     }
@@ -160,6 +172,19 @@ public final class SmokeTest {
                 access -> access.registryOrThrow(Registries.WORLD_PRESET)
                         .getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),
                 parent);
+    }
+
+    /** Abre el libro guia si Patchouli esta (por reflexion: la prueba no depende de Patchouli). */
+    private static void openGuide(Minecraft mc) {
+        try {
+            Class<?> api = Class.forName("vazkii.patchouli.api.PatchouliAPI");
+            Object inst = api.getMethod("get").invoke(null);
+            inst.getClass().getMethod("openBookGUI", ResourceLocation.class).invoke(inst, NightLights.id("guide"));
+        } catch (ClassNotFoundException e) {
+            // sin Patchouli no hay libro
+        } catch (ReflectiveOperationException e) {
+            check("guide book opens", false, e.toString());
+        }
     }
 
     private static void finish(Minecraft mc) {
@@ -198,6 +223,10 @@ public final class SmokeTest {
         long recipes = server.getRecipeManager().getRecipes().stream()
                 .filter(r -> r.id().getNamespace().equals(NightLights.MOD_ID)).count();
         check("recipes loaded", recipes >= 40, recipes + " recipes");
+        boolean patchouli = BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath("patchouli", "guide_book"));
+        boolean bookRecipe = server.getRecipeManager().byKey(NightLights.id("guide_book")).isPresent();
+        check((patchouli ? "Patchouli loaded: " : "no Patchouli: ") + "guide book recipe only with Patchouli",
+                bookRecipe == patchouli, "recipe=" + bookRecipe);
 
         // Ninguna luz nace inundada: el estado por defecto es el que usan /setblock y las estructuras
         List<String> wet = new ArrayList<>();

@@ -1,0 +1,21 @@
+{
+  "name": "Luces medievales",
+  "icon": "nightlights:medieval_light_1",
+  "category": "nightlights:lights",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Faroles, candelabros y velas para construcciones antiguas. $(br2)Las velas se encienden con mechero y los interruptores no las afectan."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "nightlights:medieval_light_1"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:wooden_lamp_green",
+      "text": "Las lámparas de madera vienen en verde, rojo y azul."
+    }
+  ]
+}

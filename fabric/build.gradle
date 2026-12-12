@@ -45,6 +45,22 @@ dependencies {
     if (viewer == 'jei') modLocalRuntime("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") { exclude group: 'net.mezzdev', module: 'deduplicating-runner' }
     if (viewer == 'emi') modLocalRuntime "maven.modrinth:emi:${emi_version}+fabric"
     if (viewer == 'rei') modLocalRuntime "me.shedaniel:RoughlyEnoughItems-fabric:${rei_version}"
+    // Patchouli (libro guia) en la prueba: -Ppatchouli
+    if (project.hasProperty('patchouli')) {
+        modLocalRuntime "maven.modrinth:patchouli:${patchouli_version}-fabric"
+        // Fiber viene anidado (jar-in-jar) y loom no lo carga en desarrollo
+        def pJar = configurations.detachedConfiguration(
+                dependencies.create("maven.modrinth:patchouli:${patchouli_version}-fabric")).tap { transitive = false }.singleFile
+        def pOut = layout.buildDirectory.dir('patchouli-jars').get().asFile
+        pOut.mkdirs()
+        def pZip = new java.util.zip.ZipFile(pJar)
+        try {
+            pZip.entries().findAll { it.name.startsWith('META-INF/jars/') && it.name.endsWith('.jar') }.each { e ->
+                new File(pOut, e.name.substring('META-INF/jars/'.length())).bytes = pZip.getInputStream(e).bytes
+            }
+        } finally { pZip.close() }
+        modLocalRuntime files(pOut.listFiles().findAll { it.name.endsWith('.jar') })
+    }
     // LambDynamicLights en la prueba: -Pldl
     if (project.hasProperty('ldl')) {
         modLocalRuntime "maven.modrinth:lambdynamiclights:${ldl_version}"

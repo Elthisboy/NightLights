@@ -1,0 +1,12 @@
+{
+  "name": "Coloured light",
+  "icon": "minecraft:glowstone",
+  "category": "nightlights:compat",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Minecraft light has no colour. Shader packs with coloured lighting can tint the glow of dyed lights. $(br2)For Complementary, the mod's download page has a small patch for the pack's block list, with instructions."
+    }
+  ]
+}

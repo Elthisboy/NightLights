@@ -1,0 +1,13 @@
+{
+  "name": "Portable lantern",
+  "icon": "nightlights:lantern",
+  "category": "nightlights:lights",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:lantern",
+      "text": "Hold it to light your way. With LambDynamicLights the light follows you smoothly; without it, the lantern places an invisible light block at your feet."
+    }
+  ]
+}

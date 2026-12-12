@@ -1,0 +1,17 @@
+{
+  "name": "Colores",
+  "icon": "minecraft:red_dye",
+  "category": "nightlights:lights",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Las luces modernas se pueden teñir. Hacé clic sobre la luz colocada con cualquier tinte, o crafteala junto a un tinte. $(br2)También sirven los tintes de otros mods, si están en los tags comunes de tintes."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:modern_light_13",
+      "text": "En vanilla la luz que emite sigue siendo blanca. Con un shader que soporte luz de colores, el brillo también toma el color: mirá $(l:compat/shaders)Luz de colores$()."
+    }
+  ]
+}

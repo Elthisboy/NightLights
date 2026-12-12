@@ -127,6 +127,11 @@ public class NightLightsLanguageProvider extends FabricLanguageProvider {
         translationBuilder.add("lore.nightlights.sensor_auto",     "Turns nearby lights on by itself");
         translationBuilder.add("lore.nightlights.sensor_mode",     "Sneak-click to switch between night and darkness");
 
+        // Libro guia (Patchouli, opcional)
+        translationBuilder.add("book.nightlights.guide.name", "Night Lights Guide");
+        translationBuilder.add("book.nightlights.guide.subtitle", "Lights for every build");
+        translationBuilder.add("book.nightlights.guide.landing", "Welcome! This book shows every light, switch and sensor of Night Lights. Pick a chapter to start.");
+
         // Pantalla de ajustes
         translationBuilder.add("config.nightlights.title", "Night Lights settings");
         translationBuilder.add("config.nightlights.wall_switch_radius", "Wall switch range: %s");

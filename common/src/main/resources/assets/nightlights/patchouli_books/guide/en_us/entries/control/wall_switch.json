@@ -1,0 +1,20 @@
+{
+  "name": "Wall switch",
+  "icon": "nightlights:wall_switch",
+  "category": "nightlights:control",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Right-click a wall switch to toggle every light around it. $(br2)Sneak-click to open its settings: range, channel, redstone and a delay to light them one by one."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "nightlights:wall_switch"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)Channels$(): give a light a channel by sneak-clicking it, then set the same channel on the switch. The switch only controls lights on that channel."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Modern lights",
+  "icon": "nightlights:modern_light_13",
+  "category": "nightlights:lights",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Modern lights are flat panels, strips and spots for walls, floors and ceilings. $(br2)Right-click a light to turn it on or off. Most can be wired to a $(l:control/wall_switch)Wall Switch$()."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "nightlights:modern_light_0"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "nightlights:modern_light_0_dark",
+      "text": "Every modern light also comes in a $(bold)dark$() frame for darker builds."
+    }
+  ]
+}

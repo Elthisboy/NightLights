@@ -78,5 +78,8 @@
   "config.nightlights.block_info": "Info del bloque",
   "config.nightlights.block_info.tooltip": "Muestra el estado de la luz que mirás (se oculta con Jade o The One Probe).",
   "config.nightlights.join_message": "Mensaje al entrar",
-  "config.nightlights.join_message.tooltip": "Avisa en el chat si se encontró LambDynamicLights al entrar a un mundo."
+  "config.nightlights.join_message.tooltip": "Avisa en el chat si se encontró LambDynamicLights al entrar a un mundo.",
+  "book.nightlights.guide.name": "Guía de Night Lights",
+  "book.nightlights.guide.subtitle": "Luces para cada construcción",
+  "book.nightlights.guide.landing": "¡Bienvenido! Este libro muestra todas las luces, interruptores y sensores de Night Lights. Elegí un capítulo para empezar."
 }

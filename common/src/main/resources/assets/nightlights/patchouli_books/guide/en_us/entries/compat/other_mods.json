@@ -1,0 +1,12 @@
+{
+  "name": "Optional mods",
+  "icon": "minecraft:book",
+  "category": "nightlights:compat",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Everything here is optional. $(li)$(bold)Mod Menu$(): settings screen on Fabric. $(li)$(bold)Jade / The One Probe$(): light state when you look at it. $(li)$(bold)JEI, EMI, REI$(): dye recipes. $(li)$(bold)Create$(): the wrench picks up lights. $(li)$(bold)LambDynamicLights$(): smooth lantern light."
+    }
+  ]
+}

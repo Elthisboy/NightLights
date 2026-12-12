@@ -1,0 +1,16 @@
+{
+  "name": "Light sensor",
+  "icon": "nightlights:light_sensor",
+  "category": "nightlights:automation",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Turns nearby lights on by itself. Sneak-click to switch between $(bold)night$() (sky light) and $(bold)darkness$() (any dark place, like caves)."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "nightlights:light_sensor"
+    }
+  ]
+}
