@@ -10,8 +10,8 @@
       "text": "Clic derecho para pasar por 4 niveles de brillo. Agachado y clic para apagarla."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:dimmable_light"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:dimmable_light"
     }
   ]
 }

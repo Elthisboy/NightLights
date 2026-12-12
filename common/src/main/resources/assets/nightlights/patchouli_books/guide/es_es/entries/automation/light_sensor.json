@@ -9,8 +9,8 @@
       "text": "Prende solo las luces cercanas. Agachado y clic cambia entre $(bold)noche$() (luz del cielo) y $(bold)oscuridad$() (cualquier lugar oscuro, como cuevas)."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:light_sensor"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:light_sensor"
     }
   ]
 }

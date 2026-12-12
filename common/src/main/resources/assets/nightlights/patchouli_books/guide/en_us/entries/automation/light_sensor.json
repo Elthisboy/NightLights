@@ -9,8 +9,8 @@
       "text": "Turns nearby lights on by itself. Sneak-click to switch between $(bold)night$() (sky light) and $(bold)darkness$() (any dark place, like caves)."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:light_sensor"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:light_sensor"
     }
   ]
 }

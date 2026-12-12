@@ -9,8 +9,8 @@
       "text": "Clic derecho sobre el interruptor para prender o apagar todas las luces cercanas. $(br2)Agachado y clic abre sus ajustes: alcance, canal, redstone y una demora para encenderlas una por una."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:wall_switch"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:wall_switch"
     },
     {
       "type": "patchouli:text",

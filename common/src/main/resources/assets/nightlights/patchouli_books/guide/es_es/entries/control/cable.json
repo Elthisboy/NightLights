@@ -9,8 +9,8 @@
       "text": "Elegí exactamente qué luces maneja un interruptor. Clic derecho al interruptor con el cable y después a cada luz. Agachado y clic para terminar. $(br2)Un interruptor cableado ignora el canal y el alcance."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:cable"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:cable"
     }
   ]
 }

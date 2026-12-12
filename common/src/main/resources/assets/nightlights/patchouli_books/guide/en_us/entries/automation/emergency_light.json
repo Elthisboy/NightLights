@@ -9,8 +9,8 @@
       "text": "Turns itself on when hostile mobs come near. Sneak-click to switch to manual."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:emergency_light"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:emergency_light"
     }
   ]
 }

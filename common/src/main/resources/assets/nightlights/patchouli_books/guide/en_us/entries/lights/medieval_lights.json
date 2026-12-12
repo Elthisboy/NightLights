@@ -9,8 +9,8 @@
       "text": "Lanterns, chandeliers and candles for older builds. $(br2)Candle lights are lit with flint and steel, and switches don't affect them."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:medieval_light_1"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:medieval_light_1"
     },
     {
       "type": "patchouli:spotlight",

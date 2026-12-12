@@ -28,6 +28,8 @@ final class CompatChecks {
     private CompatChecks() {}
 
     static void run(ServerLevel level, Check check) {
+        java.nio.file.Path patch = java.nio.file.Path.of("config", "nightlights", "complementary-block.properties");
+        check.check("shader patch is copied to config/nightlights", java.nio.file.Files.exists(patch), patch.toAbsolutePath().toString());
         // c:dyes: la prueba pone la lana azul en c:dyes/blue (gametest resources)
         check.check("dyes from other mods (c:dyes tag)",
                 Dyes.colorOf(new ItemStack(Items.BLUE_WOOL)) == DyeColor.BLUE, "blue_wool");

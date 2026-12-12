@@ -9,8 +9,8 @@
       "text": "Right-click a wall switch to toggle every light around it. $(br2)Sneak-click to open its settings: range, channel, redstone and a delay to light them one by one."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:wall_switch"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:wall_switch"
     },
     {
       "type": "patchouli:text",

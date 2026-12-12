@@ -9,8 +9,8 @@
       "text": "Se enciende sola cuando se acercan mobs hostiles. Agachado y clic la pasa a modo manual."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:emergency_light"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:emergency_light"
     }
   ]
 }

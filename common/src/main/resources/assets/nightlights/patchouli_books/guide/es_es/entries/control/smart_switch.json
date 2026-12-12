@@ -10,8 +10,8 @@
       "text": "Funciona como un interruptor, y además le podés poner una hora para prender y apagar sus luces solo."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:smart_wall_switch"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:smart_wall_switch"
     }
   ]
 }

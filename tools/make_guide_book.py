@@ -39,7 +39,17 @@ def spot(item, t, title=None):
     return p
 
 
+# --no-recipes: desde 1.21.2 el cliente no recibe las recetas y Patchouli no puede
+# dibujarlas; la pagina muestra el objeto (la receta sigue en el libro de recetas y JEI/EMI)
+NO_RECIPES = "--no-recipes" in sys.argv
+
+
 def craft(recipe, t=None):
+    if NO_RECIPES:
+        p = {"type": "patchouli:spotlight", "item": NL + recipe}
+        if t:
+            p["text"] = t
+        return p
     p = {"type": "patchouli:crafting", "recipe": NL + recipe}
     if t:
         p["text"] = t

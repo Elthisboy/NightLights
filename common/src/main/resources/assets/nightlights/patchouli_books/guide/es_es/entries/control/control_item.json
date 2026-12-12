@@ -9,8 +9,8 @@
       "text": "Un control remoto para tus luces. Agachado y clic sobre una luz la agrega o la quita; después clic derecho en cualquier lado para prenderlas o apagarlas. Agachado y clic al aire lo vacía."
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "nightlights:control"
+      "type": "patchouli:spotlight",
+      "item": "nightlights:control"
     }
   ]
 }
