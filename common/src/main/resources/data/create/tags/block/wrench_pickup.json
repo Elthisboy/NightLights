@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#nightlights:lights",
+    "nightlights:modern_light_10",
+    "nightlights:wall_switch",
+    "nightlights:smart_wall_switch",
+    "nightlights:light_sensor"
+  ]
+}

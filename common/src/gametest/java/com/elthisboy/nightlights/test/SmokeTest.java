@@ -224,6 +224,17 @@ public final class SmokeTest {
                 com.elthisboy.nightlights.items.Dyes.colorOf(modDye) == DyeColor.BLUE
                         && modProps != null && modProps.toString().contains("blue"), String.valueOf(modProps));
 
+        // Create (opcional): la llave levanta las luces y no mueve el bloque de luz invisible
+        boolean create = BuiltInRegistries.BLOCK.containsKey(ResourceLocation.fromNamespaceAndPath("create", "wrench"))
+                || BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath("create", "wrench"));
+        var wrench = net.minecraft.tags.TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("create", "wrench_pickup"));
+        var fixed = net.minecraft.tags.TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("create", "non_movable"));
+        Block source = BuiltInRegistries.BLOCK.get(NightLights.id("light_source"));
+        check((create ? "Create loaded: " : "no Create: ") + "wrench picks up lights, light source stays",
+                light.defaultBlockState().is(wrench)
+                        && BuiltInRegistries.BLOCK.get(NightLights.id("wall_switch")).defaultBlockState().is(wrench)
+                        && source.defaultBlockState().is(fixed), "create=" + create);
+
         BlockPos switchPos = new BlockPos(0, 100, 10);
         BlockPos lightPos = new BlockPos(2, 100, 10);
         level.setBlock(switchPos, Blocks.AIR.defaultBlockState(), 3); // sin enlaces viejos

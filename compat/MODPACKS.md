@@ -14,6 +14,12 @@ integration on only when the other mod is installed.
 Dyes are read from the common tags `c:dyes/<colour>`, so dyes from other mods
 paint the lights too (click the placed light, or craft light + dye).
 
+## Create (NeoForge)
+
+The Create wrench picks up every light, switch and sensor
+(`create:wrench_pickup`), and contraptions leave the invisible light block of
+the lantern alone (`create:non_movable`). Tested with Create 6.0.10.
+
 ## Recipes
 
 All recipes are plain data: remove or replace them with a datapack or KubeJS
