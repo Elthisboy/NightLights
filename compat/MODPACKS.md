@@ -14,13 +14,13 @@ integration on only when the other mod is installed.
 Dyes are read from the common tags `c:dyes/<colour>`, so dyes from other mods
 paint the lights too (click the placed light, or craft light + dye).
 
-## Create (NeoForge)
+## Create (NeoForge 1.21.1)
 
 The Create wrench picks up every light, switch and sensor
 (`create:wrench_pickup`), and contraptions leave the invisible light block of
 the lantern alone (`create:non_movable`). Tested with Create 6.0.10.
 
-## Ponder (NeoForge, comes with Create)
+## Ponder (NeoForge 1.21.1, comes with Create)
 
 Hold W over a Wall Switch, Smart Wall Switch or modern light to see animated
 help scenes (English and Spanish).
@@ -81,3 +81,13 @@ them. A switch only turns on with energy in it, and each lit light costs
 
 See `compat/shaders/` for the Complementary patch that makes dyed lights cast
 light of their own colour.
+
+## Which version has what
+
+| | 1.21.1 | 1.21.11 | 26.1–26.4 |
+|---|---|---|---|
+| Coloured shader light, c:dyes, tags, settings screen, energy | ✔ | ✔ | ✔ |
+| Mod Menu (Fabric) | ✔ | ✔ | ✔ |
+| CC:Tweaked | ✔ | ✔ | 26.1–26.3 |
+| Patchouli guide book | ✔ | (no Patchouli yet) | 26.1 |
+| Create tags, Ponder | ✔ (NeoForge) | (no Create yet) | (no Create yet) |
