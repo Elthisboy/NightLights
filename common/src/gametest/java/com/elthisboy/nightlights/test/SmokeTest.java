@@ -234,6 +234,7 @@ public final class SmokeTest {
         ServerLevel level = server.overworld();
         var cfg = com.elthisboy.nightlights.config.NightLightsConfig.get();
         cfg.requireEnergy = true;
+        { String fence = com.elthisboy.nightlights.blocks.LightSupport.fenceCheck(level, new BlockPos(30, 110, 30)); check("lights stand on and hang under fence posts", "ok".equals(fence), fence); }
         Block light = BuiltInRegistries.BLOCK.get(NightLights.id("modern_light_0"));
         level.setBlock(ENERGY_LIGHT, light.defaultBlockState(), 3);
         level.setBlock(ENERGY_SWITCH, BuiltInRegistries.BLOCK.get(NightLights.id("wall_switch")).defaultBlockState(), 3);
