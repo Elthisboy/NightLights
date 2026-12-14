@@ -2,6 +2,10 @@
 
 Fabric y NeoForge. Hasta la 1.4.0, solo Minecraft 1.21.1.
 
+## 1.6.1
+
+- Las luces de piso y de techo vuelven a ir sobre postes de cerca, muros y cadenas, y a colgar debajo de ellos (como el farol vanilla: basta con que el centro del bloque sea firme). Las luces de pared siguen pidiendo una cara entera, como las antorchas.
+
 ## 1.6.0
 
 ### Luz de colores con shaders

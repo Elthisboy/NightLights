@@ -30,6 +30,7 @@ final class CompatChecks {
     static void run(ServerLevel level, Check check) {
         java.nio.file.Path patch = java.nio.file.Path.of("config", "nightlights", "complementary-block.properties");
         check.check("shader patch is copied to config/nightlights", java.nio.file.Files.exists(patch), patch.toAbsolutePath().toString());
+        { String fence = com.elthisboy.nightlights.blocks.LightSupport.fenceCheck(level, new net.minecraft.core.BlockPos(30, 110, 30)); check.check("lights stand on and hang under fence posts", "ok".equals(fence), fence); }
         // c:dyes: la prueba pone la lana azul en c:dyes/blue (gametest resources)
         check.check("dyes from other mods (c:dyes tag)",
                 Dyes.colorOf(new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.withDefaultNamespace("blue_wool")))) == DyeColor.BLUE, "blue_wool");
